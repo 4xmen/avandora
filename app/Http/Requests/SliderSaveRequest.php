@@ -24,8 +24,25 @@ class SliderSaveRequest extends FormRequest
         return [
             'body' => ['required', 'string','min:1'],
             'status' => ['required', 'boolean'],
-            'data'=> ['nullable'],
-            'image' => ['nullable', 'image', 'mimes:jpeg,png,jpg,gif,svg', 'max:'.getMaxUploadSize()],
+            'data' => [
+                'bail', 'nullable', 'string', 'json',
+                function ($attribute, $value, $fail) {
+                    $items = json_decode($value);
+                    if (!is_array($items)) {
+                        $fail(__('The slider data must be a JSON array.'));
+                        return;
+                    }
+                    foreach ($items as $item) {
+                        if (!is_object($item) || !isset($item->key) || !is_string($item->key)
+                            || !property_exists($item, 'value')
+                            || ($item->value !== null && !is_scalar($item->value))) {
+                            $fail(__('Each slider data item must have a string key and a scalar or null value.'));
+                            return;
+                        }
+                    }
+                },
+            ],
+            'image' => ['nullable', 'image', 'mimes:jpeg,png,jpg,gif,svg', 'max:'.getMaxUploadSizeInKilobytes()],
         ];
     }
 }

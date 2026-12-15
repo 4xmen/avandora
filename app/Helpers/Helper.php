@@ -574,6 +574,15 @@ function getMaxUploadSize()
 
 
 /**
+ * Laravel file size validation uses kilobytes, not bytes.
+ */
+function getMaxUploadSizeInKilobytes(): float
+{
+    return getMaxUploadSize() / 1024;
+}
+
+
+/**
  * convert text to byte
  * @param $val
  * @return float|int|string

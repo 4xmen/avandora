@@ -10,6 +10,7 @@ use App\Models\Category;
 use App\Models\Product;
 use App\Models\Prop;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use App\Helper;
 use function App\Helpers\hasCreateRoute;
 
@@ -52,25 +53,32 @@ class PropController extends XController
     {
 
 //        dd($request->all());
-        $prop->name = $request->input('name');
-        $prop->type = $request->input('type');
-        $prop->required = $request->input('required');
-        $prop->searchable = $request->input('searchable');
-        $prop->width = $request->input('width');
-        $prop->label = $request->input('label');
-        $prop->unit = $request->input('unit');
-        $prop->priceable = $request->has('priceable');
-        $prop->icon = $request->input('icon');
+        return DB::transaction(function () use ($prop, $request) {
+            // XController validates the request before calling save().
+            if ($prop->exists) {
+                $this->updateName($prop, $request);
+            }
+
+            $prop->name = $request->input('name');
+            $prop->type = $request->input('type');
+            $prop->required = $request->input('required');
+            $prop->searchable = $request->input('searchable');
+            $prop->width = $request->input('width');
+            $prop->label = $request->input('label');
+            $prop->unit = $request->input('unit');
+            $prop->priceable = $request->has('priceable');
+            $prop->icon = $request->input('icon');
 
 
-        $data = [];
-        if (($request->has('options')) && $request->input('options') != null && $request->input('options') != ''){
-            $data = $request->input('options');
-        }
-        $prop->options = $data;
-        $prop->save();
-        $prop->categories()->sync($request->input('cat'));
-        return $prop;
+            $data = [];
+            if (($request->has('options')) && $request->input('options') != null && $request->input('options') != ''){
+                $data = $request->input('options');
+            }
+            $prop->options = $data;
+            $prop->save();
+            $prop->categories()->sync($request->input('cat'));
+            return $prop;
+        });
 
     }
 
@@ -143,7 +151,6 @@ class PropController extends XController
 
     public function update(Request $request, Prop $item)
     {
-        $this->updateName($item, $request);
         return $this->bringUp($request, $item);
     }
 

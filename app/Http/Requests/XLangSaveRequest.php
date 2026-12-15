@@ -21,11 +21,17 @@ class XLangSaveRequest extends FormRequest
      */
     public function rules(): array
     {
+        $item = $this->route('item');
+        $unique = static function (string $table, string $column) use ($item) {
+            $rule = \Illuminate\Validation\Rule::unique($table, $column);
+            return $item instanceof \App\Models\XLang ? $rule->ignore($item) : $rule;
+        };
+
         return [
             'name' => ['required','string','min:3','max:128'],
-            'tag' => ['required','alpha_dash:','min:2','max:7'],
+            'tag' => ['required','alpha_dash:','min:2','max:7', $unique('xlangs', 'tag')],
             'img' => ['nullable','file','mimes:svg,png,jpg,gif'],
-            'emoji' => ['nullable','string']
+            'emoji' => ['nullable','string','max:255']
         ];
     }
 }

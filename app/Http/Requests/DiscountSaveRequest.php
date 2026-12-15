@@ -25,8 +25,11 @@ class DiscountSaveRequest extends FormRequest
             //
             'title' => ['nullable', 'string'],
             'body' => ['nullable', 'string'],
-            'type' => ['required'],
-            'amount' => ['required', 'string', 'min:1'],
+            'type' => ['required', 'string', \Illuminate\Validation\Rule::in(\App\Models\Discount::$doscount_type)],
+            'amount' => ['required', 'numeric', 'min:0', 'decimal:0,2', 'regex:/\A[0-9]{1,18}(?:\.[0-9]{1,2})?\z/'],
+            'product_id' => ['nullable', 'integer', 'exists:products,id'],
+            'code' => ['nullable', 'string', 'max:100'],
+            'expire' => ['nullable', 'numeric'],
         ];
     }
 }

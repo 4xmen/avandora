@@ -25,7 +25,7 @@ class TransportSaveRequest extends FormRequest
             'title' => ['required','string','min:4'],
             'price' => ['required','integer'],
             'description' => ['nullable','string'],
-            'icon' => ['nullable','string'],
+            'icon' => ['nullable','string','max:255'],
         ];
     }
 }

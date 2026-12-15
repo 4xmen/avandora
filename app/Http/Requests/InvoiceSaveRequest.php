@@ -24,8 +24,8 @@ class InvoiceSaveRequest extends FormRequest
         return [
             'transport_id' => ['nullable', 'integer', 'exists:transports,id'],
             'address_id' => ['nullable', 'integer', 'exists:addresses,id'],
-            'tracking_code' => ['nullable', 'string'],
-            'status' => ['required', 'string'],
+            'tracking_code' => ['nullable', 'string', 'max:255'],
+            'status' => ['required', 'string', \Illuminate\Validation\Rule::in(\App\Models\Invoice::$invoiceStatus)],
         ];
     }
 }

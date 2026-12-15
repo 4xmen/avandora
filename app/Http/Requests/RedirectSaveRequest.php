@@ -27,6 +27,7 @@ class RedirectSaveRequest extends FormRequest
                 'required',
                 'string',
                 'min:2',
+                'max:255',
                 function ($attribute, $value, $fail) {
                     if (
                         ! str_starts_with($value, '/') ||
@@ -37,8 +38,9 @@ class RedirectSaveRequest extends FormRequest
                     }
                 },
             ],
-            'destination' => ['required', 'string','min:1'],
-            'expire' => ['nullable'],
+            'destination' => ['required', 'string','min:1', 'max:255'],
+            'status' => ['required', 'boolean'],
+            'expire' => ['nullable', 'numeric'],
         ];
     }
 }

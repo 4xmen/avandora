@@ -25,10 +25,10 @@ class PostSaveRequest extends FormRequest
             'title' => ['required', 'string', 'max:255', 'min:2'],
             'subtitle' => ['nullable', 'string', 'max:2048'],
             'body' => ['required', 'string', 'min:5'],
-            'status' => ['required'],
+            'status' => ['required', 'integer', 'in:0,1'],
             'is_pin' => ['nullable'],
             'image' => ['nullable', 'image', 'mimes:jpeg,png,jpg,gif,svg', 'max:2048'],
-            'icon' => ['nullable', 'string', 'min:3'],
+            'icon' => ['nullable', 'string', 'min:3', 'max:128'],
             'group_id' => ['required', 'exists:groups,id'],
             'canonical' => ['nullable', 'url', 'min:5', 'max:128'],
             'markups' => [

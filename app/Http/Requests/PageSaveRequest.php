@@ -4,6 +4,8 @@ namespace App\Http\Requests;
 
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
+use App\Models\Page;
+use App\Rules\ValidParent;
 
 class PageSaveRequest extends FormRequest
 {
@@ -22,14 +24,16 @@ class PageSaveRequest extends FormRequest
      */
     public function rules(): array
     {
+        $item = $this->route('item');
+
         return [
             'title' => ['required', 'string', 'max:255', 'min:2'],
             'subtitle' => ['nullable', 'string', 'max:2048'],
             'body' => ['required', 'string', 'min:5'],
-            'status' => ['required'],
+            'status' => ['required', 'integer', 'in:0,1'],
             'image' => ['nullable', 'image', 'mimes:jpeg,png,jpg,gif,svg', 'max:2048'],
-            'icon' => ['nullable', 'string', 'min:3'],
-            'parent_id' => ['nullable', 'exists:pages,id'],
+            'icon' => ['nullable', 'string', 'min:3', 'max:128'],
+            'parent_id' => ['bail', 'nullable', 'integer', 'min:1', 'max:4294967295', new ValidParent(Page::class, $item instanceof Page ? $item : null)],
             'canonical' => ['nullable', 'url', 'min:5', 'max:128'],
             'markups' => [
                 'nullable',

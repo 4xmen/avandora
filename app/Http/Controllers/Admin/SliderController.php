@@ -56,7 +56,7 @@ class SliderController extends XController
         $target = 'sliders';
         $slider->body = $request->input('body', '');
         $slider->status = $request->input('status');
-        $slider->data = $request->input('data');
+        $slider->data = $request->input('data') ?? '[]';
         $slider->user_id = auth()->id();
         if ($request->hasFile('image')) {
             $slider->image = substr($this->storeFile('image', $slider, $target),strlen($target)+1);
@@ -65,7 +65,7 @@ class SliderController extends XController
         }
 
         if ($slider->id == null && Slider::count() > 0) {
-            $slider->data = Slider::first()->data;
+            $slider->data = Slider::first()->data ?? '[]';
         }
 
         $slider->save();

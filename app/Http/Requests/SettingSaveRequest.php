@@ -19,12 +19,20 @@ class SettingSaveRequest extends FormRequest
      *
      * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array<mixed>|string>
      */
+    protected function prepareForValidation(): void
+    {
+        $key = $this->input('key');
+        if (is_string($key)) {
+            $this->merge(['key' => str_replace('_php', '', $key)]);
+        }
+    }
+
     public function rules(): array
     {
         return [
             'title' => ['required', 'string','min:3', 'max:255'],
-            'key' => ['required', 'string', 'alpha_dash', 'max:255', "unique:settings,key,".$this->id],
-            'type' => ['required', 'string'],
+            'key' => ['required', 'string', 'alpha_dash', 'max:255', 'unique:settings,key'],
+            'type' => ['required', 'string', \Illuminate\Validation\Rule::in(\App\Models\Setting::$settingTypes)],
             'section' => ['required', 'string', 'max:255', 'min:2'],
             'size' => ['required','integer','min:1','max:12']
         ];

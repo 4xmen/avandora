@@ -82,7 +82,7 @@ window.addEventListener('load', function () {
             value: document.querySelector('meta[name="generator"]').getAttribute('content').trim()
         },{
             title: 'Github',
-            value: '[github.com/4xmen/xshop]',
+            value: '[github.com/4xmen/avandora]',
         }]);
     } catch(e) {
         console.log(e.message);

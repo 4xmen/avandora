@@ -103,7 +103,7 @@
             <p>{{getSetting('copyright')}}</p>
             <p>
                 {{__("Powered by:")}}
-                <a href="https://github.com/4xmen/xshop" target="_blank" rel="noopener">{{__("Avandora")}}</a>
+                <a href="https://github.com/4xmen/avandora" target="_blank" rel="noopener">{{__("Avandora")}}</a>
             </p>
         </div>
     </footer>

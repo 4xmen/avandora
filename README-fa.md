@@ -47,7 +47,7 @@
 <div dir="ltr">
 
 ```bash
-git clone https://github.com/4xmen/xshop.git
+git clone https://github.com/4xmen/avandora.git
 cd xshop
 cp .env.example .env
 composer install
@@ -119,7 +119,7 @@ php artisan seeding:all digital
 
 ```bash
 cd /home/[yourUsername]/[pathOfYourWebsitePublicHTML]
-git clone  https://github.com/4xmen/xshop.git . # if this command not work make empty this folder
+git clone  https://github.com/4xmen/avandora.git . # if this command not work make empty this folder
 cp .env.example .env
 nano .env # edit your config db, url, etc.
 composer install
@@ -259,7 +259,7 @@ php artisan xshift clear
 ## دسترسی به نگارش xShop/v1
 
 > [!هشدار]  
-> xShop/v1 قابل دسترس در اینجا: <a href="https://github.com/4xmen/xshop.v1">https://github.com/4xmen/xshop.v1</a>
+> xShop/v1 قابل دسترس در اینجا: <a href="https://github.com/4xmen/avandora.v1">https://github.com/4xmen/avandora.v1</a>
 
 
 <p align="center"> 

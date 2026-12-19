@@ -46,7 +46,7 @@ We’ve rebranded our open-source store project from xshop to Avandora, starting
 > Create a new database and rename `.env.example` to `.env`, then update your `.env` configurations. Run the following commands:
 
 ```bash
-git clone https://github.com/4xmen/xshop.git
+git clone https://github.com/4xmen/avandora.git
 cd xshop
 cp .env.example .env
 composer install
@@ -115,7 +115,7 @@ We recommend deploying Avandora on a VPS. Create a database and run the followin
 
 ```bash
 cd /home/[yourUsername]/[pathToYourWebsitePublicHTML]
-git clone https://github.com/4xmen/xshop.git .  # If this command doesn’t work, empty this folder first
+git clone https://github.com/4xmen/avandora.git .  # If this command doesn’t work, empty this folder first
 cp .env.example .env
 nano .env # Edit your DB config, URL, etc.
 composer install
@@ -233,7 +233,7 @@ php artisan xshift clear
 ## Access to xShop/v1
 
 > [!WARNING]
-> xShop/v1 is available here: <a href="https://github.com/4xmen/xshop.v1">https://github.com/4xmen/xshop.v1</a>
+> xShop/v1 is available here: <a href="https://github.com/4xmen/avandora.v1">https://github.com/4xmen/avandora.v1</a>
 
 <p align="center"> 
     Developed with ❤️!

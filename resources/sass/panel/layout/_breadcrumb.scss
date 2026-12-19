@@ -22,11 +22,9 @@
     font-size: var(--font-size-sm);
 
     + li::before {
-      content: '\ea6e';
+      @include ds.icon('arrow-right-01', 1rem);
+
       color: var(--color-text-disabled);
-      font-family: 'remixicon';
-      font-size: 1rem;
-      line-height: 1;
     }
 
     a,
@@ -73,7 +71,7 @@
 
 /* RTL chevrons */
 [dir='rtl'] #panel-breadcrumb li + li::before {
-  content: '\ea64';
+  scale: -1 1;
 }
 
 /* Small screens: icons only before the current page */

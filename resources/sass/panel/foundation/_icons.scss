@@ -1,0 +1,20 @@
+@use 'sass:map';
+@use '../tokens' as ds;
+
+/* Panel icons: Hugeicons Free, MIT License, Copyright (c) 2025 Hugeicons (full notice in tokens/_icons.scss) */
+
+/* Remix classes keep their markup; the panel draws each with its Hugeicons glyph. The icon pickers still show Remix. */
+@each $class, $glyph in ds.$remix-map {
+  .#{$class}:not(:where(#remix-icon-picker *))::before {
+    @include ds.icon($glyph);
+
+    vertical-align: -0.125em;
+  }
+}
+
+/* Row remove actions read as a bin, not a cross */
+.delete-confirm .ri-close-line::before {
+  @include ds.icon('delete-02');
+
+  vertical-align: -0.125em;
+}

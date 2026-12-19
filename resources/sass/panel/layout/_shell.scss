@@ -89,17 +89,10 @@
   }
 
   #navbarDropdown::before {
-    content: '\f256';
-    display: inline-grid;
-    place-items: center;
-    inline-size: 2rem;
-    block-size: 2rem;
-    border-radius: var(--radius-full);
-    background: var(--color-primary-subtle);
+    @include ds.icon('user', 1.25rem);
+
+    margin-inline-start: var(--spacing-2xs);
     color: var(--color-primary-text);
-    font-family: 'remixicon';
-    font-size: 1rem;
-    font-weight: normal;
   }
 
   /* Small screens: collapsed menu row */

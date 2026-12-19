@@ -126,6 +126,25 @@ Breakpoints match Bootstrap's grid (`sm` 576, `md` 768, `lg` 992, `xl` 1200, `2x
 Styles reach it through `--brand-mark`: the top bar, the preloader and the list banner watermark.
 The login page shows it as an image.
 
+### Brand assets
+
+Small pieces built from the leaf mark, in `public/panel/images/brand/`. Their colours are fixed brand values with
+soft opacity, so each one reads on light and dark surfaces alike.
+
+| File | Token | Use |
+| --- | --- | --- |
+| `leaf-disc.svg` | `--brand-disc` | The mark in a tinted circle with an orbit and two seeds; stands in for every `0` of an error code |
+| `empty.svg` | `--brand-empty` | A leaf sprouting from an empty list card; shown above "There is nothing to show!" in empty tables |
+| `pattern.svg` | `--brand-pattern` | 120px tile of faint leaves for quiet backgrounds (error pages) |
+
+### Error pages
+
+`resources/views/errors/` holds `layout.blade.php` and one view per status (401, 402, 403, 404, 419, 429, 500, 503),
+plus `4xx` and `5xx` for any other code. The layout carries its own inline styles and reads nothing from the
+database, the session or the compiled CSS, so it still renders when those are the reason for the error. It shows the
+shop's name and uploaded logo, follows the visitor's light or dark preference and the locale's direction, uses
+Vazirmatn when the build is present, and links back to the dashboard for panel URLs or to the home page elsewhere.
+
 ### Icons
 
 Views and controllers keep printing Remix classes (`ri-edit-2-line`…). The panel draws each class it uses with a
@@ -218,4 +237,6 @@ resources/sass/panel/components/       button, field, card, table, overlays
 resources/sass/panel/layout/           shell (top bar, rail, drawer, main), breadcrumb, page containers
 resources/sass/panel/pages/            auth, dashboard, workflow (steps, settings, reports, SEO)
 public/panel/images/avandora-mark.svg  brand mark
+public/panel/images/brand/            leaf disc, empty state, pattern
+resources/views/errors/                error pages
 ```

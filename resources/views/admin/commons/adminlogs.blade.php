@@ -19,7 +19,7 @@
             @foreach($cols as $col)
                 <th>
                     <a href="?sort={{$col}}{{sortSuffix($col)}}&{{queryBuilder('sort')}}">
-                        {{__($col)}}
+                        {{columnTitle($col)}}
                     </a>
                 </th>
             @endforeach

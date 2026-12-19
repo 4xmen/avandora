@@ -18,6 +18,26 @@ use GuzzleHttp\Client;
 
 
 /**
+ * Column title for list tables: the translation when one exists,
+ * otherwise the key made readable (category_id → Category, total_price → Total price)
+ * @param $col string column key
+ * @return string
+ */
+function columnTitle($col)
+{
+    $translated = __($col);
+    if ($translated !== $col) {
+        return $translated;
+    }
+    return \Illuminate\Support\Str::of($col)
+        ->replaceMatches('/_id$/', '')
+        ->replace(['_', '-'], ' ')
+        ->squish()
+        ->ucfirst()
+        ->toString();
+}
+
+/**
  * @param $langCode string code like fa
  * @return bool
  */

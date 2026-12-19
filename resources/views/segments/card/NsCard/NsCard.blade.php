@@ -33,7 +33,7 @@
                     :def-transport="{{defTrannsport()}}"
                     :can-pay="{{!$me || $incomplete ? 'false' : 'true'}}"
                     :translate='{{vueTranslate([
-                    'shopping-card' => __('Shopping card'),
+                    'shopping-card' => __('Shopping cart'),
                     'transport' => __('Transport'),
                     'discount-pay' => __('Payment & discount'),
                     'total-price' => __('Total price'),

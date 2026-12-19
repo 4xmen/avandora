@@ -114,13 +114,13 @@
                             </th>
                             @if(isset($items[0]) && method_exists($items[0],'imgUrl'))
                                 <th>
-                                    {{__("image")}}
+                                    {{columnTitle("image")}}
                                 </th>
                             @endif
                             @foreach($cols as $col)
                                 <th>
                                     <a href="?sort={{$col}}{{sortSuffix($col)}}&{{queryBuilder('sort')}}">
-                                        {{__($col)}}
+                                        {{columnTitle($col)}}
                                     </a>
                                 </th>
                             @endforeach
@@ -390,7 +390,7 @@
            data-bs-toggle="tooltip"
            data-bs-placement="top"
            data-bs-custom-class="custom-tooltip"
-           data-bs-title="{{__("Add another one")}}"
+           data-bs-title="{{__("Add new")}}"
            href="{{getRoute('create')}}"
         >
             <i class="ri-add-line"></i>

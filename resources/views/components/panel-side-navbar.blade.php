@@ -8,13 +8,13 @@
         </li>
         @if(  auth()->user()->hasAnyAccesses(['customer','invoice','discount','rate']) )
             <li data-bs-toggle="tooltip" data-bs-placement="auto" data-bs-custom-class="custom-tooltip"
-                data-bs-title="{{__("Shopping card")}}">
+                data-bs-title="{{__("Shopping cart")}}">
                 <a href="#card">
                     <i class="ri-shopping-cart-line"></i>
                 </a>
                 <ul id="card">
                     <li class="drawer-title">
-                        {{__("Shopping card")}}
+                        {{__("Shopping cart")}}
                     </li>
                     @if(  auth()->user()->hasAnyAccess( 'invoice' ))
                         <li>

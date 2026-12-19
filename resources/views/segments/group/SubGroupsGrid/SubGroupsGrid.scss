@@ -1,6 +1,6 @@
 /* Local tokens */
 .SubGroupsGrid {
-    --sgg-accent: var(--xshop-primary);
+    --sgg-accent: var(--avand-primary);
     --sgg-ease: cubic-bezier(.2, 0, 0, 1);
 
     padding-block: clamp(1.5rem, 4vw, 2.5rem);
@@ -27,8 +27,8 @@
         align-items: end;
         aspect-ratio: 16 / 10;
         overflow: hidden;
-        border-radius: 1rem;
-        background: color-mix(in srgb, var(--xshop-text, #111) 8%, transparent);
+        border-radius: var(--avand-border-radius);
+        background: color-mix(in srgb, var(--avand-text, #111) 8%, transparent);
         color: #fff;
         text-decoration: none;
         isolation: isolate;

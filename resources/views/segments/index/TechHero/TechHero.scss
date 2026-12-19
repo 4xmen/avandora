@@ -1,9 +1,9 @@
 /* Local tokens */
 .TechHero {
-    --thr-accent: var(--xshop-primary);
-    --thr-dark: var(--xshop-secondary);
-    --thr-surface: color-mix(in srgb, var(--xshop-background, #fff) 30%, #fff);
-    --thr-tint: color-mix(in srgb, var(--xshop-primary) 10%, #fff);
+    --thr-accent: var(--avand-primary);
+    --thr-dark: var(--avand-secondary);
+    --thr-surface: color-mix(in srgb, var(--avand-background, #fff) 30%, #fff);
+    --thr-tint: color-mix(in srgb, var(--avand-primary) 10%, #fff);
     --thr-ease: cubic-bezier(.2, 0, 0, 1);
 
     padding-block: clamp(1.5rem, 4vw, 3rem);
@@ -29,7 +29,7 @@
     .thr-stage {
         flex: 1;
         overflow: hidden;
-        border-radius: 1.5rem;
+        border-radius: var(--avand-border-radius);
         background: linear-gradient(135deg, var(--thr-tint), var(--thr-surface));
     }
 
@@ -117,7 +117,7 @@
         min-block-size: 2.75rem;
         padding-inline: 1.25rem;
         border: 1px solid color-mix(in srgb, var(--thr-dark) 25%, transparent);
-        border-radius: 999px;
+        border-radius: var(--avand-border-radius);
         color: var(--thr-dark);
         font-weight: 600;
         text-decoration: none;
@@ -140,7 +140,7 @@
     .thr-btn-solid {
         border-color: var(--thr-accent);
         background: var(--thr-accent);
-        color: var(--xshop-diff, #fff);
+        color: var(--avand-diff, #fff);
 
         &:hover {
             border-color: var(--thr-dark);
@@ -152,7 +152,7 @@
     .thr-media {
         aspect-ratio: 1;
         overflow: hidden;
-        border-radius: 1rem;
+        border-radius: var(--avand-border-radius);
         background: #fff;
         box-shadow: 0 12px 32px rgb(0 0 0 / 12%);
 
@@ -176,8 +176,8 @@
         gap: .75rem;
         min-inline-size: 0;
         padding: .5rem;
-        border: 1px solid color-mix(in srgb, var(--xshop-text, #111) 8%, transparent);
-        border-radius: 1rem;
+        border: 1px solid color-mix(in srgb, var(--avand-text, #111) 8%, transparent);
+        border-radius: var(--avand-border-radius);
         background: var(--thr-surface);
         color: inherit;
         text-align: start;
@@ -188,7 +188,7 @@
             flex: none;
             inline-size: 3rem;
             block-size: 3rem;
-            border-radius: .5rem;
+            border-radius: var(--avand-border-radius);
             object-fit: cover;
         }
 
@@ -243,7 +243,7 @@
         min-block-size: 13rem;
         padding: 1.5rem;
         overflow: hidden;
-        border-radius: 1.5rem;
+        border-radius: var(--avand-border-radius);
         background: var(--thr-dark);
         color: #fff;
 
@@ -257,7 +257,7 @@
             align-self: end;
             inline-size: 100%;
             aspect-ratio: 1;
-            border-radius: 1rem;
+            border-radius: var(--avand-border-radius);
             object-fit: cover;
             transition: transform 320ms var(--thr-ease);
         }
@@ -307,7 +307,7 @@
                 &::after {
                     outline: 2px solid #fff;
                     outline-offset: -4px;
-                    border-radius: 1.5rem;
+                    border-radius: var(--avand-border-radius);
                 }
             }
         }
@@ -327,7 +327,7 @@
         inline-size: 2.25rem;
         block-size: 2.25rem;
         border: 1px solid rgb(255 255 255 / 50%);
-        border-radius: 50%;
+        border-radius: var(--avand-border-radius);
         transition: background-color 200ms var(--thr-ease), color 200ms var(--thr-ease);
 
         i:dir(rtl) {
@@ -351,7 +351,7 @@
         align-items: center;
         gap: .875rem;
         padding: 1rem;
-        border-radius: 1rem;
+        border-radius: var(--avand-border-radius);
         background: var(--thr-surface);
     }
 
@@ -361,7 +361,7 @@
         place-items: center;
         inline-size: 2.75rem;
         block-size: 2.75rem;
-        border-radius: 50%;
+        border-radius: var(--avand-border-radius);
         background: color-mix(in srgb, var(--thr-accent) 14%, transparent);
         color: var(--thr-accent);
         font-size: 1.25rem;
@@ -395,7 +395,7 @@
                 &::after {
                     outline: 2px solid var(--thr-accent);
                     outline-offset: 2px;
-                    border-radius: 1rem;
+                    border-radius: var(--avand-border-radius);
                 }
             }
         }

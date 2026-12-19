@@ -1,11 +1,11 @@
 /* Local tokens */
 .CategoriesFavImageLinks {
-    --cf-text: var(--xshop-text);
-    --cf-muted: color-mix(in srgb, var(--xshop-text) 60%, transparent);
-    --cf-line: color-mix(in srgb, var(--xshop-text) 10%, transparent);
-    --cf-surface: color-mix(in srgb, var(--xshop-background, #fff) 30%, #fff);
-    --cf-accent: var(--xshop-primary);
-    --cf-on-accent: var(--xshop-diff, #fff);
+    --cf-text: var(--avand-text);
+    --cf-muted: color-mix(in srgb, var(--avand-text) 60%, transparent);
+    --cf-line: color-mix(in srgb, var(--avand-text) 10%, transparent);
+    --cf-surface: color-mix(in srgb, var(--avand-background, #fff) 30%, #fff);
+    --cf-accent: var(--avand-primary);
+    --cf-on-accent: var(--avand-diff, #fff);
     --cf-gap: clamp(.75rem, 2vw, 1.25rem);
     --cf-per-view: 6;
     --cf-ease: cubic-bezier(.2, 0, 0, 1);
@@ -127,7 +127,7 @@
         inline-size: 100%;
         aspect-ratio: 3 / 2;
         border: 1px solid var(--cf-line);
-        border-radius: 1rem;
+        border-radius: var(--avand-border-radius);
         background: var(--cf-surface);
         transition: box-shadow 200ms var(--cf-ease), border-color 200ms var(--cf-ease);
 

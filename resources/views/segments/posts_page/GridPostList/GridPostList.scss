@@ -1,10 +1,10 @@
 /* Local tokens */
 .GridPostList {
-    --gpl-accent: var(--xshop-primary);
-    --gpl-surface: color-mix(in srgb, var(--xshop-background, #fff) 30%, #fff);
-    --gpl-line: color-mix(in srgb, var(--xshop-text, #111) 10%, transparent);
-    --gpl-muted: color-mix(in srgb, var(--xshop-text, #111) 62%, transparent);
-    --gpl-tint: color-mix(in srgb, var(--xshop-text, #111) 5%, transparent);
+    --gpl-accent: var(--avand-primary);
+    --gpl-surface: color-mix(in srgb, var(--avand-background, #fff) 30%, #fff);
+    --gpl-line: color-mix(in srgb, var(--avand-text, #111) 10%, transparent);
+    --gpl-muted: color-mix(in srgb, var(--avand-text, #111) 62%, transparent);
+    --gpl-tint: color-mix(in srgb, var(--avand-text, #111) 5%, transparent);
     --gpl-ease: cubic-bezier(.2, 0, 0, 1);
 
     padding-block: clamp(1.5rem, 4vw, 3rem);
@@ -48,13 +48,13 @@
         block-size: 100%;
         overflow: hidden;
         border: 1px solid var(--gpl-line);
-        border-radius: 1rem;
+        border-radius: var(--avand-border-radius);
         background: var(--gpl-surface);
         transition: transform 200ms var(--gpl-ease), box-shadow 200ms var(--gpl-ease), border-color 200ms var(--gpl-ease);
 
         &:hover {
             border-color: color-mix(in srgb, var(--gpl-accent) 35%, var(--gpl-line));
-            box-shadow: 0 1rem 2rem -1.25rem color-mix(in srgb, var(--xshop-text, #111) 40%, transparent);
+            box-shadow: 0 1rem 2rem -1.25rem color-mix(in srgb, var(--avand-text, #111) 40%, transparent);
             transform: translateY(-2px);
         }
 
@@ -90,7 +90,7 @@
         max-inline-size: calc(100% - 1.5rem);
         padding: .25rem .625rem;
         overflow: hidden;
-        border-radius: 999px;
+        border-radius: var(--avand-border-radius);
         background: color-mix(in srgb, #fff 90%, transparent);
         color: #1a1a1a;
         font-size: .75rem;
@@ -191,7 +191,7 @@
         margin: 0;
         padding-inline: .75rem;
         border: 1px solid var(--gpl-line);
-        border-radius: .75rem;
+        border-radius: var(--avand-border-radius);
         background: var(--gpl-surface);
         color: inherit;
         transition: border-color 120ms var(--gpl-ease), color 120ms var(--gpl-ease);

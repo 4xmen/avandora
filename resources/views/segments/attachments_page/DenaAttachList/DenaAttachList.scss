@@ -1,10 +1,10 @@
 /* Local tokens */
 .DenaAttachList {
-    --dena-accent: var(--xshop-primary);
-    --dena-surface: color-mix(in srgb, var(--xshop-background, #fff) 30%, #fff);
-    --dena-line: color-mix(in srgb, var(--xshop-text, #111) 10%, transparent);
-    --dena-muted: color-mix(in srgb, var(--xshop-text, #111) 62%, transparent);
-    --dena-tint: color-mix(in srgb, var(--xshop-text, #111) 5%, transparent);
+    --dena-accent: var(--avand-primary);
+    --dena-surface: color-mix(in srgb, var(--avand-background, #fff) 30%, #fff);
+    --dena-line: color-mix(in srgb, var(--avand-text, #111) 10%, transparent);
+    --dena-muted: color-mix(in srgb, var(--avand-text, #111) 62%, transparent);
+    --dena-tint: color-mix(in srgb, var(--avand-text, #111) 5%, transparent);
     --dena-ease: cubic-bezier(.2, 0, 0, 1);
 
     padding-block: clamp(1.5rem, 4vw, 3rem);
@@ -48,13 +48,13 @@
         gap: 1rem;
         padding: 1.25rem;
         border: 1px solid var(--dena-line);
-        border-radius: 1rem;
+        border-radius: var(--avand-border-radius);
         background: var(--dena-surface);
         transition: transform 200ms var(--dena-ease), box-shadow 200ms var(--dena-ease), border-color 200ms var(--dena-ease);
 
         &:hover {
             border-color: color-mix(in srgb, var(--k) 35%, var(--dena-line));
-            box-shadow: 0 1rem 2rem -1.25rem color-mix(in srgb, var(--xshop-text, #111) 40%, transparent);
+            box-shadow: 0 1rem 2rem -1.25rem color-mix(in srgb, var(--avand-text, #111) 40%, transparent);
             transform: translateY(-2px);
         }
 
@@ -78,7 +78,7 @@
         place-items: center;
         inline-size: 3rem;
         block-size: 3rem;
-        border-radius: .75rem;
+        border-radius: var(--avand-border-radius);
         background: color-mix(in srgb, var(--k) 12%, transparent);
         color: var(--k);
         font-size: 1.5rem;
@@ -197,7 +197,7 @@
         margin: 0;
         padding-inline: .75rem;
         border: 1px solid var(--dena-line);
-        border-radius: .75rem;
+        border-radius: var(--avand-border-radius);
         background: var(--dena-surface);
         color: inherit;
         transition: border-color 120ms var(--dena-ease), color 120ms var(--dena-ease);

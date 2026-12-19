@@ -115,7 +115,7 @@
   --panel-primary: var(--color-chart-1);
   --panel-secondary: var(--color-chart-2);
   --panel-text-muted: var(--color-text-muted);
-  --xshop-text: var(--color-text);
+  --avand-text: var(--color-text);
 
   @include bootstrap-bridge(
     map.get(p.$ink, 900), map.get(p.$ink, 800), map.get(p.$ink, 700),
@@ -192,7 +192,7 @@
   --panel-primary: var(--color-chart-1);
   --panel-secondary: var(--color-chart-2);
   --panel-text-muted: var(--color-text-muted);
-  --xshop-text: var(--color-text);
+  --avand-text: var(--color-text);
 
   @include bootstrap-bridge(
     map.get(p.$mist, 100), map.get(p.$mist, 0), map.get(p.$mist, 50),

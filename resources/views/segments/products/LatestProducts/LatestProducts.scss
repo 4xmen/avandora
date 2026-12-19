@@ -1,8 +1,8 @@
 /* Local tokens */
 .LatestProducts {
-    --lp-text: var(--xshop-text);
-    --lp-accent: var(--xshop-primary);
-    --lp-line: color-mix(in srgb, var(--xshop-text) 12%, transparent);
+    --lp-text: var(--avand-text);
+    --lp-accent: var(--avand-primary);
+    --lp-line: color-mix(in srgb, var(--avand-text) 12%, transparent);
     --lp-ease: cubic-bezier(.2, 0, 0, 1);
 
     padding-block: clamp(2.5rem, 6vw, 4.5rem);
@@ -32,7 +32,7 @@
         block-size: 2.5rem;
         padding-inline: 1rem;
         border: 1px solid var(--lp-line);
-        border-radius: 999px;
+        border-radius: var(--avand-border-radius);
         color: inherit;
         font-size: .9375rem;
         font-weight: 600;

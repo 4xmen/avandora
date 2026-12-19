@@ -1,10 +1,10 @@
 /* Local tokens */
 .SimpleAttachmentList {
-    --sal-accent: var(--xshop-primary);
-    --sal-surface: color-mix(in srgb, var(--xshop-background, #fff) 30%, #fff);
-    --sal-line: color-mix(in srgb, var(--xshop-text, #111) 10%, transparent);
-    --sal-muted: color-mix(in srgb, var(--xshop-text, #111) 62%, transparent);
-    --sal-tint: color-mix(in srgb, var(--xshop-text, #111) 5%, transparent);
+    --sal-accent: var(--avand-primary);
+    --sal-surface: color-mix(in srgb, var(--avand-background, #fff) 30%, #fff);
+    --sal-line: color-mix(in srgb, var(--avand-text, #111) 10%, transparent);
+    --sal-muted: color-mix(in srgb, var(--avand-text, #111) 62%, transparent);
+    --sal-tint: color-mix(in srgb, var(--avand-text, #111) 5%, transparent);
     --sal-ease: cubic-bezier(.2, 0, 0, 1);
 
     padding-block: clamp(1.5rem, 4vw, 2.5rem);
@@ -29,7 +29,7 @@
         min-inline-size: 1.75rem;
         block-size: 1.75rem;
         padding-inline: .5rem;
-        border-radius: 999px;
+        border-radius: var(--avand-border-radius);
         background: var(--sal-tint);
         font-size: .8125rem;
         font-weight: 700;
@@ -41,7 +41,7 @@
         padding: 0;
         overflow: hidden;
         border: 1px solid var(--sal-line);
-        border-radius: 1rem;
+        border-radius: var(--avand-border-radius);
         background: var(--sal-surface);
         list-style: none;
     }
@@ -78,7 +78,7 @@
         place-items: center;
         inline-size: 2.75rem;
         block-size: 2.75rem;
-        border-radius: .75rem;
+        border-radius: var(--avand-border-radius);
         background: color-mix(in srgb, var(--k) 12%, transparent);
         color: var(--k);
         font-size: 1.375rem;
@@ -127,7 +127,7 @@
         block-size: 2.5rem;
         padding-inline: .875rem;
         border: 1px solid var(--sal-line);
-        border-radius: .75rem;
+        border-radius: var(--avand-border-radius);
         background: var(--sal-surface);
         color: inherit;
         font-size: .875rem;

@@ -1,11 +1,11 @@
 /* Local tokens */
 .DowntownSlider {
     --dt-h: clamp(28rem, 78vh, 44rem);
-    --dt-bg: var(--downtown-bg, var(--xshop-background));
-    --dt-text: var(--downtown-color, var(--xshop-text));
+    --dt-bg: var(--downtown-bg, var(--avand-background));
+    --dt-text: var(--downtown-color, var(--avand-text));
     --dt-muted: color-mix(in srgb, var(--dt-text) 64%, transparent);
     --dt-line: color-mix(in srgb, var(--dt-text) 14%, transparent);
-    --dt-media: color-mix(in srgb, var(--xshop-text) 6%, var(--xshop-background));
+    --dt-media: color-mix(in srgb, var(--avand-text) 6%, var(--avand-background));
     --dt-badge: 9rem;
     --dt-ease: cubic-bezier(.2, 0, 0, 1);
 
@@ -237,7 +237,7 @@
     }
 
     :focus-visible {
-        outline: 2px solid var(--xshop-primary);
+        outline: 2px solid var(--avand-primary);
         outline-offset: 2px;
     }
 }

@@ -1,10 +1,10 @@
 /* Local tokens */
 .CategoriesGrid {
-    --cg-text: var(--xshop-text);
-    --cg-line: color-mix(in srgb, var(--xshop-text) 10%, transparent);
-    --cg-surface: color-mix(in srgb, var(--xshop-background, #fff) 30%, #fff);
-    --cg-media: color-mix(in srgb, var(--xshop-primary) 8%, var(--cg-surface));
-    --cg-accent: var(--xshop-primary);
+    --cg-text: var(--avand-text);
+    --cg-line: color-mix(in srgb, var(--avand-text) 10%, transparent);
+    --cg-surface: color-mix(in srgb, var(--avand-background, #fff) 30%, #fff);
+    --cg-media: color-mix(in srgb, var(--avand-primary) 8%, var(--cg-surface));
+    --cg-accent: var(--avand-primary);
     --cg-ease: cubic-bezier(.2, 0, 0, 1);
 
     padding-block: clamp(2.5rem, 6vw, 4.5rem);
@@ -31,7 +31,7 @@
         flex-direction: column;
         overflow: hidden;
         border: 1px solid var(--cg-line);
-        border-radius: 1rem;
+        border-radius: var(--avand-border-radius);
         background: var(--cg-surface);
         color: inherit;
         text-decoration: none;

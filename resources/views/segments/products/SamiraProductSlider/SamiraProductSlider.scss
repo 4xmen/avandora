@@ -1,6 +1,6 @@
 /* Local tokens */
 .SamiraProductSlider {
-    --sm-bg: var(--samira-bg, var(--xshop-secondary));
+    --sm-bg: var(--samira-bg, var(--avand-secondary));
     --sm-on: #fff;
     --sm-soft: color-mix(in srgb, var(--sm-on) 72%, transparent);
     --sm-line: color-mix(in srgb, var(--sm-on) 24%, transparent);
@@ -13,7 +13,7 @@
         position: relative;
         overflow: hidden;
         padding: clamp(1.5rem, 4vw, 3.5rem);
-        border-radius: 1.5rem;
+        border-radius: var(--avand-border-radius);
         background:
             radial-gradient(90% 70% at 80% 40%, color-mix(in srgb, var(--sm-on) 18%, transparent), transparent 70%),
             var(--sm-bg);
@@ -136,7 +136,7 @@
         gap: .5rem;
         block-size: 3rem;
         padding-inline: 1.5rem;
-        border-radius: 999px;
+        border-radius: var(--avand-border-radius);
         background: var(--sm-on);
         color: var(--sm-bg);
         font-weight: 600;
@@ -168,7 +168,7 @@
             content: '';
             position: absolute;
             inset: 6% -4% -4% 6%;
-            border-radius: 1.5rem;
+            border-radius: var(--avand-border-radius);
             background: color-mix(in srgb, var(--sm-on) 14%, transparent);
             rotate: 4deg;
         }
@@ -177,7 +177,7 @@
             position: relative;
             inline-size: 100%;
             block-size: 100%;
-            border-radius: 1.5rem;
+            border-radius: var(--avand-border-radius);
             object-fit: cover;
             box-shadow: 0 24px 48px rgb(0 0 0 / 24%);
         }
@@ -213,7 +213,7 @@
         padding: 0;
         overflow: hidden;
         border: 2px solid transparent;
-        border-radius: .75rem;
+        border-radius: var(--avand-border-radius);
         background: var(--sm-line);
         opacity: .6;
         cursor: pointer;

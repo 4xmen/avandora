@@ -1,11 +1,11 @@
 /* Local tokens */
 .ShivaProductGrid {
-    --spg-text: var(--xshop-text);
-    --spg-muted: color-mix(in srgb, var(--xshop-text) 55%, transparent);
-    --spg-surface: color-mix(in srgb, var(--xshop-background, #fff) 30%, #fff);
-    --spg-media: color-mix(in srgb, var(--xshop-primary) 8%, var(--spg-surface));
-    --spg-accent: var(--xshop-primary);
-    --spg-on-accent: var(--xshop-diff, #fff);
+    --spg-text: var(--avand-text);
+    --spg-muted: color-mix(in srgb, var(--avand-text) 55%, transparent);
+    --spg-surface: color-mix(in srgb, var(--avand-background, #fff) 30%, #fff);
+    --spg-media: color-mix(in srgb, var(--avand-primary) 8%, var(--spg-surface));
+    --spg-accent: var(--avand-primary);
+    --spg-on-accent: var(--avand-diff, #fff);
     --spg-shadow: 0 4px 12px rgb(0 0 0 / 8%);
     --spg-shadow-lg: 0 12px 32px rgb(0 0 0 / 14%);
     --spg-ease: cubic-bezier(.2, 0, 0, 1);
@@ -16,7 +16,7 @@
     gap: .5rem;
     block-size: 100%;
     padding: .5rem;
-    border-radius: 1rem;
+    border-radius: var(--avand-border-radius);
     background: var(--spg-surface);
     color: var(--spg-text);
     box-shadow: var(--spg-shadow);
@@ -35,7 +35,7 @@
         position: relative;
         aspect-ratio: 1;
         overflow: hidden;
-        border-radius: .75rem;
+        border-radius: var(--avand-border-radius);
         background: var(--spg-media);
 
         img {
@@ -56,7 +56,7 @@
         flex-direction: column;
         max-inline-size: calc(100% - 4.5rem);
         padding: .375rem .75rem;
-        border-radius: .5rem;
+        border-radius: var(--avand-border-radius);
         background: color-mix(in srgb, var(--spg-surface) 92%, transparent);
         line-height: 1.25;
         box-shadow: var(--spg-shadow);
@@ -150,7 +150,7 @@
         block-size: 2.75rem;
         margin-block-start: auto;
         border: 1px solid color-mix(in srgb, var(--spg-accent) 40%, transparent);
-        border-radius: .75rem;
+        border-radius: var(--avand-border-radius);
         color: var(--spg-accent);
         font-size: .9375rem;
         font-weight: 600;

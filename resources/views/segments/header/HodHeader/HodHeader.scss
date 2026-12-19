@@ -1,13 +1,13 @@
 /* Local tokens */
 .HodHeader {
-    --hh-text: var(--xshop-diff);
-    --hh-card: color-mix(in srgb, var(--xshop-background) 92%, transparent);
+    --hh-text: var(--avand-diff);
+    --hh-card: color-mix(in srgb, var(--avand-background) 92%, transparent);
     --hh-shadow: 0 12px 32px rgb(0 0 0 / 16%);
     --hh-overlap: 2.5rem;
 
     position: relative;
     isolation: isolate;
-    background: linear-gradient(135deg, var(--xshop-primary), var(--xshop-secondary));
+    background: linear-gradient(135deg, var(--avand-primary), var(--avand-secondary));
     color: var(--hh-text);
     margin-block-end: var(--hh-overlap);
 
@@ -58,7 +58,7 @@
         place-items: center;
         padding: 1.25rem 1.5rem;
         margin-block-end: calc(var(--hh-overlap) * -1);
-        border-radius: 1rem;
+        border-radius: var(--avand-border-radius);
         background: var(--hh-card);
         backdrop-filter: blur(12px);
         box-shadow: var(--hh-shadow);

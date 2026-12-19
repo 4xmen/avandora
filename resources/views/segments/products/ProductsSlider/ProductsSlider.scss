@@ -1,10 +1,10 @@
 /* Local tokens */
 .ProductsSlider {
-    --ps-text: var(--xshop-text);
-    --ps-accent: var(--xshop-primary);
-    --ps-on-accent: var(--xshop-diff, #fff);
-    --ps-line: color-mix(in srgb, var(--xshop-text) 12%, transparent);
-    --ps-surface: color-mix(in srgb, var(--xshop-primary) 5%, var(--xshop-background, #fff));
+    --ps-text: var(--avand-text);
+    --ps-accent: var(--avand-primary);
+    --ps-on-accent: var(--avand-diff, #fff);
+    --ps-line: color-mix(in srgb, var(--avand-text) 12%, transparent);
+    --ps-surface: color-mix(in srgb, var(--avand-primary) 5%, var(--avand-background, #fff));
     --ps-gap: clamp(.75rem, 2vw, 1.5rem);
     --ps-per-view: 4;
     --ps-ease: cubic-bezier(.2, 0, 0, 1);
@@ -42,7 +42,7 @@
             padding: 0;
             border: 1px solid var(--ps-line);
             border-radius: 50%;
-            background: color-mix(in srgb, var(--xshop-background, #fff) 30%, #fff);
+            background: color-mix(in srgb, var(--avand-background, #fff) 30%, #fff);
             color: inherit;
             font-size: 1.25rem;
             cursor: pointer;

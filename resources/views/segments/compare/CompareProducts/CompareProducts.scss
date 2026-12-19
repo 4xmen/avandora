@@ -1,8 +1,8 @@
 /* Local tokens */
 .CompareProducts {
-    --cp-accent: var(--xshop-primary);
-    --cp-on-accent: var(--xshop-diff, #fff);
-    --cp-text: var(--xshop-text, #111);
+    --cp-accent: var(--avand-primary);
+    --cp-on-accent: var(--avand-diff, #fff);
+    --cp-text: var(--avand-text, #111);
     --cp-surface: var(--compare-bg, #fff);
     --cp-line: color-mix(in srgb, var(--cp-text) 10%, transparent);
     --cp-muted: color-mix(in srgb, var(--cp-text) 60%, transparent);
@@ -35,7 +35,7 @@
         min-inline-size: 1.75rem;
         block-size: 1.75rem;
         padding-inline: .5rem;
-        border-radius: 999px;
+        border-radius: var(--avand-border-radius);
         background: color-mix(in srgb, var(--cp-accent) 12%, transparent);
         color: var(--cp-accent);
         font-size: .8125rem;
@@ -50,7 +50,7 @@
         margin: 0;
         padding: 3rem 1.5rem;
         border: 1px dashed var(--cp-line);
-        border-radius: 1rem;
+        border-radius: var(--avand-border-radius);
         color: var(--cp-muted);
         text-align: center;
 
@@ -62,7 +62,7 @@
     /* Table */
     .cp-scroll {
         border: 1px solid var(--cp-line);
-        border-radius: 1rem;
+        border-radius: var(--avand-border-radius);
         background: var(--cp-surface);
         overflow-x: auto;
         overscroll-behavior-x: contain;
@@ -161,7 +161,7 @@
         display: block;
         aspect-ratio: 1;
         margin-block-end: .25rem;
-        border-radius: .75rem;
+        border-radius: var(--avand-border-radius);
         background: color-mix(in srgb, var(--cp-text) 4%, transparent);
         overflow: hidden;
 
@@ -207,7 +207,7 @@
         gap: .5rem;
         block-size: 2.5rem;
         padding-inline: 1rem;
-        border-radius: .5rem;
+        border-radius: var(--avand-border-radius);
         background: var(--cp-accent);
         color: var(--cp-on-accent);
         font-size: .875rem;

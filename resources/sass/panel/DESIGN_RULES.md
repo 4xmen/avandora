@@ -1,13 +1,13 @@
-# xShop Panel — Design Rules
+# Avandora Panel — Design Rules
 
 The panel's look is built from two sources:
 
 - **Structure, scales and component shapes** come from the Gamepaign design system
   (`Gamepaign-Website/src/app/shared/design-system`): semantic tokens, an 8px spacing rhythm,
   8px control / 12px card radii, hairline borders, tinted "subtle" fills, one focus ring.
-- **Colours** are the *Crimson night* palette: xShop's red / magenta identity modernised into a
+- **Colours** are the *Crimson night* palette: Avandora's red / magenta identity modernised into a
   rose-crimson primary and an orchid accent, on deep ink-navy surfaces (dark) or cool mist greys (light).
-- **Structure** keeps the original xShop panel layout: top bar, icon rail with a slide-out section drawer,
+- **Structure** keeps the original Avandora panel layout: top bar, icon rail with a slide-out section drawer,
   breadcrumb, filter column + table for lists, side widgets + main card for forms, floating action button.
 
 ## 1. The logic boundary
@@ -147,9 +147,9 @@ Existing Bootstrap classes are restyled in place, so markup keeps working and ev
 
 ## 4. Layout
 
-The original xShop structure is kept; each region was refined, not replaced.
+The original Avandora structure is kept; each region was refined, not replaced.
 
-- **Top bar** — sticky, 60px, translucent rail colour with blur; the xShop mark sits above the rail column,
+- **Top bar** — sticky, 60px, translucent rail colour with blur; the Avandora mark sits above the rail column,
   then the shop name; theme switch and account menu are round controls on the end side.
 - **Rail** — 80px (64px under `md`), sticky. Every item is a 68×66 tile with its icon and a visible label
   (taken from the item's tooltip text), so sections are readable without hovering. The shop-front link sits

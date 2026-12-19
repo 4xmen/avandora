@@ -1,10 +1,10 @@
 /* Local tokens */
 .SimplePostList {
-    --spl-accent: var(--xshop-primary);
-    --spl-surface: color-mix(in srgb, var(--xshop-background, #fff) 30%, #fff);
-    --spl-line: color-mix(in srgb, var(--xshop-text, #111) 10%, transparent);
-    --spl-muted: color-mix(in srgb, var(--xshop-text, #111) 62%, transparent);
-    --spl-tint: color-mix(in srgb, var(--xshop-text, #111) 5%, transparent);
+    --spl-accent: var(--avand-primary);
+    --spl-surface: color-mix(in srgb, var(--avand-background, #fff) 30%, #fff);
+    --spl-line: color-mix(in srgb, var(--avand-text, #111) 10%, transparent);
+    --spl-muted: color-mix(in srgb, var(--avand-text, #111) 62%, transparent);
+    --spl-tint: color-mix(in srgb, var(--avand-text, #111) 5%, transparent);
     --spl-ease: cubic-bezier(.2, 0, 0, 1);
 
     padding-block: clamp(1.5rem, 4vw, 3rem);
@@ -47,13 +47,13 @@
         gap: 1.25rem;
         padding: .75rem;
         border: 1px solid var(--spl-line);
-        border-radius: 1rem;
+        border-radius: var(--avand-border-radius);
         background: var(--spl-surface);
         transition: box-shadow 200ms var(--spl-ease), border-color 200ms var(--spl-ease);
 
         &:hover {
             border-color: color-mix(in srgb, var(--spl-accent) 35%, var(--spl-line));
-            box-shadow: 0 1rem 2rem -1.25rem color-mix(in srgb, var(--xshop-text, #111) 40%, transparent);
+            box-shadow: 0 1rem 2rem -1.25rem color-mix(in srgb, var(--avand-text, #111) 40%, transparent);
         }
 
         &:focus-within {
@@ -66,7 +66,7 @@
         display: block;
         aspect-ratio: 4 / 3;
         overflow: hidden;
-        border-radius: .75rem;
+        border-radius: var(--avand-border-radius);
         background: var(--spl-tint);
 
         img {
@@ -102,7 +102,7 @@
 
     .pli-chip {
         padding: .125rem .625rem;
-        border-radius: 999px;
+        border-radius: var(--avand-border-radius);
         background: color-mix(in srgb, var(--spl-accent) 12%, transparent);
         color: var(--spl-accent);
         font-size: .75rem;
@@ -213,7 +213,7 @@
         margin: 0;
         padding-inline: .75rem;
         border: 1px solid var(--spl-line);
-        border-radius: .75rem;
+        border-radius: var(--avand-border-radius);
         background: var(--spl-surface);
         color: inherit;
         transition: border-color 120ms var(--spl-ease), color 120ms var(--spl-ease);

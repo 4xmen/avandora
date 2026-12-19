@@ -5,7 +5,7 @@ return [
     'documentations' => [
         'default' => [
             'api' => [
-                'title' => 'xShop Swagger UI',
+                'title' => 'Avandora Swagger UI',
             ],
 
             'routes' => [

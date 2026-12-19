@@ -1,9 +1,9 @@
 /* Local tokens */
 #AparatGallery {
-    --ap-accent: var(--xshop-primary);
-    --ap-line: color-mix(in srgb, var(--xshop-text, #111) 10%, transparent);
-    --ap-muted: color-mix(in srgb, var(--xshop-text, #111) 62%, transparent);
-    --ap-tint: color-mix(in srgb, var(--xshop-text, #111) 6%, transparent);
+    --ap-accent: var(--avand-primary);
+    --ap-line: color-mix(in srgb, var(--avand-text, #111) 10%, transparent);
+    --ap-muted: color-mix(in srgb, var(--avand-text, #111) 62%, transparent);
+    --ap-tint: color-mix(in srgb, var(--avand-text, #111) 6%, transparent);
     --ap-stage: #0e0f12;
     --ap-ease: cubic-bezier(.2, 0, 0, 1);
 
@@ -22,7 +22,7 @@
         position: relative;
         margin: 0;
         overflow: hidden;
-        border-radius: 1rem;
+        border-radius: var(--avand-border-radius);
         background: var(--ap-stage);
         color: #fff;
     }
@@ -115,7 +115,7 @@
         flex: none;
         inline-size: 2.5rem;
         block-size: 2.5rem;
-        border-radius: .75rem;
+        border-radius: var(--avand-border-radius);
         background: color-mix(in srgb, #fff 10%, transparent);
         font-size: 1.125rem;
 
@@ -146,7 +146,7 @@
         display: block;
         aspect-ratio: 3 / 2;
         overflow: hidden;
-        border-radius: .5rem;
+        border-radius: var(--avand-border-radius);
         background: var(--ap-tint);
         opacity: .6;
         transition: opacity 200ms var(--ap-ease), box-shadow 200ms var(--ap-ease);
@@ -174,7 +174,7 @@
     }
 
     .aparat-link.is-active img {
-        border-radius: .5rem;
+        border-radius: var(--avand-border-radius);
     }
 
     /* Description */

@@ -1,8 +1,8 @@
 /* Local tokens */
 .SimpleRegister {
-    --sr-accent: var(--xshop-primary);
-    --sr-on-accent: var(--xshop-diff, #fff);
-    --sr-text: var(--xshop-text, #111);
+    --sr-accent: var(--avand-primary);
+    --sr-on-accent: var(--avand-diff, #fff);
+    --sr-text: var(--avand-text, #111);
     --sr-surface: #fff;
     --sr-line: color-mix(in srgb, var(--sr-text) 14%, transparent);
     --sr-muted: color-mix(in srgb, var(--sr-text) 62%, transparent);
@@ -29,7 +29,7 @@
         max-inline-size: 26rem;
         padding: clamp(1.5rem, 4vw, 2rem);
         border: 1px solid var(--sr-line);
-        border-radius: 1rem;
+        border-radius: var(--avand-border-radius);
         background: var(--sr-surface);
         box-shadow: 0 16px 40px -20px rgba(10, 12, 16, .25);
         animation: sr-rise 320ms var(--sr-ease) both;
@@ -50,7 +50,7 @@
         place-items: center;
         inline-size: 3rem;
         block-size: 3rem;
-        border-radius: .75rem;
+        border-radius: var(--avand-border-radius);
         background: color-mix(in srgb, var(--sr-accent) 12%, transparent);
         color: var(--sr-accent);
         font-size: 1.5rem;
@@ -76,7 +76,7 @@
         margin: 0 0 .5rem;
         padding: .75rem 1rem;
         border: 0;
-        border-radius: .75rem;
+        border-radius: var(--avand-border-radius);
         font-size: .875rem;
         line-height: 1.6;
 
@@ -118,7 +118,7 @@
             block-size: 3rem;
             padding-inline: 2.75rem 1rem;
             border: 1px solid var(--sr-line);
-            border-radius: .75rem;
+            border-radius: var(--avand-border-radius);
             background: var(--sr-surface);
             color: var(--sr-text);
             font-size: 1rem;
@@ -152,7 +152,7 @@
         margin-block-start: .5rem;
         padding-inline: 1.5rem;
         border: 0;
-        border-radius: .75rem;
+        border-radius: var(--avand-border-radius);
         background: var(--sr-accent);
         color: var(--sr-on-accent);
         font-size: 1rem;
@@ -205,7 +205,7 @@
         inline-size: 100%;
         block-size: 3rem;
         border: 1px solid var(--sr-line);
-        border-radius: .75rem;
+        border-radius: var(--avand-border-radius);
         color: var(--sr-text);
         font-weight: 600;
         text-decoration: none;

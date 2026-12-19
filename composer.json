@@ -1,8 +1,9 @@
 {
-    "name": "xmen/xshop",
+    "name": "xmen/avandora",
     "type": "project",
     "description": "Very customizable and easy to use shopping system, open source project based on laravel",
     "keywords": [
+        "avandroa",
         "xshop",
         "e-shop",
         "laravel",

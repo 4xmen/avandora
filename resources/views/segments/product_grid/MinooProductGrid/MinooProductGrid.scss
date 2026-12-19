@@ -1,11 +1,11 @@
 /* Local tokens */
 .MinooProductGrid {
-    --mpg-text: var(--xshop-text);
-    --mpg-muted: color-mix(in srgb, var(--xshop-text) 55%, transparent);
-    --mpg-surface: color-mix(in srgb, var(--xshop-background, #fff) 30%, #fff);
-    --mpg-media: color-mix(in srgb, var(--xshop-text) 5%, var(--mpg-surface));
-    --mpg-accent: var(--xshop-primary);
-    --mpg-on-accent: var(--xshop-diff, #fff);
+    --mpg-text: var(--avand-text);
+    --mpg-muted: color-mix(in srgb, var(--avand-text) 55%, transparent);
+    --mpg-surface: color-mix(in srgb, var(--avand-background, #fff) 30%, #fff);
+    --mpg-media: color-mix(in srgb, var(--avand-text) 5%, var(--mpg-surface));
+    --mpg-accent: var(--avand-primary);
+    --mpg-on-accent: var(--avand-diff, #fff);
     --mpg-ease: cubic-bezier(.2, 0, 0, 1);
 
     position: relative;
@@ -20,7 +20,7 @@
         position: relative;
         aspect-ratio: 4 / 5;
         overflow: hidden;
-        border-radius: 1rem;
+        border-radius: var(--avand-border-radius);
         background: var(--mpg-media);
 
         img {
@@ -94,7 +94,7 @@
             justify-content: center;
             gap: .5rem;
             block-size: 2.75rem;
-            border-radius: .75rem;
+            border-radius: var(--avand-border-radius);
             background: var(--mpg-accent);
             color: var(--mpg-on-accent);
             font-size: .9375rem;

@@ -1,12 +1,12 @@
 /* Local tokens */
 .DefaultProductGrid {
-    --dpg-text: var(--xshop-text);
-    --dpg-muted: color-mix(in srgb, var(--xshop-text) 55%, transparent);
-    --dpg-line: color-mix(in srgb, var(--xshop-text) 10%, transparent);
-    --dpg-surface: color-mix(in srgb, var(--xshop-background, #fff) 30%, #fff);
-    --dpg-media: color-mix(in srgb, var(--xshop-text) 4%, var(--dpg-surface));
-    --dpg-accent: var(--xshop-primary);
-    --dpg-on-accent: var(--xshop-diff, #fff);
+    --dpg-text: var(--avand-text);
+    --dpg-muted: color-mix(in srgb, var(--avand-text) 55%, transparent);
+    --dpg-line: color-mix(in srgb, var(--avand-text) 10%, transparent);
+    --dpg-surface: color-mix(in srgb, var(--avand-background, #fff) 30%, #fff);
+    --dpg-media: color-mix(in srgb, var(--avand-text) 4%, var(--dpg-surface));
+    --dpg-accent: var(--avand-primary);
+    --dpg-on-accent: var(--avand-diff, #fff);
     --dpg-shadow: 0 12px 32px rgb(0 0 0 / 12%);
     --dpg-ease: cubic-bezier(.2, 0, 0, 1);
 
@@ -16,7 +16,7 @@
     block-size: 100%;
     overflow: hidden;
     border: 1px solid var(--dpg-line);
-    border-radius: 1rem;
+    border-radius: var(--avand-border-radius);
     background: var(--dpg-surface);
     color: var(--dpg-text);
     transition: box-shadow 200ms var(--dpg-ease), transform 200ms var(--dpg-ease), border-color 200ms var(--dpg-ease);
@@ -164,7 +164,7 @@
         place-items: center;
         inline-size: 2.5rem;
         block-size: 2.5rem;
-        border-radius: .75rem;
+        border-radius: var(--avand-border-radius);
         background: var(--dpg-accent);
         color: var(--dpg-on-accent);
         font-size: 1.125rem;

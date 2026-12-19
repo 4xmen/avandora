@@ -5,10 +5,10 @@
 
 /* Local tokens */
 .BottomPanel {
-    --bp-text: var(--xshop-text);
-    --bp-muted: color-mix(in srgb, var(--xshop-text) 60%, transparent);
-    --bp-surface: color-mix(in srgb, var(--xshop-background, #fff) 30%, #fff);
-    --bp-accent: var(--xshop-primary);
+    --bp-text: var(--avand-text);
+    --bp-muted: color-mix(in srgb, var(--avand-text) 60%, transparent);
+    --bp-surface: color-mix(in srgb, var(--avand-background, #fff) 30%, #fff);
+    --bp-accent: var(--avand-primary);
     --bp-ease: cubic-bezier(.2, 0, 0, 1);
 
     position: fixed;
@@ -23,8 +23,8 @@
     /* Floating dock */
     .bp-dock {
         inline-size: min(100%, 36rem);
-        border: 1px solid color-mix(in srgb, var(--xshop-text) 8%, transparent);
-        border-radius: 1.5rem;
+        border: 1px solid color-mix(in srgb, var(--avand-text) 8%, transparent);
+        border-radius: var(--avand-border-radius);
         background: color-mix(in srgb, var(--bp-surface) 88%, transparent);
         box-shadow: 0 12px 32px rgb(0 0 0 / 12%);
         backdrop-filter: blur(12px);

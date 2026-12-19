@@ -1,8 +1,8 @@
 /* Local tokens */
 .AuthorSlider {
-    --aus-bg: var(--author-slider-color, var(--xshop-secondary));
-    --aus-card: var(--author-slider-color2, var(--xshop-primary));
-    --aus-on: var(--xshop-diff, #fff);
+    --aus-bg: var(--author-slider-color, var(--avand-secondary));
+    --aus-card: var(--author-slider-color2, var(--avand-primary));
+    --aus-on: var(--avand-diff, #fff);
     --aus-ease: cubic-bezier(.2, 0, 0, 1);
 
     padding-block: clamp(2.5rem, 6vw, 4.5rem);
@@ -96,7 +96,7 @@
         grid-row: 1;
         aspect-ratio: 4 / 3;
         overflow: hidden;
-        border-radius: 1.5rem;
+        border-radius: var(--avand-border-radius);
         background: color-mix(in srgb, var(--aus-on) 12%, transparent);
 
         img {
@@ -113,7 +113,7 @@
         grid-row: 1;
         margin-inline-end: -4rem;
         padding: clamp(1.5rem, 3vw, 2.5rem);
-        border-radius: 1rem;
+        border-radius: var(--avand-border-radius);
         background: var(--aus-card);
         box-shadow: 0 12px 32px rgb(0 0 0 / 12%);
     }

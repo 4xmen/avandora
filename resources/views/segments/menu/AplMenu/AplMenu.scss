@@ -26,7 +26,7 @@
     }
 
     :focus-visible {
-        outline: 2px solid var(--xshop-primary);
+        outline: 2px solid var(--avand-primary);
         outline-offset: 2px;
     }
 
@@ -81,7 +81,7 @@
         align-items: center;
         block-size: 2.5rem;
         padding-inline: .875rem;
-        border-radius: .5rem;
+        border-radius: var(--avand-border-radius);
         font-size: .875rem;
         font-weight: 500;
         color: var(--apl-muted);
@@ -157,7 +157,7 @@
             transition: color 120ms;
 
             &:hover {
-                color: var(--xshop-primary);
+                color: var(--avand-primary);
             }
         }
     }
@@ -190,9 +190,9 @@
         gap: .5rem;
         block-size: 2.5rem;
         padding-inline: 1rem;
-        border-radius: .5rem;
-        background: var(--xshop-primary);
-        color: var(--xshop-diff);
+        border-radius: var(--avand-border-radius);
+        background: var(--avand-primary);
+        color: var(--avand-diff);
         font-size: .875rem;
         font-weight: 600;
         transition: filter 120ms;
@@ -240,9 +240,9 @@
         min-inline-size: 1.125rem;
         block-size: 1.125rem;
         padding-inline: .25rem;
-        border-radius: 1rem;
-        background: var(--xshop-primary);
-        color: var(--xshop-diff);
+        border-radius: var(--avand-border-radius);
+        background: var(--avand-primary);
+        color: var(--avand-diff);
         font-size: .6875rem;
         font-weight: 700;
         line-height: 1.125rem;
@@ -392,7 +392,7 @@ html.apl-locked {
 #apl-search {
     .modal-content {
         border: 0;
-        border-radius: 1rem;
+        border-radius: var(--avand-border-radius);
         box-shadow: 0 16px 40px rgb(0 0 0 / 25%);
         overflow: hidden;
     }

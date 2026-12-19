@@ -22,7 +22,7 @@ class SupporterBox
         $setting = new Setting();
         $setting->section = 'theme';
         $setting->key = $part->area_name . '_' . $part->part.'_text';
-        $setting->value = '<h2>Real people in xShop, ready when you are.</h2><p> Lorem ipsum dolor sit amet, consectetur adipisicing elit. Corporis dolor enim reprehenderit.</p>';
+        $setting->value = '<h2>Real people in Avandora, ready when you are.</h2><p> Lorem ipsum dolor sit amet, consectetur adipisicing elit. Corporis dolor enim reprehenderit.</p>';
         $setting->type = 'EDITOR';
         $setting->size = 12;
         $setting->title =  $part->area_name . ' ' . $part->part .' text';

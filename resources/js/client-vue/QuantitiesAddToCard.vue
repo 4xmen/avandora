@@ -162,8 +162,8 @@ export default {
 }
 
 .q {
-    border: 1px solid var(--xshop-primary);
-    border-radius: var(--xshop-border-radius);
+    border: 1px solid var(--avand-primary);
+    border-radius: var(--avand-border-radius);
     margin-bottom: .5rem;
     align-items: center;
     cursor: pointer;
@@ -172,8 +172,8 @@ export default {
 
 
     &:hover {
-        background: var(--xshop-primary);
-        color: var(--xshop-diff);
+        background: var(--avand-primary);
+        color: var(--avand-diff);
     }
 }
 
@@ -185,8 +185,8 @@ export default {
 }
 
 .selected-q {
-    background: var(--xshop-secondary);
-    color: var(--xshop-diff2);
+    background: var(--avand-secondary);
+    color: var(--avand-diff2);
 }
 
 </style>

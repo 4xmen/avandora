@@ -70,7 +70,7 @@ export default {
         color: goldenrod;
 
         &.selected{
-            color:var(--xshop-primary);
+            color:var(--avand-primary);
         }
     }
 }

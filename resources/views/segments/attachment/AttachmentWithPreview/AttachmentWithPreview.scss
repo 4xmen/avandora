@@ -1,10 +1,10 @@
 /* Local tokens */
 .AttachmentWithPreview {
-    --awp-accent: var(--xshop-primary);
-    --awp-surface: color-mix(in srgb, var(--xshop-background, #fff) 30%, #fff);
-    --awp-line: color-mix(in srgb, var(--xshop-text, #111) 10%, transparent);
-    --awp-muted: color-mix(in srgb, var(--xshop-text, #111) 62%, transparent);
-    --awp-tint: color-mix(in srgb, var(--xshop-text, #111) 5%, transparent);
+    --awp-accent: var(--avand-primary);
+    --awp-surface: color-mix(in srgb, var(--avand-background, #fff) 30%, #fff);
+    --awp-line: color-mix(in srgb, var(--avand-text, #111) 10%, transparent);
+    --awp-muted: color-mix(in srgb, var(--avand-text, #111) 62%, transparent);
+    --awp-tint: color-mix(in srgb, var(--avand-text, #111) 5%, transparent);
     --awp-stage: #0e0f12;
     --awp-ease: cubic-bezier(.2, 0, 0, 1);
 
@@ -47,7 +47,7 @@
         span {
             max-inline-size: 28ch;
             overflow: hidden;
-            color: var(--xshop-text, #111);
+            color: var(--avand-text, #111);
             text-overflow: ellipsis;
             white-space: nowrap;
         }
@@ -107,7 +107,7 @@
         gap: 1rem;
         padding: 1.25rem;
         border: 1px solid var(--awp-line);
-        border-radius: 1rem;
+        border-radius: var(--avand-border-radius);
         background: var(--awp-surface);
 
         @media (min-width: 992px) {
@@ -135,7 +135,7 @@
         place-items: center;
         inline-size: 3.5rem;
         block-size: 3.5rem;
-        border-radius: .75rem;
+        border-radius: var(--avand-border-radius);
         background: color-mix(in srgb, var(--k) 12%, transparent);
         color: var(--k);
         font-size: 1.75rem;
@@ -173,7 +173,7 @@
         gap: .5rem;
         min-block-size: 3rem;
         padding-inline: 1.25rem;
-        border-radius: .75rem;
+        border-radius: var(--avand-border-radius);
         background: var(--awp-accent);
         color: #fff;
         font-weight: 700;
@@ -203,7 +203,7 @@
     .awp-audio .mp3-player {
         padding: 1rem 1.25rem 1.25rem;
         border: 1px solid var(--awp-line);
-        border-radius: 1rem;
+        border-radius: var(--avand-border-radius);
         background: var(--awp-surface);
     }
 
@@ -215,7 +215,7 @@
     .awp-audio .mp3-player .seekbar {
         block-size: 6px;
         margin: 0;
-        border-radius: 999px;
+        border-radius: var(--avand-border-radius);
         background: var(--awp-tint);
         transition: block-size 120ms var(--awp-ease);
     }
@@ -272,7 +272,7 @@
     .awp-audio .mp3-player .p-btn {
         inline-size: 2.5rem;
         block-size: 2.5rem;
-        border-radius: .75rem;
+        border-radius: var(--avand-border-radius);
         background: transparent;
         color: inherit;
         font-size: 1.25rem;
@@ -309,7 +309,7 @@
     /* Video preview */
     .awp-video {
         overflow: hidden;
-        border-radius: 1rem;
+        border-radius: var(--avand-border-radius);
         background: var(--awp-stage);
     }
 
@@ -379,7 +379,7 @@
 
     .awp-video .mp4-player .seekbar {
         block-size: 4px;
-        border-radius: 999px;
+        border-radius: var(--avand-border-radius);
         background: color-mix(in srgb, #fff 18%, transparent);
         transition: block-size 120ms var(--awp-ease);
 
@@ -437,7 +437,7 @@
     .awp-video .mp4-player .p-btn {
         inline-size: 2.5rem;
         block-size: 2.5rem;
-        border-radius: .75rem;
+        border-radius: var(--avand-border-radius);
         background: transparent;
         font-size: 1.25rem;
 
@@ -503,7 +503,7 @@
         img {
             max-inline-size: 100%;
             block-size: auto;
-            border-radius: .75rem;
+            border-radius: var(--avand-border-radius);
         }
     }
 

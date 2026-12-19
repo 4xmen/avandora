@@ -2,17 +2,17 @@
 
 a, a:visited {
     text-decoration: none;
-    color: var(--xshop-primary);
+    color: var(--avand-primary);
 
     &:hover {
-        color: var(--xshop-secondary);
+        color: var(--avand-secondary);
     }
 }
 
 blockquote p,q p {
     padding: 1rem;
         background: rgba(118, 118, 118, 0.34);
-        border-radius: var(--xshop-border-radius);
+        border-radius: var(--avand-border-radius);
 
     &:before{
         content: '“ ';
@@ -49,61 +49,61 @@ blockquote p,q p {
     overflow: hidden;
 }
 .btn {
-    border-radius: var(--xshop-border-radius);
+    border-radius: var(--avand-border-radius);
     font-family: VazirXUI, sans-serif;
 }
 
 .btn-primary {
-    background: var(--xshop-primary);
-    border-color: var(--xshop-primary);
-    color: var(--xshop-diff) !important;
+    background: var(--avand-primary);
+    border-color: var(--avand-primary);
+    color: var(--avand-diff) !important;
 
     &:hover {
-        border-color: var(--xshop-primary);
-        background: var(--xshop-secondary);;
+        border-color: var(--avand-primary);
+        background: var(--avand-secondary);;
     }
 }
 
 .btn-outline-primary {
-    border-color: var(--xshop-primary);
-    color: var(--xshop-primary);
+    border-color: var(--avand-primary);
+    color: var(--avand-primary);
 
     &:hover {
-        border-color: var(--xshop-secondary);
-        color: var(--xshop-diff2) !important;
-        background: var(--xshop-secondary);;
+        border-color: var(--avand-secondary);
+        color: var(--avand-diff2) !important;
+        background: var(--avand-secondary);;
     }
 }
 
 .btn-secondary {
-    background: var(--xshop-secondary);
-    border-color: var(--xshop-secondary);
-    color: var(--xshop-diff2) !important;
+    background: var(--avand-secondary);
+    border-color: var(--avand-secondary);
+    color: var(--avand-diff2) !important;
 
     &:hover {
-        border-color: var(--xshop-primary);
-        background: var(--xshop-secondary);;
+        border-color: var(--avand-primary);
+        background: var(--avand-secondary);;
     }
 }
 
 .btn-outline-secondary {
-    border-color: var(--xshop-secondary);
-    color: var(--xshop-secondary);
+    border-color: var(--avand-secondary);
+    color: var(--avand-secondary);
 
     &:hover {
-        border-color: var(--xshop-primary);
-        color: var(--xshop-diff) !important;
-        background: var(--xshop-primary);;
+        border-color: var(--avand-primary);
+        color: var(--avand-diff) !important;
+        background: var(--avand-primary);;
     }
 }
 
 .btn-outline-invert {
-    border-color: var(--xshop-diff);
-    color: var(--xshop-diff);
+    border-color: var(--avand-diff);
+    color: var(--avand-diff);
 
     &:hover {
-        background: var(--xshop-diff);
-        color: var(--xshop-primary);
+        background: var(--avand-diff);
+        color: var(--avand-primary);
     }
 }
 
@@ -121,28 +121,28 @@ ul.pagination {
 
     .page-item {
         .page-link {
-            color: var(--xshop-primary);
+            color: var(--avand-primary);
 
             &:hover {
-                background: var(--xshop-secondary);
-                color: var(--xshop-diff2);
+                background: var(--avand-secondary);
+                color: var(--avand-diff2);
             }
         }
     }
 
     .page-item.active {
         .page-link {
-            background: var(--xshop-primary);
+            background: var(--avand-primary);
             border-color: transparent;
-            color: var(--xshop-diff);
+            color: var(--avand-diff);
         }
 
     }
 }
 
 .form-check-input:checked {
-    background-color: var(--xshop-primary);
-    border-right-color: var(--xshop-secondary);
+    background-color: var(--avand-primary);
+    border-right-color: var(--avand-secondary);
 }
 
 .modal.lightbox {
@@ -150,15 +150,15 @@ ul.pagination {
 
     .ratio {
         background: #33333355 !important;
-        border-radius: var(--xshop-border-radius);
+        border-radius: var(--avand-border-radius);
         overflow: hidden;
     }
 }
 
 
 .custom-tooltip {
-    --bs-tooltip-bg: var(--xshop-primary);
-    --bs-tooltip-color: var(--xshop-diff);
+    --bs-tooltip-bg: var(--avand-primary);
+    --bs-tooltip-color: var(--avand-diff);
 }
 
 

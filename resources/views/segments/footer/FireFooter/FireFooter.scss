@@ -1,7 +1,7 @@
 /* Local tokens */
 .FireFooter {
-    --ff-bg: var(--xshop-primary);
-    --ff-color: var(--xshop-diff, #fff);
+    --ff-bg: var(--avand-primary);
+    --ff-color: var(--avand-diff, #fff);
     --ff-muted: color-mix(in srgb, var(--ff-color) 78%, transparent);
     --ff-line: color-mix(in srgb, var(--ff-color) 24%, transparent);
     --ff-ease: cubic-bezier(.2, 0, 0, 1);

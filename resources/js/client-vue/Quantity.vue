@@ -90,7 +90,7 @@ export default {
     grid-template-columns: 2fr 1fr;
     width: 90px;
     height: 50px;
-    border-radius: var(--xshop-border-radius);
+    border-radius: var(--avand-border-radius);
 
     .val{
         display: flex;
@@ -108,8 +108,8 @@ export default {
         }
 
         &:hover{
-            background: var(--xshop-primary);
-            color: var(--xshop-diff);
+            background: var(--avand-primary);
+            color: var(--avand-diff);
         }
     }
 

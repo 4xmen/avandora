@@ -1,0 +1,91 @@
+.content {
+    /* Base table: fluid width, min-width forced to auto so inline min-width never causes horizontal scroll */
+    table {
+        width: 100%;
+        min-width: auto !important;
+        border-collapse: collapse;
+
+        th,
+        td {
+            border: 1px solid #ccc;
+            padding: 10px;
+        }
+
+        /* Below 900px: every row becomes a card of "label | value" lines */
+        @media (max-width: 900px) {
+            /* Remove table layout behavior from all table elements */
+            &,
+            thead,
+            tbody,
+            tfoot,
+            tr {
+                display: block;
+                width: 100%;
+                box-sizing: border-box;
+            }
+
+            /* Hide the header (thead, or a first row made only of th) but keep it for screen readers */
+            thead,
+            tbody > tr:first-child:not(:has(> td)) {
+                position: absolute;
+                width: 1px;
+                height: 1px;
+                overflow: hidden;
+                clip: rect(0 0 0 0);
+                white-space: nowrap;
+            }
+
+            /* Each data row becomes a separate card */
+            tr {
+                margin-bottom: 16px;
+                border: 1px solid #ccc;
+            }
+
+            /* Each cell: label on one side, value on the other */
+            td {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                align-items: center;
+                gap: 10px;
+                border: 0;
+                border-bottom: 1px solid #ccc;
+                text-align: center;
+
+                &:last-child {
+                    border-bottom: 0;
+                }
+
+                /* Label text comes from data-label, which the script below fills in */
+                &::before {
+                    content: attr(data-label);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    align-self: stretch;
+                    font-weight: bold;
+                    padding-inline-end: 10px;
+                    border-inline-end: 1px solid #ccc;
+                }
+            }
+
+            /* Footer row (tfoot, or a last row made only of th): cells side by side */
+            tfoot tr,
+            tbody > tr:last-child:not(:has(> td)) {
+                display: flex;
+                background: #f6f6f6;
+
+                th {
+                    display: block;
+                    flex: 1;
+                    border: 0;
+                    text-align: center;
+                }
+
+                /* Divider between the footer label and its value */
+                th + th {
+                    border-inline-start: 1px solid #ccc;
+                }
+            }
+        }
+    }
+}

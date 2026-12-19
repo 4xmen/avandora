@@ -1,8 +1,8 @@
 /* Local tokens */
 #LoginPatternBg {
-    --lpb-accent: var(--xshop-primary);
-    --lpb-on-accent: var(--xshop-diff, #fff);
-    --lpb-text: var(--xshop-text, #111);
+    --lpb-accent: var(--avand-primary);
+    --lpb-on-accent: var(--avand-diff, #fff);
+    --lpb-text: var(--avand-text, #111);
     --lpb-surface: #fff;
     --lpb-line: color-mix(in srgb, var(--lpb-text) 14%, transparent);
     --lpb-muted: color-mix(in srgb, var(--lpb-text) 62%, transparent);
@@ -19,7 +19,7 @@
     isolation: isolate;
 
     /* Background */
-    background: linear-gradient(135deg, var(--login-bg-color-1, var(--xshop-primary)), var(--login-bg-color-2, var(--xshop-secondary)));
+    background: linear-gradient(135deg, var(--login-bg-color-1, var(--avand-primary)), var(--login-bg-color-2, var(--avand-secondary)));
 
     &::before,
     &::after {
@@ -48,7 +48,7 @@
         inline-size: 100%;
         max-inline-size: 26rem;
         padding: clamp(1.5rem, 4vw, 2rem);
-        border-radius: 1rem;
+        border-radius: var(--avand-border-radius);
         background: var(--lpb-surface);
         box-shadow: 0 24px 48px -16px rgba(10, 12, 16, .4);
         animation: lpb-rise 320ms var(--lpb-ease) both;
@@ -69,7 +69,7 @@
         place-items: center;
         inline-size: 3rem;
         block-size: 3rem;
-        border-radius: .75rem;
+        border-radius: var(--avand-border-radius);
         background: color-mix(in srgb, var(--lpb-accent) 12%, transparent);
         color: var(--lpb-accent);
         font-size: 1.5rem;
@@ -95,7 +95,7 @@
         margin-block-end: 1rem;
         padding: .75rem 1rem;
         border: 0;
-        border-radius: .75rem;
+        border-radius: var(--avand-border-radius);
         font-size: .875rem;
         line-height: 1.6;
 
@@ -161,7 +161,7 @@
             block-size: 3rem;
             padding-inline: 2.75rem 1rem;
             border: 1px solid var(--lpb-line);
-            border-radius: .75rem;
+            border-radius: var(--avand-border-radius);
             background: var(--lpb-surface);
             color: var(--lpb-text);
             font-size: 1rem;
@@ -207,7 +207,7 @@
         block-size: 2.5rem;
         padding: 0;
         border: 0;
-        border-radius: .5rem;
+        border-radius: var(--avand-border-radius);
         background: none;
         color: var(--lpb-muted);
         font-size: 1.125rem;
@@ -249,7 +249,7 @@
         margin-block-start: .5rem;
         padding-inline: 1.5rem;
         border: 0;
-        border-radius: .75rem;
+        border-radius: var(--avand-border-radius);
         background: var(--lpb-accent);
         color: var(--lpb-on-accent);
         font-size: 1rem;
@@ -315,7 +315,7 @@
         inline-size: 100%;
         block-size: 3rem;
         border: 1px solid var(--lpb-line);
-        border-radius: .75rem;
+        border-radius: var(--avand-border-radius);
         color: var(--lpb-text);
         font-weight: 600;
         text-decoration: none;

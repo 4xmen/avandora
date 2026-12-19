@@ -1,11 +1,11 @@
 /* Local tokens */
 .PedramProducts {
-    --pp-bg: var(--pedi-bg-color, var(--xshop-primary));
+    --pp-bg: var(--pedi-bg-color, var(--avand-primary));
     --pp-on: var(--pedi-text-color, #fff);
-    --pp-text: var(--xshop-text);
-    --pp-muted: color-mix(in srgb, var(--xshop-text) 58%, transparent);
-    --pp-surface: color-mix(in srgb, var(--xshop-background, #fff) 30%, #fff);
-    --pp-media: color-mix(in srgb, var(--xshop-text) 5%, var(--pp-surface));
+    --pp-text: var(--avand-text);
+    --pp-muted: color-mix(in srgb, var(--avand-text) 58%, transparent);
+    --pp-surface: color-mix(in srgb, var(--avand-background, #fff) 30%, #fff);
+    --pp-media: color-mix(in srgb, var(--avand-text) 5%, var(--pp-surface));
     --pp-ease: cubic-bezier(.2, 0, 0, 1);
 
     padding-block: clamp(2.5rem, 6vw, 4.5rem);
@@ -14,7 +14,7 @@
     .pp-panel {
         position: relative;
         padding: clamp(1.25rem, 4vw, 3rem);
-        border-radius: 1.5rem;
+        border-radius: var(--avand-border-radius);
         background:
             radial-gradient(120% 80% at 100% 0, color-mix(in srgb, var(--pp-on) 14%, transparent), transparent 60%),
             var(--pp-bg);
@@ -64,7 +64,7 @@
         max-inline-size: 100%;
         padding: .25rem;
         overflow-x: auto;
-        border-radius: 999px;
+        border-radius: var(--avand-border-radius);
         background: color-mix(in srgb, var(--pp-on) 16%, transparent);
         scrollbar-width: none;
 
@@ -78,7 +78,7 @@
         block-size: 2.5rem;
         padding-inline: 1.25rem;
         border: 0;
-        border-radius: 999px;
+        border-radius: var(--avand-border-radius);
         background: transparent;
         color: inherit;
         font-size: .9375rem;
@@ -113,7 +113,7 @@
         gap: 1rem;
         padding: .75rem;
         padding-inline-end: 1.25rem;
-        border-radius: 1rem;
+        border-radius: var(--avand-border-radius);
         background: var(--pp-surface);
         color: var(--pp-text);
         text-decoration: none;
@@ -133,7 +133,7 @@
         inline-size: 5rem;
         block-size: 5rem;
         overflow: hidden;
-        border-radius: .75rem;
+        border-radius: var(--avand-border-radius);
         background: var(--pp-media);
 
         img {

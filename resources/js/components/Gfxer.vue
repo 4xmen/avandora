@@ -201,12 +201,12 @@ export default {
             document.querySelectorAll('.preview-frame').forEach( (preview) =>  {
                 let doc = iframeRef(preview);
                 let sty =  doc.documentElement.style ;
-                sty.setProperty('--xshop-primary',newVal.primary);
-                sty.setProperty('--xshop-background',newVal.background);
-                sty.setProperty('--xshop-secondary',newVal.secondary);
-                sty.setProperty('--xshop-text',newVal.text);
-                sty.setProperty('--xshop-border-radius',newVal['border-radius']);
-                sty.setProperty('--xshop-shadow',newVal.shadow);
+                sty.setProperty('--avand-primary',newVal.primary);
+                sty.setProperty('--avand-background',newVal.background);
+                sty.setProperty('--avand-secondary',newVal.secondary);
+                sty.setProperty('--avand-text',newVal.text);
+                sty.setProperty('--avand-border-radius',newVal['border-radius']);
+                sty.setProperty('--avand-shadow',newVal.shadow);
                 let newContainer = 'container';
                 let oldContainer = 'container-fluid';
                 if (newVal.container == 'container-fluid'){

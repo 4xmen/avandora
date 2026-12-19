@@ -1,8 +1,8 @@
 /* Local tokens */
 .ParallaxFooter {
-    --pf-bg: color-mix(in srgb, var(--xshop-secondary, #1f2328) 35%, #0d0f12);
+    --pf-bg: color-mix(in srgb, var(--avand-secondary, #1f2328) 35%, #0d0f12);
     --pf-color: #fff;
-    --pf-accent: var(--xshop-primary);
+    --pf-accent: var(--avand-primary);
     --pf-muted: color-mix(in srgb, var(--pf-color) 78%, transparent);
     --pf-line: color-mix(in srgb, var(--pf-color) 24%, transparent);
     --pf-ease: cubic-bezier(.2, 0, 0, 1);
@@ -113,7 +113,7 @@
             &:hover {
                 border-color: var(--pf-accent);
                 background: var(--pf-accent);
-                color: var(--xshop-diff, #fff);
+                color: var(--avand-diff, #fff);
             }
         }
     }

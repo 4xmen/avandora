@@ -1,7 +1,7 @@
 /* Local tokens */
 .TimerUnderConstruction {
-    --uc-accent: var(--xshop-primary);
-    --uc-text: var(--xshop-text, #111);
+    --uc-accent: var(--avand-primary);
+    --uc-text: var(--avand-text, #111);
     --uc-surface: #fff;
     --uc-line: color-mix(in srgb, var(--uc-text) 10%, transparent);
     --uc-muted: color-mix(in srgb, var(--uc-text) 62%, transparent);
@@ -29,7 +29,7 @@
         inline-size: min(100%, 40rem);
         padding: clamp(2rem, 5vw, 3rem) clamp(1.25rem, 5vw, 3rem);
         border: 1px solid var(--uc-line);
-        border-radius: 1rem;
+        border-radius: var(--avand-border-radius);
         background: var(--uc-surface);
         box-shadow: 0 24px 60px -32px rgba(10, 12, 16, .35);
         overflow: hidden;
@@ -93,7 +93,7 @@
         gap: .25rem;
         padding: clamp(.75rem, 2.5vw, 1.25rem) .25rem;
         border: 1px solid var(--uc-line);
-        border-radius: .75rem;
+        border-radius: var(--avand-border-radius);
         background: color-mix(in srgb, var(--uc-accent) 5%, var(--uc-surface));
     }
 

@@ -1,11 +1,11 @@
 /* Local tokens */
 .PostIndexImage {
-    --pi-text: var(--xshop-text);
-    --pi-muted: color-mix(in srgb, var(--xshop-text) 62%, transparent);
-    --pi-line: color-mix(in srgb, var(--xshop-text) 12%, transparent);
-    --pi-surface: color-mix(in srgb, var(--xshop-background, #fff) 30%, #fff);
-    --pi-media: color-mix(in srgb, var(--xshop-text) 6%, var(--pi-surface));
-    --pi-accent: var(--xshop-primary);
+    --pi-text: var(--avand-text);
+    --pi-muted: color-mix(in srgb, var(--avand-text) 62%, transparent);
+    --pi-line: color-mix(in srgb, var(--avand-text) 12%, transparent);
+    --pi-surface: color-mix(in srgb, var(--avand-background, #fff) 30%, #fff);
+    --pi-media: color-mix(in srgb, var(--avand-text) 6%, var(--pi-surface));
+    --pi-accent: var(--avand-primary);
     --pi-ease: cubic-bezier(.2, 0, 0, 1);
 
     padding-block: clamp(2.5rem, 6vw, 4.5rem);
@@ -30,7 +30,7 @@
             inline-size: 2.5rem;
             block-size: 4px;
             margin: 0 auto .875rem;
-            border-radius: 999px;
+            border-radius: var(--avand-border-radius);
             background: var(--pi-accent);
         }
 
@@ -69,7 +69,7 @@
         flex-direction: column;
         overflow: hidden;
         border: 1px solid var(--pi-line);
-        border-radius: 1rem;
+        border-radius: var(--avand-border-radius);
         background: var(--pi-surface);
         transition: box-shadow 200ms var(--pi-ease), transform 200ms var(--pi-ease), border-color 200ms var(--pi-ease);
 
@@ -171,7 +171,7 @@
         block-size: 2.75rem;
         padding-inline: 1.5rem;
         border: 1px solid var(--pi-line);
-        border-radius: 999px;
+        border-radius: var(--avand-border-radius);
         color: inherit;
         font-size: .9375rem;
         font-weight: 600;

@@ -25,14 +25,14 @@ const bigEnough = (p) => existsSync(p) && statSync(p).size > 10;
 const appVarsFile = join(customScssDir, '_app_variables.scss');
 if (!existsSync(appVarsFile)) {
   const vars = {
-    'xshop-background': '#ffffff',
-    'xshop-primary': '#6e0000',
-    'xshop-diff': '#ffffff',
-    'xshop-diff2': '#ffffff',
-    'xshop-secondary': '#ff0000',
-    'xshop-text': '#111111',
-    'xshop-border-radius': '7px',
-    'xshop-shadow': '2px 2px 4px #777777',
+    'avand-background': '#ffffff',
+    'avand-primary': '#6e0000',
+    'avand-diff': '#ffffff',
+    'avand-diff2': '#ffffff',
+    'avand-secondary': '#ff0000',
+    'avand-text': '#111111',
+    'avand-border-radius': '7px',
+    'avand-shadow': '2px 2px 4px #777777',
   };
   let out = '// generated at build time (default theme)\n';
   for (const [k, v] of Object.entries(vars)) out += `$${k}:${v};\n`;

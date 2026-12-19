@@ -36,13 +36,13 @@ class SettingSeeder extends Seeder
                     'title' => __("Subtitle"),
                     'key' => 'subtitle',
                     'type' => 'TEXT',
-                    'value' => 'another shop with xShop',
+                    'value' => 'another shop with Avandora',
                 ],
                 [
                     'title' => __("copyright"),
                     'key' => 'copyright',
                     'type' => 'TEXT',
-                    'value' => 'xShop community © ' . date('Y'),
+                    'value' => 'Avandora community © ' . date('Y'),
                 ],
                 [
                     'title' => __("Twitter (x)"),

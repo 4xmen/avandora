@@ -1,12 +1,12 @@
 /* Local tokens */
 .RitterProducts {
-    --rp-text: var(--xshop-text);
-    --rp-muted: color-mix(in srgb, var(--xshop-text) 58%, transparent);
-    --rp-line: color-mix(in srgb, var(--xshop-text) 10%, transparent);
-    --rp-surface: color-mix(in srgb, var(--xshop-background, #fff) 30%, #fff);
-    --rp-media: color-mix(in srgb, var(--xshop-text) 4%, var(--rp-surface));
-    --rp-accent: var(--xshop-primary);
-    --rp-on-accent: var(--xshop-diff, #fff);
+    --rp-text: var(--avand-text);
+    --rp-muted: color-mix(in srgb, var(--avand-text) 58%, transparent);
+    --rp-line: color-mix(in srgb, var(--avand-text) 10%, transparent);
+    --rp-surface: color-mix(in srgb, var(--avand-background, #fff) 30%, #fff);
+    --rp-media: color-mix(in srgb, var(--avand-text) 4%, var(--rp-surface));
+    --rp-accent: var(--avand-primary);
+    --rp-on-accent: var(--avand-diff, #fff);
     --rp-ease: cubic-bezier(.2, 0, 0, 1);
 
     padding-block: clamp(2.5rem, 6vw, 4.5rem);
@@ -25,7 +25,7 @@
         flex-direction: column;
         overflow: hidden;
         border: 1px solid var(--rp-line);
-        border-radius: 1rem;
+        border-radius: var(--avand-border-radius);
         background: var(--rp-surface);
         transition: box-shadow 200ms var(--rp-ease), border-color 200ms var(--rp-ease);
 
@@ -172,7 +172,7 @@
         gap: .25rem;
         block-size: 2.5rem;
         padding-inline: 1rem;
-        border-radius: 999px;
+        border-radius: var(--avand-border-radius);
         background: var(--rp-accent);
         color: var(--rp-on-accent);
         font-size: .875rem;

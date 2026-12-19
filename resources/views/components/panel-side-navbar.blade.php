@@ -1,7 +1,7 @@
 <nav id="panel-navbar">
     <ul>
         <li data-bs-toggle="tooltip" data-bs-placement="auto" data-bs-custom-class="custom-tooltip"
-            data-bs-title="{{__("xShop")}}">
+            data-bs-title="{{__("Avandora")}}">
             <a href="{{route('client.welcome')}}" target="_blank">
                 <i class="ri-home-smile-fill"></i>
             </a>

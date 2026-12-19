@@ -1,11 +1,11 @@
 /* Local tokens, colors come from the part settings */
 .SarvMenu {
-    --sv-bg: var(--sarv-bg, var(--xshop-background));
-    --sv-text: var(--sarv-color, var(--xshop-text));
+    --sv-bg: var(--sarv-bg, var(--avand-background));
+    --sv-text: var(--sarv-color, var(--avand-text));
     --sv-muted: color-mix(in srgb, var(--sv-text) 62%, transparent);
     --sv-line: color-mix(in srgb, var(--sv-text) 10%, transparent);
     --sv-field: color-mix(in srgb, var(--sv-text) 5%, var(--sv-bg));
-    --sv-hover: color-mix(in srgb, var(--xshop-primary) 10%, transparent);
+    --sv-hover: color-mix(in srgb, var(--avand-primary) 10%, transparent);
     --sv-top-h: 4.5rem;
     --sv-nav-h: 3rem;
     --sv-ease: cubic-bezier(.2, 0, 0, 1);
@@ -26,7 +26,7 @@
     }
 
     :focus-visible {
-        outline: 2px solid var(--xshop-primary);
+        outline: 2px solid var(--avand-primary);
         outline-offset: 2px;
     }
 
@@ -74,12 +74,12 @@
         block-size: 2.75rem;
         padding-inline: 1rem;
         border: 1px solid transparent;
-        border-radius: .75rem;
+        border-radius: var(--avand-border-radius);
         background: var(--sv-field);
         transition: border-color 120ms, background-color 120ms;
 
         &:focus-within {
-            border-color: var(--xshop-primary);
+            border-color: var(--avand-primary);
             background: var(--sv-bg);
         }
 
@@ -115,7 +115,7 @@
         block-size: 2.75rem;
         padding-inline: 1rem;
         border: 1px solid var(--sv-line);
-        border-radius: .75rem;
+        border-radius: var(--avand-border-radius);
         font-size: .875rem;
         font-weight: 600;
         white-space: nowrap;
@@ -126,8 +126,8 @@
         }
 
         &:hover {
-            border-color: var(--xshop-primary);
-            color: var(--xshop-primary);
+            border-color: var(--avand-primary);
+            color: var(--avand-primary);
         }
     }
 
@@ -144,7 +144,7 @@
         inline-size: 2.75rem;
         block-size: 2.75rem;
         border: 0;
-        border-radius: .75rem;
+        border-radius: var(--avand-border-radius);
         background: transparent;
         color: inherit;
         font-size: 1.375rem;
@@ -153,7 +153,7 @@
 
         &:hover {
             background: var(--sv-hover);
-            color: var(--xshop-primary);
+            color: var(--avand-primary);
         }
     }
 
@@ -164,9 +164,9 @@
         min-inline-size: 1.125rem;
         block-size: 1.125rem;
         padding-inline: .25rem;
-        border-radius: 1rem;
-        background: var(--xshop-primary);
-        color: var(--xshop-diff);
+        border-radius: var(--avand-border-radius);
+        background: var(--avand-primary);
+        color: var(--avand-diff);
         font-size: .6875rem;
         font-weight: 700;
         line-height: 1.125rem;
@@ -224,7 +224,7 @@
             inset-block-end: 0;
             block-size: 2px;
             border-radius: 2px;
-            background: var(--xshop-primary);
+            background: var(--avand-primary);
             transform: scaleX(0);
             transition: transform 200ms var(--sv-ease);
         }
@@ -249,7 +249,7 @@
         gap: .5rem;
         font-size: .875rem;
         font-weight: 600;
-        color: var(--xshop-primary);
+        color: var(--avand-primary);
         white-space: nowrap;
 
         i {
@@ -302,7 +302,7 @@
         margin-block-end: 1.25rem;
         font-size: .875rem;
         font-weight: 600;
-        color: var(--xshop-primary);
+        color: var(--avand-primary);
 
         i:dir(rtl) {
             transform: scaleX(-1);
@@ -321,12 +321,12 @@
         gap: .5rem;
         margin-block-end: .5rem;
         padding-inline-start: .5rem;
-        border-inline-start: 2px solid var(--xshop-primary);
+        border-inline-start: 2px solid var(--avand-primary);
         font-size: .9375rem;
         font-weight: 700;
 
         &:hover {
-            color: var(--xshop-primary);
+            color: var(--avand-primary);
         }
     }
 
@@ -339,7 +339,7 @@
         transition: color 120ms;
 
         &:hover {
-            color: var(--xshop-primary);
+            color: var(--avand-primary);
         }
     }
 
@@ -490,7 +490,7 @@
             inline-size: 3rem;
             block-size: 3rem;
             border: 0;
-            border-radius: .5rem;
+            border-radius: var(--avand-border-radius);
             background: transparent;
             color: var(--sv-muted);
             font-size: 1.25rem;

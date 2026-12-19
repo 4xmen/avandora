@@ -10,7 +10,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 
 /**
- * @OA\Info(title="xShop API", version="1.0.0")
+ * @OA\Info(title="Avandora API", version="1.0.0")
  */
 /**
  * @OA\PathItem(path="/api/v1")

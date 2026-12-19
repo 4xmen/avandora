@@ -1,11 +1,11 @@
 /* Local tokens */
 .PostsIconSimple {
-    --pis-text: var(--xshop-text);
-    --pis-muted: color-mix(in srgb, var(--xshop-text) 62%, transparent);
-    --pis-line: color-mix(in srgb, var(--xshop-text) 10%, transparent);
-    --pis-surface: color-mix(in srgb, var(--xshop-background, #fff) 30%, #fff);
-    --pis-accent: var(--xshop-primary);
-    --pis-on-accent: var(--xshop-diff, #fff);
+    --pis-text: var(--avand-text);
+    --pis-muted: color-mix(in srgb, var(--avand-text) 62%, transparent);
+    --pis-line: color-mix(in srgb, var(--avand-text) 10%, transparent);
+    --pis-surface: color-mix(in srgb, var(--avand-background, #fff) 30%, #fff);
+    --pis-accent: var(--avand-primary);
+    --pis-on-accent: var(--avand-diff, #fff);
     --pis-ease: cubic-bezier(.2, 0, 0, 1);
 
     padding-block: clamp(2.5rem, 6vw, 4.5rem);
@@ -59,7 +59,7 @@
         gap: .625rem;
         padding: clamp(1.25rem, 2.5vw, 1.75rem);
         border: 1px solid var(--pis-line);
-        border-radius: 1rem;
+        border-radius: var(--avand-border-radius);
         background: var(--pis-surface);
         transition: box-shadow 200ms var(--pis-ease), transform 200ms var(--pis-ease), border-color 200ms var(--pis-ease);
 
@@ -85,7 +85,7 @@
         inline-size: 3.5rem;
         block-size: 3.5rem;
         margin-block-end: .375rem;
-        border-radius: 1rem;
+        border-radius: var(--avand-border-radius);
         background: color-mix(in srgb, var(--pis-accent) 12%, transparent);
         color: var(--pis-accent);
         font-size: 1.75rem;

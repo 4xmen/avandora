@@ -1,8 +1,8 @@
 /* Local tokens */
 .GridGroup {
-    --ggr-media: color-mix(in srgb, var(--xshop-text) 6%, var(--xshop-background, #fff));
-    --ggr-accent: var(--xshop-primary);
-    --ggr-on-accent: var(--xshop-diff, #fff);
+    --ggr-media: color-mix(in srgb, var(--avand-text) 6%, var(--avand-background, #fff));
+    --ggr-accent: var(--avand-primary);
+    --ggr-on-accent: var(--avand-diff, #fff);
     --ggr-ease: cubic-bezier(.2, 0, 0, 1);
 
     padding-block: clamp(2.5rem, 6vw, 4.5rem);
@@ -19,7 +19,7 @@
         position: relative;
         display: block;
         overflow: hidden;
-        border-radius: 1rem;
+        border-radius: var(--avand-border-radius);
         background: var(--ggr-media);
         color: #fff;
         text-decoration: none;
@@ -100,7 +100,7 @@
         align-items: center;
         gap: .25rem;
         padding: .125rem .625rem;
-        border-radius: 999px;
+        border-radius: var(--avand-border-radius);
         background: rgb(255 255 255 / 22%);
         font-size: .75rem;
         font-weight: 600;

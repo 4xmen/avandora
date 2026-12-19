@@ -9,7 +9,7 @@
 
     position: relative;
     overflow: hidden;
-    background: color-mix(in srgb, var(--xshop-text) 6%, var(--xshop-background));
+    background: color-mix(in srgb, var(--avand-text) 6%, var(--avand-background));
 
     .ss-slide:dir(rtl) {
         direction: rtl;
@@ -106,7 +106,7 @@
         block-size: .5rem;
         padding: 0;
         border: 0;
-        border-radius: 1rem;
+        border-radius: var(--avand-border-radius);
         background: rgb(255 255 255 / 55%);
         transition: inline-size 200ms var(--ss-ease), background-color 200ms var(--ss-ease);
 

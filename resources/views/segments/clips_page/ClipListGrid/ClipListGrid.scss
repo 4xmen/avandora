@@ -1,10 +1,10 @@
 /* Local tokens */
 .ClipListGrid {
-    --clg-accent: var(--xshop-primary);
-    --clg-surface: color-mix(in srgb, var(--xshop-background, #fff) 30%, #fff);
-    --clg-line: color-mix(in srgb, var(--xshop-text, #111) 10%, transparent);
-    --clg-muted: color-mix(in srgb, var(--xshop-text, #111) 62%, transparent);
-    --clg-tint: color-mix(in srgb, var(--xshop-text, #111) 5%, transparent);
+    --clg-accent: var(--avand-primary);
+    --clg-surface: color-mix(in srgb, var(--avand-background, #fff) 30%, #fff);
+    --clg-line: color-mix(in srgb, var(--avand-text, #111) 10%, transparent);
+    --clg-muted: color-mix(in srgb, var(--avand-text, #111) 62%, transparent);
+    --clg-tint: color-mix(in srgb, var(--avand-text, #111) 5%, transparent);
     --clg-ease: cubic-bezier(.2, 0, 0, 1);
 
     padding-block: clamp(1.5rem, 4vw, 3rem);
@@ -48,13 +48,13 @@
         block-size: 100%;
         overflow: hidden;
         border: 1px solid var(--clg-line);
-        border-radius: 1rem;
+        border-radius: var(--avand-border-radius);
         background: var(--clg-surface);
         transition: transform 200ms var(--clg-ease), box-shadow 200ms var(--clg-ease), border-color 200ms var(--clg-ease);
 
         &:hover {
             border-color: color-mix(in srgb, var(--clg-accent) 35%, var(--clg-line));
-            box-shadow: 0 1rem 2rem -1.25rem color-mix(in srgb, var(--xshop-text, #111) 40%, transparent);
+            box-shadow: 0 1rem 2rem -1.25rem color-mix(in srgb, var(--avand-text, #111) 40%, transparent);
             transform: translateY(-2px);
         }
 
@@ -189,7 +189,7 @@
         margin: 0;
         padding-inline: .75rem;
         border: 1px solid var(--clg-line);
-        border-radius: .75rem;
+        border-radius: var(--avand-border-radius);
         background: var(--clg-surface);
         color: inherit;
         transition: border-color 120ms var(--clg-ease), color 120ms var(--clg-ease);

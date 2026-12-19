@@ -1,16 +1,16 @@
 /* Local tokens */
 .ParallaxSlider {
     --ps-h: clamp(26rem, 80vh, 48rem);
-    --ps-text: var(--parallax-color, var(--xshop-text));
+    --ps-text: var(--parallax-color, var(--avand-text));
     --ps-muted: color-mix(in srgb, var(--ps-text) 66%, transparent);
-    --ps-card: color-mix(in srgb, var(--xshop-background) 84%, transparent);
+    --ps-card: color-mix(in srgb, var(--avand-background) 84%, transparent);
     --ps-card-line: color-mix(in srgb, #ffffff 50%, transparent);
     --ps-shadow: 0 12px 32px rgb(0 0 0 / 14%);
     --ps-ease: cubic-bezier(.2, 0, 0, 1);
 
     position: relative;
     overflow: hidden;
-    background: color-mix(in srgb, var(--xshop-text) 6%, var(--xshop-background));
+    background: color-mix(in srgb, var(--avand-text) 6%, var(--avand-background));
 
     .ps-slide:dir(rtl) {
         direction: rtl;
@@ -49,7 +49,7 @@
         inline-size: min(100%, 30rem);
         padding: clamp(1.25rem, 3vw, 2rem);
         border: 1px solid var(--ps-card-line);
-        border-radius: 1rem;
+        border-radius: var(--avand-border-radius);
         background: var(--ps-card);
         backdrop-filter: blur(16px);
         box-shadow: var(--ps-shadow);
@@ -95,17 +95,17 @@
         min-block-size: 2.75rem;
         padding-inline: 1.25rem;
         margin-block-start: .25rem;
-        border-radius: .75rem;
-        background: var(--xshop-primary);
-        color: var(--xshop-diff);
+        border-radius: var(--avand-border-radius);
+        background: var(--avand-primary);
+        color: var(--avand-diff);
         font-size: .875rem;
         font-weight: 600;
         text-decoration: none;
         transition: background-color 200ms var(--ps-ease), transform 120ms var(--ps-ease);
 
         &:hover {
-            background: var(--xshop-secondary);
-            color: var(--xshop-diff);
+            background: var(--avand-secondary);
+            color: var(--avand-diff);
         }
 
         &:active {
@@ -132,8 +132,8 @@
         flex-direction: column;
         gap: .5rem;
         padding: .5rem;
-        border-radius: 1rem;
-        background: color-mix(in srgb, var(--xshop-background) 70%, transparent);
+        border-radius: var(--avand-border-radius);
+        background: color-mix(in srgb, var(--avand-background) 70%, transparent);
         backdrop-filter: blur(12px);
         transform: translateY(-50%);
     }
@@ -143,18 +143,18 @@
         block-size: .5rem;
         padding: 0;
         border: 0;
-        border-radius: 1rem;
-        background: color-mix(in srgb, var(--xshop-text) 28%, transparent);
+        border-radius: var(--avand-border-radius);
+        background: color-mix(in srgb, var(--avand-text) 28%, transparent);
         transition: block-size 200ms var(--ps-ease), background-color 200ms var(--ps-ease);
 
         &.is-active {
             block-size: 1.5rem;
-            background: var(--xshop-primary);
+            background: var(--avand-primary);
         }
     }
 
     :focus-visible {
-        outline: 2px solid var(--xshop-primary);
+        outline: 2px solid var(--avand-primary);
         outline-offset: 2px;
     }
 }

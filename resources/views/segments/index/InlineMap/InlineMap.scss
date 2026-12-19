@@ -1,7 +1,7 @@
 /* Local tokens */
 .InlineMap {
-    --ilm-surface: color-mix(in srgb, var(--xshop-background, #fff) 30%, #fff);
-    --ilm-accent: var(--xshop-primary);
+    --ilm-surface: color-mix(in srgb, var(--avand-background, #fff) 30%, #fff);
+    --ilm-accent: var(--avand-primary);
     --ilm-ease: cubic-bezier(.2, 0, 0, 1);
 
     padding-block: clamp(2.5rem, 6vw, 4.5rem);
@@ -10,7 +10,7 @@
         position: relative;
         isolation: isolate;
         overflow: hidden;
-        border-radius: 1.5rem;
+        border-radius: var(--avand-border-radius);
         background: var(--ilm-surface);
         box-shadow: 0 4px 12px rgb(0 0 0 / 8%);
     }
@@ -40,9 +40,9 @@
         max-inline-size: calc(100% - 5rem);
         min-block-size: 2.75rem;
         padding-inline: 1rem;
-        border-radius: 999px;
+        border-radius: var(--avand-border-radius);
         background: var(--ilm-surface);
-        color: var(--xshop-text, #111);
+        color: var(--avand-text, #111);
         font-weight: 600;
         text-decoration: none;
         box-shadow: 0 12px 32px rgb(0 0 0 / 12%);

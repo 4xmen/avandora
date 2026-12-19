@@ -1,13 +1,13 @@
 /* Local tokens, colors come from the part settings */
 .HomayonMenu {
-    --hm-top-bg: var(--homayon-bg, color-mix(in srgb, var(--xshop-text) 6%, var(--xshop-background)));
-    --hm-bar-bg: var(--homayon-bg-menu, var(--xshop-primary));
+    --hm-top-bg: var(--homayon-bg, color-mix(in srgb, var(--avand-text) 6%, var(--avand-background)));
+    --hm-bar-bg: var(--homayon-bg-menu, var(--avand-primary));
     --hm-ink: var(--homayon-color, #fff);
-    --hm-surface: var(--xshop-background);
-    --hm-text: var(--xshop-text);
-    --hm-muted: color-mix(in srgb, var(--xshop-text) 62%, transparent);
-    --hm-line: color-mix(in srgb, var(--xshop-text) 10%, transparent);
-    --hm-hover: color-mix(in srgb, var(--xshop-primary) 10%, transparent);
+    --hm-surface: var(--avand-background);
+    --hm-text: var(--avand-text);
+    --hm-muted: color-mix(in srgb, var(--avand-text) 62%, transparent);
+    --hm-line: color-mix(in srgb, var(--avand-text) 10%, transparent);
+    --hm-hover: color-mix(in srgb, var(--avand-primary) 10%, transparent);
     --hm-top-h: 2.75rem;
     --hm-bar-h: 4rem;
     --hm-ease: cubic-bezier(.2, 0, 0, 1);
@@ -79,7 +79,7 @@
             transition: color 120ms, background-color 120ms;
 
             &:hover {
-                color: var(--xshop-primary);
+                color: var(--avand-primary);
                 background: var(--hm-hover);
             }
         }
@@ -107,7 +107,7 @@
 
         &:hover {
             background: var(--hm-hover);
-            color: var(--xshop-primary);
+            color: var(--avand-primary);
         }
     }
 
@@ -118,9 +118,9 @@
         min-inline-size: 1.125rem;
         block-size: 1.125rem;
         padding-inline: .25rem;
-        border-radius: 1rem;
-        background: var(--xshop-secondary);
-        color: var(--xshop-diff2);
+        border-radius: var(--avand-border-radius);
+        background: var(--avand-secondary);
+        color: var(--avand-diff2);
         font-size: .6875rem;
         font-weight: 700;
         line-height: 1.125rem;
@@ -239,7 +239,7 @@
         background: var(--hm-surface);
         color: var(--hm-text);
         border: 1px solid var(--hm-line);
-        border-radius: .75rem;
+        border-radius: var(--avand-border-radius);
         box-shadow: 0 16px 40px rgb(0 0 0 / 12%);
         opacity: 0;
         visibility: hidden;
@@ -257,14 +257,14 @@
         a {
             display: block;
             padding: .5rem .75rem;
-            border-radius: .5rem;
+            border-radius: var(--avand-border-radius);
             font-size: .875rem;
             font-weight: 600;
             transition: background-color 120ms, color 120ms;
 
             &:hover {
                 background: var(--hm-hover);
-                color: var(--xshop-primary);
+                color: var(--avand-primary);
             }
         }
 
@@ -365,10 +365,10 @@
         padding-inline: .875rem;
         block-size: 2.75rem;
         border: 1px solid var(--hm-line);
-        border-radius: .5rem;
+        border-radius: var(--avand-border-radius);
 
         &:focus-within {
-            border-color: var(--xshop-primary);
+            border-color: var(--avand-primary);
         }
 
         i {
@@ -402,12 +402,12 @@
         align-items: center;
         block-size: 3rem;
         padding-inline: .75rem;
-        border-radius: .5rem;
+        border-radius: var(--avand-border-radius);
         font-size: 1rem;
         font-weight: 500;
 
         &:hover {
-            color: var(--xshop-primary);
+            color: var(--avand-primary);
         }
     }
 
@@ -421,7 +421,7 @@
         inline-size: 3rem;
         block-size: 3rem;
         border: 0;
-        border-radius: .5rem;
+        border-radius: var(--avand-border-radius);
         background: transparent;
         color: var(--hm-muted);
         font-size: 1.25rem;
@@ -466,7 +466,7 @@
             justify-content: center;
             block-size: 2.75rem;
             margin: 0;
-            border-radius: .5rem;
+            border-radius: var(--avand-border-radius);
             font-size: .9375rem;
         }
     }
@@ -478,7 +478,7 @@
         gap: .5rem;
         block-size: 2.75rem;
         border: 1px solid var(--hm-line);
-        border-radius: .5rem;
+        border-radius: var(--avand-border-radius);
         font-weight: 500;
     }
 
@@ -530,7 +530,7 @@ html.hm-locked {
 .hm-search-modal {
     .modal-content {
         border: 0;
-        border-radius: 1rem;
+        border-radius: var(--avand-border-radius);
         box-shadow: 0 16px 40px rgb(0 0 0 / 25%);
         overflow: hidden;
     }

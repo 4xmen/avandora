@@ -7,7 +7,12 @@
   @return #{color.channel($c, 'red', $space: rgb)}, #{color.channel($c, 'green', $space: rgb)}, #{color.channel($c, 'blue', $space: rgb)};
 }
 
-@mixin bootstrap-bridge($bg, $surface, $raised, $text, $muted, $border, $primary, $link, $link-hover, $danger, $success) {
+@function tint($c, $amount, $base: map.get(p.$deep, 900)) {
+  @return color.mix($c, $base, $amount);
+}
+
+/* Bootstrap variables follow the theme tokens */
+@mixin bootstrap-bridge($bg, $surface, $raised, $text, $muted, $border, $primary, $link, $link-hover, $danger, $success, $warning, $info) {
   --bs-body-bg: #{$bg};
   --bs-body-bg-rgb: #{rgb-list($bg)};
   --bs-body-color: #{$text};
@@ -32,8 +37,8 @@
   --bs-primary-rgb: #{rgb-list($primary)};
   --bs-danger-rgb: #{rgb-list($danger)};
   --bs-success-rgb: #{rgb-list($success)};
-  --bs-warning-rgb: #{rgb-list(map.get(p.$amber, 500))};
-  --bs-info-rgb: #{rgb-list(map.get(p.$cyan, 600))};
+  --bs-warning-rgb: #{rgb-list($warning)};
+  --bs-info-rgb: #{rgb-list($info)};
   --bs-form-invalid-color: var(--color-danger-text);
   --bs-form-invalid-border-color: var(--color-danger-text);
   --bs-form-valid-color: var(--color-success-text);
@@ -48,160 +53,180 @@
   --bs-box-shadow-lg: var(--shadow-lg);
 }
 
+/* Legacy panel variables read by views, charts and Vue widgets */
+@mixin legacy-aliases {
+  --panel-background: var(--color-background);
+  --panel-lighter: var(--color-surface);
+  --panel-darker: var(--color-field);
+  --panel-primary: var(--color-chart-1);
+  --panel-secondary: var(--color-chart-2);
+  --panel-text-muted: var(--color-text-muted);
+  --avand-text: var(--color-text);
+}
+
+/* Dark theme: deep teal surfaces */
 @mixin theme-dark {
   color-scheme: dark;
 
-  --color-background: #{map.get(p.$ink, 900)};
-  --color-rail: #{map.get(p.$ink, 950)};
-  --color-surface: #{map.get(p.$ink, 800)};
-  --color-surface-raised: #{map.get(p.$ink, 700)};
-  --color-field: #{map.get(p.$ink, 850)};
-  --color-hover: #{map.get(p.$ink, 750)};
-  --color-overlay: rgb(5 7 14 / 70%);
+  --color-background: #{map.get(p.$deep, 900)};
+  --color-rail: #{map.get(p.$deep, 900)};
+  --color-surface: #{map.get(p.$deep, 900)};
+  --color-surface-raised: #{map.get(p.$deep, 850)};
+  --color-field: #{map.get(p.$deep, 800)};
+  --color-input: #{map.get(p.$deep, 900)};
+  --color-zebra: #{map.get(p.$deep, 825)};
+  --color-hover: #{tint(map.get(p.$leaf, 500), 16%)};
+  --color-overlay: rgb(4 10 10 / 72%);
 
-  --color-text: #{map.get(p.$ink, 100)};
-  --color-text-muted: #{map.get(p.$ink, 300)};
-  --color-text-disabled: #{map.get(p.$ink, 400)};
+  --color-text: #{map.get(p.$deep, 100)};
+  --color-text-muted: #{map.get(p.$deep, 300)};
+  --color-text-disabled: #{map.get(p.$deep, 350)};
 
-  --color-border: #{map.get(p.$ink, 600)};
-  --color-border-strong: #{map.get(p.$ink, 400)};
+  --color-border: #{map.get(p.$deep, 600)};
+  --color-border-strong: #{map.get(p.$deep, 400)};
 
-  --color-primary: #{map.get(p.$crimson, 500)};
-  --color-primary-hover: #{map.get(p.$crimson, 400)};
-  --color-primary-active: #{map.get(p.$crimson, 600)};
-  --color-primary-edge: #{map.get(p.$crimson, 500)};
-  --color-primary-text: #{map.get(p.$crimson, 300)};
-  --color-primary-subtle: #{map.get(p.$dark-tint, 'crimson')};
+  --color-primary: #{map.get(p.$leaf, 600)};
+  --color-primary-hover: #{map.get(p.$leaf, 750)};
+  --color-primary-active: #{map.get(p.$leaf, 700)};
+  --color-primary-edge: #{map.get(p.$leaf, 400)};
+  --color-primary-text: #{map.get(p.$leaf, 400)};
+  --color-primary-subtle: #{tint(map.get(p.$leaf, 500), 16%)};
+  --color-primary-soft: #{tint(map.get(p.$leaf, 500), 24%)};
   --color-text-on-primary: #ffffff;
+  --color-highlight: #{map.get(p.$lime, 300)};
+  --color-brand: #{map.get(p.$leaf, 500)};
 
-  --color-accent: #{map.get(p.$orchid, 600)};
-  --color-accent-hover: #{map.get(p.$orchid, 700)};
-  --color-accent-text: #{map.get(p.$orchid, 300)};
-  --color-accent-subtle: #{map.get(p.$dark-tint, 'orchid')};
-  --color-text-on-accent: #ffffff;
+  --color-secondary: #{map.get(p.$sprout, 400)};
+  --color-text-on-secondary: #{map.get(p.$sprout, 900)};
+  --color-accent: #{map.get(p.$sprout, 400)};
+  --color-accent-hover: #{map.get(p.$sprout, 300)};
+  --color-accent-text: #{map.get(p.$sprout, 300)};
+  --color-accent-subtle: #{tint(map.get(p.$sprout, 400), 16%)};
+  --color-text-on-accent: #{map.get(p.$sprout, 900)};
 
-  --color-success-text: #{map.get(p.$green, 300)};
-  --color-success-subtle: #{map.get(p.$dark-tint, 'green')};
-  --color-success-dot: #{map.get(p.$green, 500)};
-  --color-warning-text: #{map.get(p.$amber, 300)};
-  --color-warning-subtle: #{map.get(p.$dark-tint, 'amber')};
-  --color-warning-dot: #{map.get(p.$amber, 500)};
-  --color-caution-text: #{map.get(p.$orange, 300)};
-  --color-caution-subtle: #{map.get(p.$dark-tint, 'orange')};
-  --color-caution-dot: #{map.get(p.$orange, 500)};
-  --color-danger-text: #{map.get(p.$red, 300)};
-  --color-danger-subtle: #{map.get(p.$dark-tint, 'red')};
-  --color-danger-dot: #{map.get(p.$red, 500)};
-  --color-info-text: #{map.get(p.$cyan, 300)};
-  --color-info-subtle: #{map.get(p.$dark-tint, 'cyan')};
-  --color-neutral-dot: #{map.get(p.$ink, 100)};
-  --color-danger: #{map.get(p.$red, 600)};
+  --color-success-text: #{map.get(p.$success, text-dark)};
+  --color-success-subtle: #{tint(map.get(p.$success, 500), 16%)};
+  --color-success-dot: #{map.get(p.$success, 500)};
+  --color-warning-text: #{map.get(p.$warning, text-dark)};
+  --color-warning-subtle: #{tint(map.get(p.$warning, 500), 16%)};
+  --color-warning-dot: #{map.get(p.$warning, 500)};
+  --color-caution-text: #{map.get(p.$caution, text-dark)};
+  --color-caution-subtle: #{tint(map.get(p.$caution, 500), 16%)};
+  --color-caution-dot: #{map.get(p.$caution, 500)};
+  --color-danger-text: #{map.get(p.$danger, text-dark)};
+  --color-danger-subtle: #{tint(map.get(p.$danger, 500), 16%)};
+  --color-danger-dot: #{map.get(p.$danger, 500)};
+  --color-info-text: #{map.get(p.$info, text-dark)};
+  --color-info-subtle: #{tint(map.get(p.$info, 500), 16%)};
+  --color-neutral-dot: #{map.get(p.$deep, 300)};
+  --color-danger: #{map.get(p.$danger, 600)};
   --color-text-on-danger: #ffffff;
 
-  --color-focus-ring: #{map.get(p.$crimson, 300)};
+  --color-focus-ring: #{map.get(p.$leaf, 400)};
 
-  --color-chart-1: #{map.get(p.$crimson, 300)};
-  --color-chart-2: #{map.get(p.$orchid, 400)};
-  --color-chart-3: #{map.get(p.$amber, 300)};
-  --color-chart-4: #{map.get(p.$cyan, 300)};
+  --color-tooltip: #{map.get(p.$deep, 100)};
+  --color-text-on-tooltip: #{map.get(p.$deep, 900)};
 
-  --shadow-sm: 0 1px 2px rgb(0 0 0 / 30%), 0 0 0 1px rgb(255 255 255 / 2%);
-  --shadow-md: 0 6px 16px rgb(0 0 0 / 35%);
-  --shadow-lg: 0 18px 44px rgb(0 0 0 / 50%);
+  --color-chart-1: #{map.get(p.$leaf, 400)};
+  --color-chart-2: #{map.get(p.$lime, 300)};
+  --color-chart-3: #{map.get(p.$warning, 500)};
+  --color-chart-4: #{map.get(p.$info, text-dark)};
 
-  --panel-background: var(--color-background);
-  --panel-lighter: var(--color-surface);
-  --panel-darker: var(--color-field);
-  --panel-primary: var(--color-chart-1);
-  --panel-secondary: var(--color-chart-2);
-  --panel-text-muted: var(--color-text-muted);
-  --avand-text: var(--color-text);
+  --shadow-sm: 0 0 #0000;
+  --shadow-md: 0 4px 12px rgb(0 0 0 / 36%);
+  --shadow-lg: 0 16px 40px rgb(0 0 0 / 48%);
 
+  @include legacy-aliases;
   @include bootstrap-bridge(
-    map.get(p.$ink, 900), map.get(p.$ink, 800), map.get(p.$ink, 700),
-    map.get(p.$ink, 100), map.get(p.$ink, 300), map.get(p.$ink, 600),
-    map.get(p.$crimson, 500), map.get(p.$crimson, 300), map.get(p.$crimson, 400),
-    map.get(p.$red, 600), map.get(p.$green, 500)
+    map.get(p.$deep, 900), map.get(p.$deep, 900), map.get(p.$deep, 850),
+    map.get(p.$deep, 100), map.get(p.$deep, 300), map.get(p.$deep, 600),
+    map.get(p.$leaf, 600), map.get(p.$leaf, 400), map.get(p.$leaf, 300),
+    map.get(p.$danger, 600), map.get(p.$success, 500), map.get(p.$warning, 500), map.get(p.$info, 500)
   );
 }
 
+/* Light theme: white surfaces, neutral greys */
 @mixin theme-light {
   color-scheme: light;
 
-  --color-background: #{map.get(p.$mist, 100)};
-  --color-rail: #{map.get(p.$mist, 0)};
-  --color-surface: #{map.get(p.$mist, 0)};
-  --color-surface-raised: #{map.get(p.$mist, 0)};
-  --color-field: #{map.get(p.$mist, 50)};
-  --color-hover: #{map.get(p.$mist, 150)};
-  --color-overlay: rgb(20 24 39 / 40%);
+  --color-background: #{map.get(p.$grey, 0)};
+  --color-rail: #{map.get(p.$grey, 0)};
+  --color-surface: #{map.get(p.$grey, 0)};
+  --color-surface-raised: #{map.get(p.$grey, 0)};
+  --color-field: #{map.get(p.$grey, 100)};
+  --color-input: #{map.get(p.$grey, 0)};
+  --color-zebra: #{map.get(p.$grey, 200)};
+  --color-hover: #{map.get(p.$leaf, 50)};
+  --color-overlay: rgb(39 39 41 / 48%);
 
-  --color-text: #{map.get(p.$mist, 900)};
-  --color-text-muted: #{map.get(p.$mist, 600)};
-  --color-text-disabled: #{map.get(p.$mist, 400)};
+  --color-text: #{map.get(p.$grey, 900)};
+  --color-text-muted: #{map.get(p.$grey, 600)};
+  --color-text-disabled: #{map.get(p.$grey, 500)};
 
-  --color-border: #{map.get(p.$mist, 200)};
-  --color-border-strong: #{map.get(p.$mist, 400)};
+  --color-border: #{map.get(p.$grey, 400)};
+  --color-border-strong: #{map.get(p.$grey, 550)};
 
-  --color-primary: #{map.get(p.$crimson, 600)};
-  --color-primary-hover: #{map.get(p.$crimson, 700)};
-  --color-primary-active: #{map.get(p.$crimson, 800)};
-  --color-primary-edge: #{map.get(p.$crimson, 600)};
-  --color-primary-text: #{map.get(p.$crimson, 600)};
-  --color-primary-subtle: #{map.get(p.$crimson, 50)};
+  --color-primary: #{map.get(p.$leaf, 600)};
+  --color-primary-hover: #{map.get(p.$leaf, 700)};
+  --color-primary-active: #{map.get(p.$leaf, 800)};
+  --color-primary-edge: #{map.get(p.$leaf, 600)};
+  --color-primary-text: #{map.get(p.$leaf, 700)};
+  --color-primary-subtle: #{map.get(p.$leaf, 50)};
+  --color-primary-soft: #{map.get(p.$leaf, 100)};
   --color-text-on-primary: #ffffff;
+  --color-highlight: #{map.get(p.$leaf, 600)};
+  --color-brand: #{map.get(p.$leaf, 500)};
 
-  --color-accent: #{map.get(p.$orchid, 700)};
-  --color-accent-hover: #{map.get(p.$orchid, 600)};
-  --color-accent-text: #{map.get(p.$orchid, 700)};
-  --color-accent-subtle: #{map.get(p.$orchid, 50)};
-  --color-text-on-accent: #ffffff;
+  --color-secondary: #{map.get(p.$sprout, 400)};
+  --color-text-on-secondary: #{map.get(p.$sprout, 900)};
+  --color-accent: #{map.get(p.$sprout, 400)};
+  --color-accent-hover: #{map.get(p.$sprout, 300)};
+  --color-accent-text: #{map.get(p.$sprout, 700)};
+  --color-accent-subtle: #{map.get(p.$sprout, 50)};
+  --color-text-on-accent: #{map.get(p.$sprout, 900)};
 
-  --color-success-text: #{map.get(p.$green, 700)};
-  --color-success-subtle: #{map.get(p.$green, 50)};
-  --color-success-dot: #{map.get(p.$green, 500)};
-  --color-warning-text: #{map.get(p.$amber, 700)};
-  --color-warning-subtle: #{map.get(p.$amber, 50)};
-  --color-warning-dot: #{map.get(p.$amber, 500)};
-  --color-caution-text: #{map.get(p.$orange, 700)};
-  --color-caution-subtle: #{map.get(p.$orange, 50)};
-  --color-caution-dot: #{map.get(p.$orange, 500)};
-  --color-danger-text: #{map.get(p.$red, 700)};
-  --color-danger-subtle: #{map.get(p.$red, 50)};
-  --color-danger-dot: #{map.get(p.$red, 500)};
-  --color-info-text: #{map.get(p.$cyan, 700)};
-  --color-info-subtle: #{map.get(p.$cyan, 50)};
-  --color-neutral-dot: #{map.get(p.$mist, 400)};
-  --color-danger: #{map.get(p.$red, 600)};
+  --color-success-text: #{map.get(p.$success, text-light)};
+  --color-success-subtle: #{map.get(p.$success, subtle-light)};
+  --color-success-dot: #{map.get(p.$success, 500)};
+  --color-warning-text: #{map.get(p.$warning, text-light)};
+  --color-warning-subtle: #{map.get(p.$warning, subtle-light)};
+  --color-warning-dot: #{map.get(p.$warning, 500)};
+  --color-caution-text: #{map.get(p.$caution, text-light)};
+  --color-caution-subtle: #{map.get(p.$caution, subtle-light)};
+  --color-caution-dot: #{map.get(p.$caution, 500)};
+  --color-danger-text: #{map.get(p.$danger, text-light)};
+  --color-danger-subtle: #{map.get(p.$danger, subtle-light)};
+  --color-danger-dot: #{map.get(p.$danger, 500)};
+  --color-info-text: #{map.get(p.$info, text-light)};
+  --color-info-subtle: #{map.get(p.$info, subtle-light)};
+  --color-neutral-dot: #{map.get(p.$grey, 500)};
+  --color-danger: #{map.get(p.$danger, 600)};
   --color-text-on-danger: #ffffff;
 
-  --color-focus-ring: #{map.get(p.$crimson, 600)};
+  --color-focus-ring: #{map.get(p.$leaf, 600)};
 
-  --color-chart-1: #{map.get(p.$crimson, 500)};
-  --color-chart-2: #{map.get(p.$orchid, 700)};
-  --color-chart-3: #{map.get(p.$amber, 500)};
-  --color-chart-4: #{map.get(p.$cyan, 600)};
+  --color-tooltip: #{map.get(p.$grey, 900)};
+  --color-text-on-tooltip: #{map.get(p.$grey, 300)};
 
-  --shadow-sm: 0 1px 2px rgb(20 24 39 / 6%), 0 1px 3px rgb(20 24 39 / 4%);
-  --shadow-md: 0 6px 16px rgb(20 24 39 / 10%);
-  --shadow-lg: 0 18px 44px rgb(20 24 39 / 14%);
+  --color-chart-1: #{map.get(p.$leaf, 500)};
+  --color-chart-2: #{map.get(p.$teal, 700)};
+  --color-chart-3: #{map.get(p.$warning, 500)};
+  --color-chart-4: #{map.get(p.$info, 500)};
 
-  --panel-background: var(--color-background);
-  --panel-lighter: var(--color-surface);
-  --panel-darker: var(--color-field);
-  --panel-primary: var(--color-chart-1);
-  --panel-secondary: var(--color-chart-2);
-  --panel-text-muted: var(--color-text-muted);
-  --avand-text: var(--color-text);
+  --shadow-sm: 0 0 #0000;
+  --shadow-md: 0 4px 12px rgb(0 0 0 / 10%);
+  --shadow-lg: 0 16px 40px rgb(0 0 0 / 14%);
 
+  @include legacy-aliases;
   @include bootstrap-bridge(
-    map.get(p.$mist, 100), map.get(p.$mist, 0), map.get(p.$mist, 50),
-    map.get(p.$mist, 900), map.get(p.$mist, 600), map.get(p.$mist, 200),
-    map.get(p.$crimson, 600), map.get(p.$crimson, 600), map.get(p.$crimson, 700),
-    map.get(p.$red, 600), map.get(p.$green, 700)
+    map.get(p.$grey, 0), map.get(p.$grey, 0), map.get(p.$grey, 0),
+    map.get(p.$grey, 900), map.get(p.$grey, 600), map.get(p.$grey, 400),
+    map.get(p.$leaf, 600), map.get(p.$leaf, 700), map.get(p.$leaf, 800),
+    map.get(p.$danger, 600), map.get(p.$success, 500), map.get(p.$warning, 500), map.get(p.$info, 500)
   );
 }
 
+/* Scale tokens */
 @mixin scale-tokens {
   @each $step, $value in s.$spacing {
     --spacing-#{$step}: #{$value};
@@ -240,6 +265,7 @@
   }
 }
 
+/* Root: scales, fonts and layout sizes */
 :root {
   @include scale-tokens;
   @include theme-dark;
@@ -253,10 +279,12 @@
 
   --topbar-height: 3.75rem;
   --rail-width: 5rem;
-  --drawer-width: 16rem;
+  --drawer-width: 18.125rem;
   --content-max: 100rem;
+  --brand-mark: url('/panel/images/avandora-mark.svg');
 }
 
+/* Theme switch */
 :root,
 [data-bs-theme='dark'] {
   @include theme-dark;
@@ -266,6 +294,7 @@
   @include theme-light;
 }
 
+/* Persian and Arabic keep plain Vazirmatn metrics */
 [dir='rtl'] {
   --font-family-base: 'Vazirmatn', system-ui, -apple-system, 'Segoe UI', tahoma, roboto, arial, sans-serif;
   --bs-body-font-family: var(--font-family-base);

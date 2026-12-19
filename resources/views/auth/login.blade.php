@@ -15,7 +15,7 @@
 
         <div class="card" id="raw-form">
             <div class="auth-card__brand">
-                <img src="{{asset('panel/images/xshop-logo.svg')}}" class="xshop-raw-logo" alt="logo">
+                <img src="{{asset('panel/images/avandora-mark.svg')}}" class="xshop-raw-logo" alt="logo">
             </div>
             <div class="card-header">
                 {{__("Login")}}

@@ -1,5 +1,6 @@
 @use '../tokens' as ds;
 
+/* Reset */
 *,
 *::before,
 *::after {
@@ -25,6 +26,7 @@ body {
   font-family: var(--font-family-base);
   font-size: var(--font-size-sm);
   line-height: var(--line-height-normal);
+  letter-spacing: 0;
   cursor: default;
   -webkit-font-smoothing: antialiased;
 }
@@ -34,8 +36,10 @@ button,
 textarea,
 select {
   font: inherit;
+  letter-spacing: 0;
 }
 
+/* Headings */
 h1,
 h2,
 h3,
@@ -44,32 +48,36 @@ h5,
 h6 {
   color: var(--color-text);
   font-family: var(--font-family-base);
-  font-weight: var(--font-weight-semibold);
+  font-weight: var(--font-weight-bold);
   line-height: var(--line-height-snug);
   letter-spacing: 0;
 }
 
 h1 {
-  font-size: var(--font-size-2xl);
+  font-size: var(--font-size-3xl);
 }
 
 h2 {
-  font-size: var(--font-size-xl);
+  font-size: var(--font-size-2xl);
 }
 
 h3 {
-  font-size: var(--font-size-lg);
+  font-size: var(--font-size-xl);
 }
 
 h4 {
+  font-size: var(--font-size-lg);
+}
+
+h5 {
   font-size: var(--font-size-md);
 }
 
-h5,
 h6 {
   font-size: var(--font-size-sm);
 }
 
+/* Links */
 a,
 a:visited {
   color: var(--color-text);
@@ -83,10 +91,12 @@ a:hover {
   color: var(--color-primary-text);
 }
 
+/* Focus */
 :where(button, [role='button'], input, select, textarea, summary, [tabindex]:not([tabindex='-1'])) {
   @include ds.focus-ring;
 }
 
+/* Code */
 code,
 kbd,
 samp,
@@ -95,6 +105,7 @@ pre {
   font-size: 0.9em;
 }
 
+/* Divider */
 hr {
   border: 0;
   border-block-start: 1px solid var(--color-border);
@@ -102,6 +113,7 @@ hr {
   margin-block: var(--spacing-md);
 }
 
+/* Selection and placeholders */
 ::selection {
   background-color: var(--color-primary);
   color: var(--color-text-on-primary);
@@ -117,6 +129,7 @@ hr {
   cursor: not-allowed;
 }
 
+/* Scrollbars */
 * {
   scrollbar-width: thin;
   scrollbar-color: var(--color-border-strong) transparent;
@@ -142,6 +155,7 @@ hr {
   background-color: var(--color-text-muted);
 }
 
+/* Text utilities */
 .text-muted {
   color: var(--color-text-muted) !important;
 }
@@ -166,6 +180,7 @@ hr {
   color: var(--color-warning-text) !important;
 }
 
+/* Background and border utilities */
 .bg-primary {
   background-color: var(--color-primary) !important;
 }
@@ -190,6 +205,7 @@ hr {
   border-color: var(--color-border) !important;
 }
 
-.shadow-sm {
-  box-shadow: var(--shadow-sm) !important;
+.shadow-sm,
+.shadow {
+  box-shadow: none !important;
 }

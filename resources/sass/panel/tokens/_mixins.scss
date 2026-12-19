@@ -1,5 +1,6 @@
 @use 'breakpoints' as bp;
 
+/* Media queries */
 @mixin media-up($name) {
   @media (min-width: bp.breakpoint($name)) {
     @content;
@@ -12,6 +13,7 @@
   }
 }
 
+/* Focus */
 @mixin focus-ring($offset: 2px) {
   &:focus-visible {
     outline: 2px solid var(--color-focus-ring);
@@ -19,6 +21,7 @@
   }
 }
 
+/* Accessibility */
 @mixin visually-hidden {
   position: absolute;
   inline-size: 1px;
@@ -31,6 +34,7 @@
   border: 0;
 }
 
+/* Motion */
 @mixin transition($properties...) {
   transition-property: $properties;
   transition-duration: var(--duration-base);
@@ -41,43 +45,65 @@
   }
 }
 
-@mixin surface($padding: var(--spacing-lg)) {
+/* Flat surface: hairline instead of elevation */
+@mixin surface($padding: var(--spacing-md)) {
   padding: $padding;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   background-color: var(--color-surface);
-  box-shadow: var(--shadow-sm);
+  box-shadow: none;
 }
 
+/* Card title row: icon box, then an 18px bold title */
 @mixin heading-bar {
   display: flex;
   align-items: center;
-  gap: var(--spacing-xs);
+  gap: var(--spacing-sm);
   margin: 0;
-  padding-block: var(--spacing-md);
-  padding-inline: var(--spacing-lg);
+  padding: var(--spacing-md);
   border-block-end: 1px solid var(--color-border);
   color: var(--color-text);
   font-size: var(--font-size-lg);
-  font-weight: var(--font-weight-semibold);
+  font-weight: var(--font-weight-bold);
   line-height: var(--line-height-snug);
   text-align: start;
   background: none;
 
-  i {
-    color: var(--color-primary-text);
-    font-size: 1.25em;
+  > i:first-child {
+    @include icon-chip;
   }
 }
 
-@mixin icon-chip($fill: var(--color-primary-subtle), $text: var(--color-primary-text)) {
+/* Icon box: tinted square behind an icon */
+@mixin icon-chip($fill: var(--color-primary-subtle), $text: var(--color-primary-text), $size: 2.5rem) {
   display: inline-grid;
   flex: none;
   place-items: center;
-  inline-size: 2.5rem;
-  block-size: 2.5rem;
-  border-radius: var(--radius-md);
+  inline-size: $size;
+  block-size: $size;
+  border-radius: var(--radius-lg);
   background-color: $fill;
   color: $text;
-  font-size: 1.25rem;
+  font-size: calc(#{$size} * 0.5);
+  line-height: 1;
+}
+
+/* Active marker: short bar on the start edge */
+@mixin active-marker($color: var(--color-highlight), $block: 1.25rem) {
+  content: '';
+  position: absolute;
+  inset-block-start: calc(50% - #{$block} / 2);
+  inset-inline-start: 0;
+  inline-size: 4px;
+  block-size: $block;
+  border-start-end-radius: var(--radius-sm);
+  border-end-end-radius: var(--radius-sm);
+  background-color: $color;
+}
+
+/* Floating layers keep the only shadow */
+@mixin floating {
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface-raised);
+  box-shadow: var(--shadow-md);
 }

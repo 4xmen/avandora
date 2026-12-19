@@ -43,7 +43,7 @@
       flex: none;
       inline-size: var(--rail-width);
       block-size: 2rem;
-      background: url('/panel/images/xshop-logo.svg') center / contain no-repeat;
+      background: var(--brand-mark) center / contain no-repeat;
     }
 
     &:hover {

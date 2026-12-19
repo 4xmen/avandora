@@ -1,6 +1,6 @@
 <div dir="rtl">
 <div align="center">
-    <img width="250" src="resources/images/xshop-logo.svg" alt="Avandora logo">
+    <img width="250" src="resources/images/avand-logo.svg" alt="Avandora logo">
 </div>
 
 # Avandora/v4

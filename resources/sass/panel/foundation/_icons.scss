@@ -18,3 +18,10 @@
 
   vertical-align: -0.125em;
 }
+
+/* Multi-select picker button opens a checklist, not a confirmation */
+#vue-search-btn .ri-check-line::before {
+  @include ds.icon('check-list');
+
+  vertical-align: -0.125em;
+}

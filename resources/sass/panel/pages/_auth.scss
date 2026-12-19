@@ -1,5 +1,6 @@
 @use '../tokens' as ds;
 
+/* Background: raw.js particle field, shifted from red to the brand green */
 #webgl {
   position: fixed;
   inset: 0;
@@ -8,9 +9,11 @@
   block-size: 100vh;
   outline: none;
   background: transparent;
-  opacity: 0.35;
+  opacity: 0.3;
+  filter: hue-rotate(150deg) saturate(0.7);
 }
 
+/* Page */
 #raw {
   position: relative;
   display: flex;
@@ -19,7 +22,7 @@
   inline-size: 100%;
   min-block-size: 100vh;
   padding: var(--spacing-xl) var(--spacing-md);
-  background: radial-gradient(60rem 40rem at 50% -10%, color-mix(in srgb, var(--color-primary) 35%, transparent), transparent 70%);
+  background: radial-gradient(60rem 40rem at 50% -10%, color-mix(in srgb, var(--color-brand) 22%, transparent), transparent 70%);
 
   > .container {
     display: flex;
@@ -29,7 +32,7 @@
 
   .forms {
     inline-size: 100%;
-    max-inline-size: 26rem;
+    max-inline-size: 22.5rem;
     margin-inline: auto;
   }
 
@@ -42,20 +45,27 @@
     }
   }
 
+  /* Card: flat, hairline, 24px corners */
   .card {
-    border-radius: var(--radius-xl);
+    border-radius: var(--radius-2xl);
+    background-color: var(--color-surface);
+    box-shadow: none;
+
+    @include ds.media-down('sm') {
+      border-color: transparent;
+    }
   }
 
   .card-header {
     justify-content: center;
-    padding-block: var(--spacing-lg) var(--spacing-md);
+    padding-block: var(--spacing-lg) var(--spacing-2xs);
     border-block-end: 0;
-    font-size: var(--font-size-xl);
+    font-size: var(--font-size-2xl);
     font-weight: var(--font-weight-bold);
   }
 
   .card-body {
-    padding: var(--spacing-md) var(--spacing-xl) var(--spacing-xl);
+    padding: var(--spacing-md) var(--spacing-lg) var(--spacing-lg);
 
     > form > .row,
     .row.mb-3,
@@ -73,19 +83,15 @@
     }
 
     .col-form-label {
-      padding-block: 0 var(--spacing-2xs);
+      padding-block: 0 var(--spacing-xs);
     }
 
     .btn-primary {
       inline-size: 100%;
       min-block-size: var(--control-height-md);
       margin-block-start: var(--spacing-xs);
+      font-size: var(--font-size-md);
     }
-  }
-
-  .form-control,
-  .input-group > .input-group-text {
-    min-block-size: var(--control-height-md);
   }
 
   .alert {
@@ -100,31 +106,33 @@
 #raw-form {
   position: relative;
   inline-size: 100%;
-  max-inline-size: 26rem;
+  max-inline-size: 22.5rem;
   margin: auto;
   overflow: visible;
 }
 
+/* Brand mark above the title */
 .auth-card__brand {
   display: flex;
   justify-content: center;
   padding-block-start: var(--spacing-xl);
 }
 
-.xshop-raw-logo {
+.auth-card__logo {
   position: static;
   display: block;
-  block-size: 4.5rem;
+  block-size: 3.5rem;
   margin: 0 auto;
   transform: none;
 }
 
 .auth-card__subtitle {
-  margin-block: calc(var(--spacing-xs) * -1) var(--spacing-md);
+  margin-block: 0 var(--spacing-md);
   color: var(--color-text-muted);
   text-align: center;
 }
 
+/* Fields and options */
 .auth-card__field + .auth-card__field {
   margin-block-start: var(--spacing-md);
 }

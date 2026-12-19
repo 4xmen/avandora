@@ -35,8 +35,8 @@ We’ve rebranded our open-source store project from xshop to Avandora, starting
 
 ## Documentation
 
-- [📄 **Full Documentation** 📄](https://4xmen.github.io/xshop-docs/)
-- [🇮🇷 Persian Documentation](https://4xmen.github.io/xshop-docs/fa)
+- [📄 **Full Documentation** 📄](https://4xmen.github.io/avandora-docs/)
+- [🇮🇷 Persian Documentation](https://4xmen.github.io/avandora-docs/fa)
 
 ## Installation [Development Mode]
 

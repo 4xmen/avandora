@@ -17,7 +17,7 @@ return [
     */
 
     'name' => env('APP_NAME', 'Avandora'),
-    'version' => env('APP_VERSION', '3.6.0'),
+    'version' => env('APP_VERSION', '4.0.0'),
     'demo' => env('APP_DEMO', false),
     /*
     |--------------------------------------------------------------------------

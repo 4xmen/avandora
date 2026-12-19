@@ -26,13 +26,13 @@ class GfxSeeder extends Seeder
                 'key'=>'primary',
                 'label'=>'Primary color',
                 'system'=>'1',
-                'value'=> '#03b2b5'
+                'value'=> '#098259'
             ],
             [
                 'key'=>'secondary',
                 'label'=>'Secondary color',
                 'system'=>'1',
-                'value'=> '#0064c2'
+                'value'=> '#00585a'
             ],
             [
                 'key'=>'text',

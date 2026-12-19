@@ -1,10 +1,11 @@
 @use '../tokens' as ds;
 
+/* Bootstrap tables */
 .table {
   --bs-table-bg: transparent;
   --bs-table-color: var(--color-text);
   --bs-table-border-color: var(--color-border);
-  --bs-table-striped-bg: var(--color-field);
+  --bs-table-striped-bg: var(--color-zebra);
   --bs-table-striped-color: var(--color-text);
   --bs-table-hover-bg: var(--color-hover);
   --bs-table-hover-color: var(--color-text);
@@ -20,39 +21,43 @@
 
   thead th {
     color: var(--color-text-muted);
-    font-size: var(--font-size-xs);
+    font-size: var(--font-size-sm);
     font-weight: var(--font-weight-medium);
     white-space: nowrap;
   }
 }
 
+/* List table: striped rows drawn as pills */
 .table-list {
   inline-size: 100%;
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
   font-size: var(--font-size-sm);
 
   th,
   td {
-    padding: var(--spacing-sm) var(--spacing-md);
+    padding: var(--spacing-sm);
     vertical-align: middle;
     text-align: start;
 
     &:first-child {
       inline-size: 6rem;
-      padding-inline-start: var(--spacing-lg);
+      padding-inline-start: var(--spacing-md);
     }
 
     &:last-child {
       text-align: end;
-      padding-inline-end: var(--spacing-lg);
+      padding-inline-end: var(--spacing-md);
     }
   }
 
+  /* Head */
   thead th {
+    padding-block: var(--spacing-md);
     border-block-end: 1px solid var(--color-border);
-    background: var(--color-field);
+    background: var(--color-surface);
     color: var(--color-text-muted);
-    font-size: var(--font-size-xs);
+    font-size: var(--font-size-sm);
     font-weight: var(--font-weight-medium);
     white-space: nowrap;
 
@@ -63,7 +68,7 @@
       color: var(--color-text-muted);
 
       &:hover {
-        color: var(--color-text);
+        color: var(--color-primary-text);
       }
     }
 
@@ -72,28 +77,51 @@
     }
   }
 
+  /* Rows */
   tbody tr {
-    @include ds.transition(background-color);
+    td {
+      @include ds.transition(background-color);
 
-    + tr td {
-      border-block-start: 1px solid var(--color-border);
+      &:first-child {
+        border-start-start-radius: var(--radius-lg);
+        border-end-start-radius: var(--radius-lg);
+      }
+
+      &:last-child {
+        border-start-end-radius: var(--radius-lg);
+        border-end-end-radius: var(--radius-lg);
+      }
     }
 
-    &:hover {
+    &:nth-child(odd) td {
+      background-color: var(--color-zebra);
+    }
+
+    &:hover td {
       background-color: var(--color-hover);
+    }
+
+    &:has(td:first-child input:checked) td {
+      background-color: var(--color-primary-subtle);
     }
   }
 
+  tbody tr:first-child td {
+    border-block-start: var(--spacing-xs) solid var(--color-surface);
+  }
+
+  /* Cells */
   td {
     a b {
       color: var(--color-text);
-      font-weight: var(--font-weight-semibold);
+      font-weight: var(--font-weight-bold);
     }
 
     a:hover b {
       color: var(--color-primary-text);
     }
 
+    /* Row checkbox: the hidden input's label is an ID chip */
     input {
       display: none;
     }
@@ -102,38 +130,43 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-inline-size: 2.5rem;
-      padding: var(--spacing-3xs) var(--spacing-xs);
+      min-inline-size: 2.75rem;
+      min-block-size: 1.75rem;
+      padding: 0 var(--spacing-xs);
       border: 1px solid var(--color-border);
-      border-radius: var(--radius-sm);
+      border-radius: var(--radius-full);
+      background-color: var(--color-surface);
       color: var(--color-text-muted);
-      font-family: var(--font-family-mono);
       font-size: var(--font-size-xs);
-      font-weight: var(--font-weight-regular);
+      font-weight: var(--font-weight-medium);
+      font-variant-numeric: tabular-nums;
       cursor: pointer;
       user-select: none;
 
       @include ds.transition(background-color, border-color, color);
 
       &:hover {
-        border-color: var(--color-border-strong);
-        color: var(--color-text);
+        border-color: var(--color-primary-edge);
+        color: var(--color-primary-text);
       }
     }
 
     input:checked + label {
-      border-color: var(--color-primary-edge);
+      border-color: var(--color-primary);
       background: var(--color-primary);
       color: var(--color-text-on-primary);
     }
 
+    /* Row actions: quiet icon buttons */
     .btn-sm {
       --bs-btn-bg: transparent;
       --bs-btn-border-color: transparent;
       --bs-btn-color: var(--color-text-muted);
-      --bs-btn-hover-bg: var(--color-hover);
+      --bs-btn-hover-bg: var(--color-surface);
       --bs-btn-hover-border-color: var(--color-border);
       --bs-btn-hover-color: var(--color-text);
+      --bs-btn-active-bg: var(--color-surface);
+      --bs-btn-active-border-color: var(--color-border);
 
       inline-size: var(--control-height-xs);
       padding: 0;
@@ -142,30 +175,38 @@
       border-radius: var(--radius-md);
 
       i {
-        font-size: 1.05rem;
+        font-size: 1.25rem;
       }
 
       &.btn-outline-primary,
       &.btn-info {
-        --bs-btn-hover-bg: var(--color-primary-subtle);
+        --bs-btn-color: var(--color-primary-text);
         --bs-btn-hover-color: var(--color-primary-text);
+        --bs-btn-hover-bg: var(--color-primary-soft);
+        --bs-btn-hover-border-color: transparent;
       }
 
       &.btn-outline-danger,
       &.btn-danger {
-        --bs-btn-hover-bg: var(--color-danger-subtle);
+        --bs-btn-color: var(--color-danger-text);
         --bs-btn-hover-color: var(--color-danger-text);
+        --bs-btn-hover-bg: var(--color-danger-subtle);
+        --bs-btn-hover-border-color: transparent;
       }
 
       &.btn-outline-success,
       &.btn-success {
-        --bs-btn-hover-bg: var(--color-success-subtle);
+        --bs-btn-color: var(--color-success-text);
         --bs-btn-hover-color: var(--color-success-text);
+        --bs-btn-hover-bg: var(--color-success-subtle);
+        --bs-btn-hover-border-color: transparent;
       }
 
       &.btn-warning {
-        --bs-btn-hover-bg: var(--color-warning-subtle);
+        --bs-btn-color: var(--color-warning-text);
         --bs-btn-hover-color: var(--color-warning-text);
+        --bs-btn-hover-bg: var(--color-warning-subtle);
+        --bs-btn-hover-border-color: transparent;
       }
     }
 
@@ -178,6 +219,7 @@
     }
   }
 
+  /* Footer: pagination row */
   tfoot th {
     padding-block: var(--spacing-md);
     border-block-start: 1px solid var(--color-border);
@@ -194,8 +236,10 @@
     }
   }
 
+  /* Empty state */
   td[colspan] {
-    padding-block: var(--spacing-xl);
+    padding-block: var(--spacing-3xl);
+    background: transparent !important;
     color: var(--color-text-muted);
     text-align: center;
   }
@@ -212,28 +256,36 @@
   }
 }
 
+/* List card holds the table with breathing room for the pill rows */
+.item-list:has(> .table-list) {
+  padding: 0 var(--spacing-xs) var(--spacing-xs);
+}
+
 #toggle-select {
   inline-size: var(--control-height-sm);
   padding: 0;
   font-size: 1.125rem;
 }
 
+/* Thumbnails: fixed frame so any upload stays tidy */
 .image-x64 {
   display: block;
   inline-size: 3rem;
   block-size: 3rem;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
+  background-color: var(--color-field);
   object-fit: cover;
 }
 
+/* Status: numeric states are dots, named states are labelled pills */
 .model-status {
-  inline-size: 0.625rem;
-  block-size: 0.625rem;
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
   margin: auto;
   border-radius: var(--radius-full);
   background: var(--color-text-disabled);
-  box-shadow: 0 0 0 3px color-mix(in srgb, currentcolor 18%, transparent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, currentcolor 18%, transparent);
 }
 
 .model-status[data-bs-title]:not(.status-0, .status-1) {
@@ -242,20 +294,22 @@
   gap: var(--spacing-2xs);
   inline-size: auto;
   block-size: auto;
-  padding: var(--spacing-3xs) var(--spacing-xs);
-  border: 1px solid color-mix(in srgb, currentcolor 35%, transparent);
+  min-block-size: 1.5rem;
+  padding: 0 var(--spacing-sm);
+  border: 1px solid color-mix(in srgb, currentcolor 45%, transparent);
+  border-radius: var(--radius-full);
   box-shadow: none;
-  background: color-mix(in srgb, currentcolor 14%, transparent) !important;
-  font-size: 0.6875rem;
-  font-weight: var(--font-weight-semibold);
-  letter-spacing: 0.04em;
+  background: color-mix(in srgb, currentcolor 12%, transparent) !important;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: 0;
   line-height: 1.5;
   white-space: nowrap;
 
   &::before {
     content: '';
-    inline-size: 0.4rem;
-    block-size: 0.4rem;
+    inline-size: 0.5rem;
+    block-size: 0.5rem;
     border-radius: var(--radius-full);
     background: currentcolor;
   }
@@ -295,71 +349,6 @@
   color: var(--color-neutral-dot);
 }
 
-@media (max-width: 620px) {
-  .table-list {
-    position: relative;
-    overflow: auto;
-  }
-
-  tr,
-  td,
-  th {
-    display: block;
-    inline-size: 100% !important;
-    text-align: end;
-  }
-
-  td {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--spacing-sm);
-  }
-
-  td:last-child {
-    justify-content: center;
-  }
-
-  .table-list tbody tr {
-    padding-block: var(--spacing-xs);
-  }
-
-  .table-list tbody tr + tr td {
-    border-block-start: 0;
-  }
-
-  .table-list tbody tr + tr {
-    border-block-start: 1px solid var(--color-border);
-  }
-
-  .table-list th,
-  .table-list td {
-    padding: var(--spacing-2xs) var(--spacing-md);
-
-    &:first-child,
-    &:last-child {
-      padding-inline: var(--spacing-md);
-    }
-  }
-
-  div.float-start,
-  div.float-end {
-    float: none !important;
-  }
-
-  .dropdown {
-    min-inline-size: 75%;
-
-    .btn {
-      inline-size: 100%;
-    }
-  }
-
-  thead {
-    display: none;
-  }
-}
-
 .model-status[data-bs-title]:not(.status-0, .status-1) {
   &.status-CLOSED,
   &.status-FAILED,
@@ -382,5 +371,75 @@
 
   &.status-PAID {
     color: var(--color-info-text);
+  }
+}
+
+/* Small screens: each row becomes a card (pairs with responsive-control.js) */
+@media (max-width: 620px) {
+  .table-list {
+    position: relative;
+    overflow: auto;
+    border-spacing: 0;
+  }
+
+  tr,
+  td,
+  th {
+    display: block;
+    inline-size: 100% !important;
+    text-align: end;
+  }
+
+  td {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-sm);
+  }
+
+  td:last-child {
+    justify-content: center;
+  }
+
+  .table-list tbody tr {
+    margin-block-end: var(--spacing-xs);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+
+    td {
+      border-radius: 0 !important;
+    }
+  }
+
+  .table-list tbody tr:first-child td {
+    border-block-start: 0;
+  }
+
+  .table-list th,
+  .table-list td {
+    padding: var(--spacing-xs) var(--spacing-md);
+
+    &:first-child,
+    &:last-child {
+      padding-inline: var(--spacing-md);
+    }
+  }
+
+  div.float-start,
+  div.float-end {
+    float: none !important;
+  }
+
+  .dropdown {
+    min-inline-size: 75%;
+
+    .btn {
+      inline-size: 100%;
+    }
+  }
+
+  thead {
+    display: none;
   }
 }

@@ -1,9 +1,9 @@
 /* Local tokens */
 .ProductGridHiddenSidebar {
-    --pgh-accent: var(--xshop-primary);
-    --pgh-surface: color-mix(in srgb, var(--xshop-background, #fff) 30%, #fff);
-    --pgh-line: color-mix(in srgb, var(--xshop-text, #111) 10%, transparent);
-    --pgh-muted: color-mix(in srgb, var(--xshop-text, #111) 60%, transparent);
+    --pgh-accent: var(--avand-primary);
+    --pgh-surface: color-mix(in srgb, var(--avand-background, #fff) 30%, #fff);
+    --pgh-line: color-mix(in srgb, var(--avand-text, #111) 10%, transparent);
+    --pgh-muted: color-mix(in srgb, var(--avand-text, #111) 60%, transparent);
     --pgh-ease: cubic-bezier(.2, 0, 0, 1);
 
     padding-block: clamp(1.5rem, 4vw, 3rem);
@@ -47,7 +47,7 @@
         block-size: 2.75rem;
         padding-inline: 1.125rem;
         border: 1px solid var(--pgh-line);
-        border-radius: 999px;
+        border-radius: var(--avand-border-radius);
         background: var(--pgh-surface);
         color: inherit;
         font-weight: 600;
@@ -98,7 +98,7 @@
         flex-direction: column;
         inline-size: min(22rem, 90vw);
         overflow-y: auto;
-        background: var(--xshop-background, #fff);
+        background: var(--avand-background, #fff);
         box-shadow: 0 12px 32px rgb(0 0 0 / 12%);
         transform: translateX(-100%);
         transition: transform 320ms var(--pgh-ease);
@@ -132,13 +132,13 @@
         padding: 0;
         border: 0;
         border-radius: 50%;
-        background: color-mix(in srgb, var(--xshop-text, #111) 6%, transparent);
+        background: color-mix(in srgb, var(--avand-text, #111) 6%, transparent);
         color: inherit;
         font-size: 1.25rem;
         cursor: pointer;
 
         &:hover {
-            background: color-mix(in srgb, var(--xshop-text, #111) 12%, transparent);
+            background: color-mix(in srgb, var(--avand-text, #111) 12%, transparent);
         }
 
         &:focus-visible {
@@ -179,7 +179,7 @@
         .form-control {
             block-size: 2.75rem;
             border-color: var(--pgh-line);
-            border-radius: .75rem;
+            border-radius: var(--avand-border-radius);
 
             &:focus {
                 border-color: var(--pgh-accent);
@@ -191,7 +191,7 @@
     .pgh-filter #meta-filter .btn {
         block-size: 2.75rem;
         border: 0;
-        border-radius: 999px;
+        border-radius: var(--avand-border-radius);
         background: var(--pgh-accent);
         color: #fff;
         font-weight: 600;

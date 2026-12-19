@@ -1,11 +1,11 @@
 /* Local tokens */
 .BabaFooter {
-    --bf-text: var(--xshop-text);
-    --bf-muted: color-mix(in srgb, var(--xshop-text) 60%, transparent);
-    --bf-line: color-mix(in srgb, var(--xshop-text) 12%, transparent);
-    --bf-surface: color-mix(in srgb, var(--xshop-background, #fff) 30%, #fff);
-    --bf-accent: var(--xshop-primary);
-    --bf-on-accent: var(--xshop-diff, #fff);
+    --bf-text: var(--avand-text);
+    --bf-muted: color-mix(in srgb, var(--avand-text) 60%, transparent);
+    --bf-line: color-mix(in srgb, var(--avand-text) 12%, transparent);
+    --bf-surface: color-mix(in srgb, var(--avand-background, #fff) 30%, #fff);
+    --bf-accent: var(--avand-primary);
+    --bf-on-accent: var(--avand-diff, #fff);
     --bf-ease: cubic-bezier(.2, 0, 0, 1);
 
     padding-block: clamp(2.5rem, 6vw, 4rem) 0;
@@ -77,7 +77,7 @@
             block-size: 5rem;
             padding: .75rem;
             border: 1px solid var(--bf-line);
-            border-radius: .75rem;
+            border-radius: var(--avand-border-radius);
             background: var(--bf-surface);
             object-fit: contain;
         }

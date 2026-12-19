@@ -17,7 +17,7 @@ window.addEventListener('load', () => {
         L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
             attribution: '&copy; openstreetmap',
         }).addTo(map);
-        map.attributionControl.setPrefix('xShop');
+        map.attributionControl.setPrefix('Avandora');
         const pin = L.divIcon({
             className: 'of-pin',
             html: '<i class="ri-map-pin-2-fill"></i>',

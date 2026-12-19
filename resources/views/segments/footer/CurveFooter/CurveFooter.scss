@@ -1,7 +1,7 @@
 /* Local tokens */
 .CurveFooter {
-    --cvf-bg: var(--curve-footer-bg, var(--xshop-secondary));
-    --cvf-color: var(--curve-footer-color, var(--xshop-diff, #fff));
+    --cvf-bg: var(--curve-footer-bg, var(--avand-secondary));
+    --cvf-color: var(--curve-footer-color, var(--avand-diff, #fff));
     --cvf-line: color-mix(in srgb, var(--cvf-color) 22%, transparent);
     --cvf-curve: clamp(1.5rem, 5vw, 4.5rem);
     --cvf-ease: cubic-bezier(.2, 0, 0, 1);
@@ -33,7 +33,7 @@
         block-size: 5.5rem;
         padding: 1rem;
         border-radius: 50%;
-        background: color-mix(in srgb, var(--xshop-background, #fff) 30%, #fff);
+        background: color-mix(in srgb, var(--avand-background, #fff) 30%, #fff);
         box-shadow: 0 12px 32px rgb(0 0 0 / 12%);
 
         img {

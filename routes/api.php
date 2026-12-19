@@ -9,7 +9,7 @@ Route::get('/user', function (Request $request) {
 
 
 Route::get('', function () {
-    return 'xshop api:' . config('app.name');
+    return 'avandora api:' . config('app.name');
 });
 
 Route::get('/clear', function () {
@@ -30,7 +30,7 @@ Route::get('/clear', function () {
 Route::prefix('v1')->name('v1.')->group(
     function () {
         Route::get('', function () {
-            return 'xShop api v1';
+            return 'Avandora api v1';
         });
 
         Route::get('states', [\App\Http\Controllers\Api\StateController::class, 'index'])->name('state.index');

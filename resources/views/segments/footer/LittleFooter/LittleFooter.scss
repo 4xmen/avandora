@@ -1,10 +1,10 @@
 /* Local tokens */
 .LittleFooter {
-    --ltf-text: var(--xshop-text);
-    --ltf-muted: color-mix(in srgb, var(--xshop-text) 60%, transparent);
-    --ltf-line: color-mix(in srgb, var(--xshop-text) 12%, transparent);
-    --ltf-accent: var(--xshop-primary);
-    --ltf-on-accent: var(--xshop-diff, #fff);
+    --ltf-text: var(--avand-text);
+    --ltf-muted: color-mix(in srgb, var(--avand-text) 60%, transparent);
+    --ltf-line: color-mix(in srgb, var(--avand-text) 12%, transparent);
+    --ltf-accent: var(--avand-primary);
+    --ltf-on-accent: var(--avand-diff, #fff);
     --ltf-ease: cubic-bezier(.2, 0, 0, 1);
 
     border-block-start: 1px solid var(--ltf-line);

@@ -1,8 +1,8 @@
 /* Local tokens */
 .DefaultCreator {
-    --dcr-accent: var(--xshop-primary);
-    --dcr-surface: color-mix(in srgb, var(--xshop-background, #fff) 30%, #fff);
-    --dcr-muted: color-mix(in srgb, var(--xshop-text, #111) 65%, transparent);
+    --dcr-accent: var(--avand-primary);
+    --dcr-surface: color-mix(in srgb, var(--avand-background, #fff) 30%, #fff);
+    --dcr-muted: color-mix(in srgb, var(--avand-text, #111) 65%, transparent);
 
     padding-block: clamp(1.5rem, 4vw, 3rem);
 
@@ -13,7 +13,7 @@
         align-items: center;
         gap: clamp(1.25rem, 4vw, 2.5rem);
         padding: clamp(1.25rem, 4vw, 2.5rem);
-        border-radius: 1.5rem;
+        border-radius: var(--avand-border-radius);
         background:
             radial-gradient(80% 120% at 100% 0%, color-mix(in srgb, var(--dcr-accent) 10%, transparent), transparent 70%),
             var(--dcr-surface);

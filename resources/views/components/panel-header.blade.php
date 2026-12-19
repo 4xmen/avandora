@@ -6,8 +6,8 @@
           content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
 
-    <meta name="description" content="xShop control panel - {{config('app.name')}}">
-    <meta name="generator" content="xShop @if(!getSetting('hide_version')); version={{config('app.version')}}@endif">
+    <meta name="description" content="Avandora control panel - {{config('app.name')}}">
+    <meta name="generator" content="Avandora @if(!getSetting('hide_version')); version={{config('app.version')}}@endif">
     {{--  open graph  --}}
     <meta property="og:site_name" content="{{config('app.name')}}" />
     <meta property="og:locale" content="{{config('app.locale')}}">

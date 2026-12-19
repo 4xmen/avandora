@@ -2,11 +2,11 @@
 #SideMenu {
     --sm-w: 17.5rem;
     --sm-bar-h: 4rem;
-    --sm-bg: var(--side-menu-bg-color, var(--xshop-background));
-    --sm-text: var(--xshop-text);
-    --sm-muted: color-mix(in srgb, var(--xshop-text) 62%, transparent);
-    --sm-line: color-mix(in srgb, var(--xshop-text) 10%, transparent);
-    --sm-hover: color-mix(in srgb, var(--xshop-primary) 10%, transparent);
+    --sm-bg: var(--side-menu-bg-color, var(--avand-background));
+    --sm-text: var(--avand-text);
+    --sm-muted: color-mix(in srgb, var(--avand-text) 62%, transparent);
+    --sm-line: color-mix(in srgb, var(--avand-text) 10%, transparent);
+    --sm-hover: color-mix(in srgb, var(--avand-primary) 10%, transparent);
     --sm-ease: cubic-bezier(.2, 0, 0, 1);
 
     position: fixed;
@@ -26,7 +26,7 @@
     }
 
     :focus-visible {
-        outline: 2px solid var(--xshop-primary);
+        outline: 2px solid var(--avand-primary);
         outline-offset: 2px;
     }
 
@@ -71,7 +71,7 @@
             block-size: 2.75rem;
             margin-block-end: .25rem;
             padding-inline: 1rem;
-            border-radius: .5rem;
+            border-radius: var(--avand-border-radius);
             font-size: .9375rem;
             font-weight: 500;
             color: var(--sm-muted);
@@ -83,13 +83,13 @@
 
             &:hover {
                 background: var(--sm-hover);
-                color: var(--xshop-primary);
+                color: var(--avand-primary);
             }
         }
 
         .current-page a {
-            background: var(--xshop-primary);
-            color: var(--xshop-diff);
+            background: var(--avand-primary);
+            color: var(--avand-diff);
         }
     }
 

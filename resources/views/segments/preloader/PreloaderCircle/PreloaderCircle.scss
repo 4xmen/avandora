@@ -1,8 +1,8 @@
 /* Local tokens */
 #PreloaderCircle {
-    --pc-accent: var(--xshop-primary);
-    --pc-accent-2: var(--xshop-secondary, var(--xshop-primary));
-    --pc-bg: var(--xshop-background, #fff);
+    --pc-accent: var(--avand-primary);
+    --pc-accent-2: var(--avand-secondary, var(--avand-primary));
+    --pc-bg: var(--avand-background, #fff);
     --pc-track: color-mix(in srgb, var(--pc-accent) 14%, transparent);
     --pc-size: 4rem;
 

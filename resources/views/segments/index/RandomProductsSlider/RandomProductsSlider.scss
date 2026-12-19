@@ -1,7 +1,7 @@
 /* Local tokens */
 .RandomProductsSlider {
-    --rps-accent: var(--xshop-primary);
-    --rps-surface: color-mix(in srgb, var(--xshop-background, #fff) 30%, #fff);
+    --rps-accent: var(--avand-primary);
+    --rps-surface: color-mix(in srgb, var(--avand-background, #fff) 30%, #fff);
     --rps-gap: clamp(.75rem, 2vw, 1.25rem);
     --rps-per-view: 5;
     --rps-ease: cubic-bezier(.2, 0, 0, 1);
@@ -35,7 +35,7 @@
             inline-size: 2.5rem;
             block-size: 2.5rem;
             padding: 0;
-            border: 1px solid color-mix(in srgb, var(--xshop-text, #111) 18%, transparent);
+            border: 1px solid color-mix(in srgb, var(--avand-text, #111) 18%, transparent);
             border-radius: 50%;
             background: var(--rps-surface);
             color: inherit;
@@ -94,7 +94,7 @@
         flex-direction: column;
         min-inline-size: 0;
         padding: .625rem .625rem 1rem;
-        border-radius: 1rem;
+        border-radius: var(--avand-border-radius);
         background: var(--rps-surface);
         box-shadow: 0 4px 12px rgb(0 0 0 / 8%);
         scroll-snap-align: start;
@@ -114,8 +114,8 @@
         aspect-ratio: 1;
         margin-block-end: .75rem;
         overflow: hidden;
-        border-radius: .75rem;
-        background: color-mix(in srgb, var(--xshop-text, #111) 5%, transparent);
+        border-radius: var(--avand-border-radius);
+        background: color-mix(in srgb, var(--avand-text, #111) 5%, transparent);
 
         img {
             inline-size: 100%;
@@ -144,7 +144,7 @@
                 content: '';
                 position: absolute;
                 inset: 0;
-                border-radius: 1rem;
+                border-radius: var(--avand-border-radius);
             }
 
             &:focus-visible {

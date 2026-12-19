@@ -145,9 +145,9 @@ export default {
 
 <style scoped>
 .mp3-player {
-    border: 1px solid var(--xshop-primary);
+    border: 1px solid var(--avand-primary);
     padding: 1rem;
-    border-radius: var(--xshop-border-radius);
+    border-radius: var(--avand-border-radius);
 }
 
 
@@ -158,7 +158,7 @@ export default {
     background: silver;
     overflow: hidden;
     transition: 300ms;
-    border-radius: var(--xshop-border-radius);
+    border-radius: var(--avand-border-radius);
 }
 
 .seek-container {
@@ -179,7 +179,7 @@ export default {
     background: silver;
     transition: 295ms;
     transition-timing-function: linear;
-    background: var(--xshop-primary);
+    background: var(--avand-primary);
 
 }
 
@@ -190,8 +190,8 @@ export default {
 }
 
 .play-pause {
-    background: var(--xshop-primary);
-    color: var(--xshop-diff);
+    background: var(--avand-primary);
+    color: var(--avand-diff);
     font-size: 45px;
     width: 75px;
     height: 75px;
@@ -208,8 +208,8 @@ export default {
 
 .p-btn {
     border-width: 0;
-    background: var(--xshop-secondary);
-    color: var(--xshop-diff2);
+    background: var(--avand-secondary);
+    color: var(--avand-diff2);
     font-size: 30px;
     width: 50px;
     height: 50px;

@@ -1,12 +1,12 @@
 /* Local tokens */
 .FavProductWithMeta {
-    --fpm-text: var(--xshop-text);
-    --fpm-muted: color-mix(in srgb, var(--xshop-text) 60%, transparent);
-    --fpm-line: color-mix(in srgb, var(--xshop-text) 10%, transparent);
-    --fpm-surface: color-mix(in srgb, var(--xshop-background, #fff) 30%, #fff);
-    --fpm-media: color-mix(in srgb, var(--xshop-primary) 8%, var(--fpm-surface));
-    --fpm-accent: var(--xshop-primary);
-    --fpm-on-accent: var(--xshop-diff, #fff);
+    --fpm-text: var(--avand-text);
+    --fpm-muted: color-mix(in srgb, var(--avand-text) 60%, transparent);
+    --fpm-line: color-mix(in srgb, var(--avand-text) 10%, transparent);
+    --fpm-surface: color-mix(in srgb, var(--avand-background, #fff) 30%, #fff);
+    --fpm-media: color-mix(in srgb, var(--avand-primary) 8%, var(--fpm-surface));
+    --fpm-accent: var(--avand-primary);
+    --fpm-on-accent: var(--avand-diff, #fff);
     --fpm-ease: cubic-bezier(.2, 0, 0, 1);
 
     padding-block: clamp(2.5rem, 6vw, 4.5rem);
@@ -19,7 +19,7 @@
         align-items: center;
         gap: clamp(1.5rem, 4vw, 3.5rem);
         padding: clamp(1rem, 2.5vw, 1.5rem);
-        border-radius: 1.5rem;
+        border-radius: var(--avand-border-radius);
         background: var(--fpm-surface);
         box-shadow: 0 4px 12px rgb(0 0 0 / 8%);
     }
@@ -28,7 +28,7 @@
         display: block;
         aspect-ratio: 1;
         overflow: hidden;
-        border-radius: 1rem;
+        border-radius: var(--avand-border-radius);
         background: var(--fpm-media);
 
         img {
@@ -108,7 +108,7 @@
             min-inline-size: 0;
             padding: .75rem;
             border: 1px solid var(--fpm-line);
-            border-radius: .75rem;
+            border-radius: var(--avand-border-radius);
         }
     }
 
@@ -118,7 +118,7 @@
         place-items: center;
         inline-size: 2.5rem;
         block-size: 2.5rem;
-        border-radius: .75rem;
+        border-radius: var(--avand-border-radius);
         background: color-mix(in srgb, var(--fpm-accent) 12%, transparent);
         color: var(--fpm-accent);
         font-size: 1.25rem;
@@ -188,7 +188,7 @@
         gap: .5rem;
         block-size: 3rem;
         padding-inline: 1.5rem;
-        border-radius: 999px;
+        border-radius: var(--avand-border-radius);
         background: var(--fpm-accent);
         color: var(--fpm-on-accent);
         font-weight: 600;
@@ -233,7 +233,7 @@
         .fpm-icon {
             inline-size: 2rem;
             block-size: 2rem;
-            border-radius: .5rem;
+            border-radius: var(--avand-border-radius);
             font-size: 1rem;
         }
     }

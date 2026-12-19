@@ -262,7 +262,7 @@ export default {
     width: 400px;
     max-width: 90%;
     margin: 20vh auto;
-    background: var(--xshop-background);
+    background: var(--avand-background);
     box-shadow: 0 0 4px gray;
     padding: 5px;
 }
@@ -273,16 +273,16 @@ export default {
 }
 
 #vue-search-list .list-group-item:hover, #vue-search-list .list-group-item.focused {
-    background: var(--xshop-primary);
+    background: var(--avand-primary);
 }
 
 #vue-search-list .list-group-item.selected {
-    background: var(--xshop-secondary);
+    background: var(--avand-secondary);
     color: white;;
 }
 
 #vue-search-list .list-group-item.selected:hover, #vue-search-list .list-group-item.selected.focused {
-    background: var(--xshop-primary) !important;
+    background: var(--avand-primary) !important;
 }
 
 #vue-lst {

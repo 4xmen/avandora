@@ -1,7 +1,7 @@
 /* Local tokens */
 .ImageContent {
     --imc-color: var(--image-content-color, #fff);
-    --imc-accent: var(--xshop-primary);
+    --imc-accent: var(--avand-primary);
     --imc-ease: cubic-bezier(.2, 0, 0, 1);
 
     padding-block: clamp(2.5rem, 6vw, 4.5rem);
@@ -13,8 +13,8 @@
         align-items: end;
         min-block-size: clamp(22rem, 55vh, 34rem);
         overflow: hidden;
-        border-radius: 1.5rem;
-        background: linear-gradient(135deg, var(--xshop-secondary), var(--xshop-primary));
+        border-radius: var(--avand-border-radius);
+        background: linear-gradient(135deg, var(--avand-secondary), var(--avand-primary));
         isolation: isolate;
 
         &::after {
@@ -68,7 +68,7 @@
         min-block-size: 2.75rem;
         margin-block-start: 1.5rem;
         padding-inline: 1.5rem;
-        border-radius: 999px;
+        border-radius: var(--avand-border-radius);
         background: #fff;
         color: #111;
         font-weight: 600;

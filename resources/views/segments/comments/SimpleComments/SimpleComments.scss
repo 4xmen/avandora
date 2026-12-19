@@ -1,8 +1,8 @@
 /* Local tokens */
 .SimpleComments {
-    --sc-accent: var(--xshop-primary);
-    --sc-on-accent: var(--xshop-diff, #fff);
-    --sc-text: var(--xshop-text, #111);
+    --sc-accent: var(--avand-primary);
+    --sc-on-accent: var(--avand-diff, #fff);
+    --sc-text: var(--avand-text, #111);
     --sc-surface: #fff;
     --sc-line: color-mix(in srgb, var(--sc-text) 11%, transparent);
     --sc-muted: color-mix(in srgb, var(--sc-text) 60%, transparent);
@@ -39,7 +39,7 @@
         min-inline-size: 1.75rem;
         block-size: 1.75rem;
         padding-inline: .5rem;
-        border-radius: 999px;
+        border-radius: var(--avand-border-radius);
         background: color-mix(in srgb, var(--sc-accent) 12%, transparent);
         color: var(--sc-accent);
         font-size: .8125rem;
@@ -53,7 +53,7 @@
         margin: 0;
         padding: 1.25rem 1.5rem;
         border: 1px dashed var(--sc-line);
-        border-radius: 1rem;
+        border-radius: var(--avand-border-radius);
         color: var(--sc-muted);
 
         i {
@@ -90,7 +90,7 @@
         gap: .875rem;
         padding: 1rem 1.25rem;
         border: 1px solid var(--sc-line);
-        border-radius: 1rem;
+        border-radius: var(--avand-border-radius);
         background: var(--sc-surface);
         transition: border-color 200ms var(--sc-ease), box-shadow 200ms var(--sc-ease);
     }
@@ -154,7 +154,7 @@
 
     .sc-role {
         padding: .125rem .5rem;
-        border-radius: 999px;
+        border-radius: var(--avand-border-radius);
         background: var(--sc-tint);
         color: var(--sc-muted);
         font-size: .6875rem;
@@ -180,7 +180,7 @@
         margin-inline-start: -.625rem;
         padding-inline: .625rem;
         border: 0;
-        border-radius: .5rem;
+        border-radius: var(--avand-border-radius);
         background: none;
         color: var(--sc-muted);
         font-size: .8125rem;
@@ -213,7 +213,7 @@
         gap: 1rem;
         padding: clamp(1.25rem, 3vw, 1.75rem);
         border: 1px solid var(--sc-line);
-        border-radius: 1rem;
+        border-radius: var(--avand-border-radius);
         background: var(--sc-surface);
         scroll-margin-block-start: 6rem;
 
@@ -224,7 +224,7 @@
         .alert {
             margin: 0;
             border: 0;
-            border-radius: .75rem;
+            border-radius: var(--avand-border-radius);
         }
     }
 
@@ -239,7 +239,7 @@
         align-items: center;
         gap: .5rem;
         padding: .375rem .375rem .375rem .875rem;
-        border-radius: .75rem;
+        border-radius: var(--avand-border-radius);
         background: color-mix(in srgb, var(--sc-accent) 9%, transparent);
         color: var(--sc-accent);
         font-size: .875rem;
@@ -268,7 +268,7 @@
         inline-size: 2rem;
         block-size: 2rem;
         border: 0;
-        border-radius: .5rem;
+        border-radius: var(--avand-border-radius);
         background: none;
         color: inherit;
         font-size: 1.125rem;
@@ -316,7 +316,7 @@
         min-block-size: 3rem;
         padding: .625rem 1rem;
         border: 1px solid var(--sc-line);
-        border-radius: .75rem;
+        border-radius: var(--avand-border-radius);
         background: var(--sc-surface);
         color: var(--sc-text);
         transition: border-color 120ms var(--sc-ease), box-shadow 120ms var(--sc-ease);
@@ -349,7 +349,7 @@
         block-size: 3rem;
         padding-inline: 1.75rem;
         border: 0;
-        border-radius: .75rem;
+        border-radius: var(--avand-border-radius);
         background: var(--sc-accent);
         color: var(--sc-on-accent);
         font-weight: 600;

@@ -1,10 +1,10 @@
 /* Local tokens */
 .ProductFaraz {
-    --fz-accent: var(--xshop-primary);
-    --fz-surface: color-mix(in srgb, var(--xshop-background, #fff) 30%, #fff);
-    --fz-line: color-mix(in srgb, var(--xshop-text, #111) 10%, transparent);
-    --fz-muted: color-mix(in srgb, var(--xshop-text, #111) 62%, transparent);
-    --fz-tint: color-mix(in srgb, var(--xshop-text, #111) 5%, transparent);
+    --fz-accent: var(--avand-primary);
+    --fz-surface: color-mix(in srgb, var(--avand-background, #fff) 30%, #fff);
+    --fz-line: color-mix(in srgb, var(--avand-text, #111) 10%, transparent);
+    --fz-muted: color-mix(in srgb, var(--avand-text, #111) 62%, transparent);
+    --fz-tint: color-mix(in srgb, var(--avand-text, #111) 5%, transparent);
     --fz-star: #f5a524;
     --fz-ease: cubic-bezier(.2, 0, 0, 1);
 
@@ -67,7 +67,7 @@
         position: relative;
         aspect-ratio: 1 / 1;
         overflow: hidden;
-        border-radius: 1rem;
+        border-radius: var(--avand-border-radius);
         background: var(--fz-tint);
 
         > a {
@@ -110,7 +110,7 @@
         inset-block-start: .75rem;
         inset-inline-start: .75rem;
         padding: .25rem .625rem;
-        border-radius: 999px;
+        border-radius: var(--avand-border-radius);
         background: #e5484d;
         color: #fff;
         font-size: .8125rem;
@@ -223,7 +223,7 @@
             margin: 0;
             padding: .75rem 1rem;
             border: 1px solid var(--fz-line);
-            border-radius: .75rem;
+            border-radius: var(--avand-border-radius);
             background: var(--fz-surface);
             color: inherit;
             cursor: pointer;
@@ -305,7 +305,7 @@
             margin-block-start: .25rem;
             padding-inline: 1.5rem;
             border: 0;
-            border-radius: .75rem;
+            border-radius: var(--avand-border-radius);
             background: var(--fz-accent);
             color: #fff;
             font-size: 1rem;
@@ -369,7 +369,7 @@
         block-size: 1.75rem;
         padding-inline: .625rem;
         border: 1px solid var(--fz-line);
-        border-radius: 999px;
+        border-radius: var(--avand-border-radius);
         color: inherit;
         font-size: .8125rem;
         font-weight: 500;
@@ -422,7 +422,7 @@
         img {
             max-inline-size: 100%;
             block-size: auto;
-            border-radius: .75rem;
+            border-radius: var(--avand-border-radius);
         }
     }
 
@@ -432,7 +432,7 @@
         margin-block-end: 1em;
         overflow: hidden;
         border: 1px solid var(--fz-line);
-        border-radius: .75rem;
+        border-radius: var(--avand-border-radius);
         border-collapse: separate;
         border-spacing: 0;
         font-size: .9375rem;
@@ -503,7 +503,7 @@
         margin-block-start: 1rem;
         padding-inline: 1.5rem;
         border: 0;
-        border-radius: .75rem;
+        border-radius: var(--avand-border-radius);
         background: var(--fz-accent);
         color: #fff;
         font-weight: 600;
@@ -530,7 +530,7 @@
     .simple-single-comment {
         padding: 1rem;
         border: 1px solid var(--fz-line);
-        border-radius: .75rem;
+        border-radius: var(--avand-border-radius);
         background: var(--fz-surface);
         transition: box-shadow 120ms var(--fz-ease);
 
@@ -548,7 +548,7 @@
             block-size: 1.5rem;
             margin-inline-start: .5rem;
             padding-inline: .5rem;
-            border-radius: 999px;
+            border-radius: var(--avand-border-radius);
             background: var(--fz-tint);
             color: var(--fz-muted);
             font-size: .75rem;
@@ -632,7 +632,7 @@
             inline-size: 100%;
             padding: .75rem 1rem;
             border: 1px solid var(--fz-line);
-            border-radius: .75rem;
+            border-radius: var(--avand-border-radius);
             background: var(--fz-surface);
             color: inherit;
             transition: border-color 120ms var(--fz-ease), box-shadow 120ms var(--fz-ease);
@@ -694,7 +694,7 @@
     .fz-panel {
         padding: clamp(1rem, 2.5vw, 1.5rem);
         border: 1px solid var(--fz-line);
-        border-radius: 1rem;
+        border-radius: var(--avand-border-radius);
         background: var(--faraz-bg, var(--fz-surface));
         color: var(--faraz-color, inherit);
         scroll-margin-block-start: 1rem;
@@ -730,7 +730,7 @@
     }
 
     .fz-stage {
-        border-radius: .75rem;
+        border-radius: var(--avand-border-radius);
     }
 
     .fz-intro {
@@ -791,7 +791,7 @@
         gap: .375rem;
         block-size: 2rem;
         padding-inline: .75rem;
-        border-radius: 999px;
+        border-radius: var(--avand-border-radius);
         background: color-mix(in srgb, var(--fz-star) 16%, transparent);
         color: color-mix(in srgb, var(--fz-star) 60%, #000);
         font-size: .8125rem;
@@ -825,7 +825,7 @@
             gap: .75rem;
             min-block-size: 3rem;
             padding-inline: .75rem;
-            border-radius: .75rem;
+            border-radius: var(--avand-border-radius);
             color: inherit;
             font-weight: 600;
             text-decoration: none;

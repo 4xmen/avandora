@@ -1,6 +1,6 @@
 /* Local tokens */
 .SinaTextBg {
-    --sina-accent: var(--xshop-primary);
+    --sina-accent: var(--avand-primary);
     --sina-ease: cubic-bezier(.2, 0, 0, 1);
 
     position: relative;
@@ -9,7 +9,7 @@
     min-block-size: clamp(24rem, 48vw, 36rem);
     padding-block: clamp(2.5rem, 6vw, 4.5rem);
     isolation: isolate;
-    background: var(--sina-image, none) center / cover no-repeat, linear-gradient(135deg, var(--xshop-primary), var(--xshop-secondary));
+    background: var(--sina-image, none) center / cover no-repeat, linear-gradient(135deg, var(--avand-primary), var(--avand-secondary));
 
     /* Light wash so the card reads on any photo */
     &::before {
@@ -25,7 +25,7 @@
         margin-inline: auto;
         padding: clamp(1.5rem, 4vw, 2.5rem);
         border: 1px solid rgb(255 255 255 / 60%);
-        border-radius: 1.5rem;
+        border-radius: var(--avand-border-radius);
         background: rgb(255 255 255 / 82%);
         backdrop-filter: blur(14px);
         -webkit-backdrop-filter: blur(14px);
@@ -62,9 +62,9 @@
         gap: .5rem;
         min-block-size: 3rem;
         padding-inline: 1.5rem;
-        border-radius: 999px;
+        border-radius: var(--avand-border-radius);
         background: var(--sina-accent);
-        color: var(--xshop-diff, #fff);
+        color: var(--avand-diff, #fff);
         font-weight: 600;
         text-decoration: none;
         transition: translate 200ms var(--sina-ease), box-shadow 200ms var(--sina-ease);

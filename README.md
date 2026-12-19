@@ -1,11 +1,14 @@
 <div align="center">
-    <img width="250" src="resources/images/xshop-logo.svg" alt="xShop logo">
+    <img width="250" src="resources/images/avand-logo.svg" alt="Avandora logo">
 </div>
 
-# xShop/v3
+# Avandora/v4
 
 > [!NOTE]
-> xShop is an open-source shop developed in Laravel, highly customizable!
+> Avandora is an open-source shop developed in Laravel, highly customizable! 
+
+## Rebrand
+We’ve rebranded our open-source store project from xshop to Avandora, starting with version 4. The project has a new name and identity, while continuing to build on the work and community behind xshop. Welcome to Avandora!
 
 ## New Features
 
@@ -108,7 +111,7 @@ php artisan seeding:all digital
 
 > It is strongly recommended that you refer to the documentation for installation and setup. This is only a brief installation summary.
 
-We recommend deploying xShop on a VPS. Create a database and run the following commands:
+We recommend deploying Avandora on a VPS. Create a database and run the following commands:
 
 ```bash
 cd /home/[yourUsername]/[pathToYourWebsitePublicHTML]
@@ -189,11 +192,11 @@ php artisan build
 [//]: # ()
 [//]: # (> Online demo available here: <a href="https://xshop.xstack.ir/login">https://xshop.xstack.ir/</a>)
 
-## How to migrate from WordPress & WooCommerce to xShop?
+## How to migrate from WordPress & WooCommerce to Avandora?
 
 This is done in several steps:
 
-- First install xShop following the steps described above (preferably on localhost).
+- First install Avandora following the steps described above (preferably on localhost).
 - Then install the xshift plugin (found in the `thirdparty` folder) on your WordPress site.
 - Next, run the following commands inside the xshop folder:
 

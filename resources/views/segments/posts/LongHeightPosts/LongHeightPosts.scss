@@ -1,10 +1,10 @@
 /* Local tokens */
 .LongHeightPosts {
-    --lh-text: var(--xshop-text);
-    --lh-muted: color-mix(in srgb, var(--xshop-text) 60%, transparent);
-    --lh-accent: var(--xshop-primary);
-    --lh-on-accent: var(--xshop-diff, #fff);
-    --lh-line: color-mix(in srgb, var(--xshop-text) 12%, transparent);
+    --lh-text: var(--avand-text);
+    --lh-muted: color-mix(in srgb, var(--avand-text) 60%, transparent);
+    --lh-accent: var(--avand-primary);
+    --lh-on-accent: var(--avand-diff, #fff);
+    --lh-line: color-mix(in srgb, var(--avand-text) 12%, transparent);
     --lh-gap: clamp(.75rem, 2vw, 1.5rem);
     --lh-ease: cubic-bezier(.2, 0, 0, 1);
 
@@ -19,7 +19,7 @@
         position: absolute;
         inset: 0;
         z-index: -1;
-        background: linear-gradient(color-mix(in srgb, var(--xshop-background, #fff) 78%, transparent), color-mix(in srgb, var(--xshop-background, #fff) 90%, transparent)), var(--lh-bg, none) center / cover no-repeat;
+        background: linear-gradient(color-mix(in srgb, var(--avand-background, #fff) 78%, transparent), color-mix(in srgb, var(--avand-background, #fff) 90%, transparent)), var(--lh-bg, none) center / cover no-repeat;
     }
 
     /* Heading */
@@ -58,8 +58,8 @@
         grid-template: minmax(0, 1fr) / minmax(0, 1fr);
         aspect-ratio: 3 / 4;
         overflow: hidden;
-        border-radius: 1rem;
-        background: color-mix(in srgb, var(--xshop-text) 8%, transparent);
+        border-radius: var(--avand-border-radius);
+        background: color-mix(in srgb, var(--avand-text) 8%, transparent);
         box-shadow: 0 4px 12px rgb(0 0 0 / 8%);
         transition: box-shadow 200ms var(--lh-ease), transform 200ms var(--lh-ease);
 
@@ -161,7 +161,7 @@
         block-size: 2.75rem;
         margin-inline-start: auto;
         padding-inline: 1.25rem;
-        border-radius: 999px;
+        border-radius: var(--avand-border-radius);
         background: var(--lh-accent);
         color: var(--lh-on-accent);
         font-size: .9375rem;

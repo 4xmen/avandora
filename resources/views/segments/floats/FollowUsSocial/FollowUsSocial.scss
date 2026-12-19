@@ -1,10 +1,10 @@
 /* Local tokens */
 #FollowUsSocial {
-    --fus-text: var(--xshop-text);
-    --fus-muted: color-mix(in srgb, var(--xshop-text) 60%, transparent);
-    --fus-surface: color-mix(in srgb, var(--xshop-background, #fff) 30%, #fff);
-    --fus-accent: var(--xshop-primary);
-    --fus-on-accent: var(--xshop-diff, #fff);
+    --fus-text: var(--avand-text);
+    --fus-muted: color-mix(in srgb, var(--avand-text) 60%, transparent);
+    --fus-surface: color-mix(in srgb, var(--avand-background, #fff) 30%, #fff);
+    --fus-accent: var(--avand-primary);
+    --fus-on-accent: var(--avand-diff, #fff);
     --fus-ease: cubic-bezier(.2, 0, 0, 1);
 
     position: fixed;
@@ -16,7 +16,7 @@
     align-items: center;
     gap: .375rem;
     padding: .875rem .375rem;
-    border: 1px solid color-mix(in srgb, var(--xshop-text) 8%, transparent);
+    border: 1px solid color-mix(in srgb, var(--avand-text) 8%, transparent);
     border-inline-start: 0;
     border-start-end-radius: 1rem;
     border-end-end-radius: 1rem;
@@ -40,7 +40,7 @@
     .fus-line {
         inline-size: 1px;
         block-size: 1.5rem;
-        background: color-mix(in srgb, var(--xshop-text) 18%, transparent);
+        background: color-mix(in srgb, var(--avand-text) 18%, transparent);
     }
 
     a {

@@ -1,6 +1,6 @@
 /* Local tokens */
 .ProductGrid {
-    --pgd-muted: color-mix(in srgb, var(--xshop-text, #111) 60%, transparent);
+    --pgd-muted: color-mix(in srgb, var(--avand-text, #111) 60%, transparent);
 
     padding-block: clamp(1.5rem, 4vw, 3rem);
 
@@ -18,7 +18,7 @@
             block-size: 3px;
             margin-block-start: .5rem;
             border-radius: 2px;
-            background: var(--xshop-primary);
+            background: var(--avand-primary);
         }
     }
 

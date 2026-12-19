@@ -2,7 +2,7 @@
 .SimpleFooter {
     --smf-bg: var(--simple-footer-bg, #1f2328);
     --smf-color: #fff;
-    --smf-accent: var(--xshop-primary);
+    --smf-accent: var(--avand-primary);
     --smf-muted: color-mix(in srgb, var(--smf-color) 78%, transparent);
     --smf-line: color-mix(in srgb, var(--smf-color) 24%, transparent);
     --smf-ease: cubic-bezier(.2, 0, 0, 1);
@@ -101,7 +101,7 @@
             &:hover {
                 border-color: var(--smf-accent);
                 background: var(--smf-accent);
-                color: var(--xshop-diff, #fff);
+                color: var(--avand-diff, #fff);
             }
         }
     }

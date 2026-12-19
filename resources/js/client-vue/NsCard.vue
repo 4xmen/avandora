@@ -454,7 +454,7 @@ export default {
         height: 64px;
         width: 64px;
         object-fit: cover;
-        border-radius: var(--xshop-border-radius);
+        border-radius: var(--avand-border-radius);
     }
 
     table td, table th {
@@ -484,12 +484,12 @@ export default {
         .circle {
             transition: 500ms;
             border-radius: 50%;
-            border: 2px solid var(--xshop-secondary);
+            border: 2px solid var(--avand-secondary);
             width: 82px;
             height: 82px;
             text-align: center;
             margin: 0 auto 1rem;
-            background: var(--xshop-secondary);
+            background: var(--avand-secondary);
             position: relative;
             z-index: 2;
             cursor: pointer;
@@ -497,8 +497,8 @@ export default {
 
         i {
             font-size: 55px;
-            color: var(--xshop-diff2);
-            -webkit-text-stroke: 2px var(--xshop-secondary);
+            color: var(--avand-diff2);
+            -webkit-text-stroke: 2px var(--avand-secondary);
             transition: 500ms;
         }
 
@@ -507,7 +507,7 @@ export default {
             top: 35%;
             inset-inline-start: 0;
             height: 1px;
-            background: var(--xshop-secondary);
+            background: var(--avand-secondary);
             position: absolute;
             width: 100%;
         }
@@ -517,22 +517,22 @@ export default {
             top: 35%;
             inset-inline-start: 0;
             height: 1px;
-            background: var(--xshop-primary);
+            background: var(--avand-primary);
             position: absolute;
             width: 0;
             transition: 500ms;
         }
 
         &.active {
-            color: var(--xshop-primary);
+            color: var(--avand-primary);
 
             .circle {
-                background: var(--xshop-primary);
-                color: var(--xshop-diff);
-                border-color: var(--xshop-primary);
+                background: var(--avand-primary);
+                color: var(--avand-diff);
+                border-color: var(--avand-primary);
 
                 i {
-                    -webkit-text-stroke: 2px var(--xshop-primary);
+                    -webkit-text-stroke: 2px var(--avand-primary);
                 }
             }
 
@@ -545,9 +545,9 @@ export default {
 }
 
 aside {
-    background: var(--xshop-primary);
-    color: var(--xshop-diff2);
-    border-radius: var(--xshop-border-radius);
+    background: var(--avand-primary);
+    color: var(--avand-diff2);
+    border-radius: var(--avand-border-radius);
     padding: 1rem;
     min-height: 98%;
     text-align: center;
@@ -558,8 +558,8 @@ aside {
 }
 
 .addr {
-    border-radius: var(--xshop-border-radius);
-    border: var(--xshop-primary) 1px solid;
+    border-radius: var(--avand-border-radius);
+    border: var(--avand-primary) 1px solid;
     margin-bottom: 7px;
 
     label {
@@ -573,7 +573,7 @@ aside {
 
     i {
         font-size: 45px;
-        color: var(--xshop-secondary);
+        color: var(--avand-secondary);
         margin: 1rem;
     }
 }

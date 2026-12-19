@@ -1,12 +1,12 @@
 /* Local tokens */
 .UnrealFooter {
-    --uf-text: var(--xshop-text);
-    --uf-muted: color-mix(in srgb, var(--xshop-text) 62%, transparent);
-    --uf-line: color-mix(in srgb, var(--xshop-text) 10%, transparent);
-    --uf-surface: color-mix(in srgb, var(--xshop-background, #fff) 30%, #fff);
-    --uf-accent: var(--xshop-primary);
-    --uf-on-accent: var(--xshop-diff, #fff);
-    --uf-dark: color-mix(in srgb, var(--xshop-secondary, #232b4e) 45%, #10131c);
+    --uf-text: var(--avand-text);
+    --uf-muted: color-mix(in srgb, var(--avand-text) 62%, transparent);
+    --uf-line: color-mix(in srgb, var(--avand-text) 10%, transparent);
+    --uf-surface: color-mix(in srgb, var(--avand-background, #fff) 30%, #fff);
+    --uf-accent: var(--avand-primary);
+    --uf-on-accent: var(--avand-diff, #fff);
+    --uf-dark: color-mix(in srgb, var(--avand-secondary, #232b4e) 45%, #10131c);
     --uf-shadow: 0 12px 32px rgb(0 0 0 / 10%);
     --uf-ease: cubic-bezier(.2, 0, 0, 1);
 
@@ -24,7 +24,7 @@
         gap: .75rem;
         padding: .75rem;
         border: 1px solid var(--uf-line);
-        border-radius: 1.5rem;
+        border-radius: var(--avand-border-radius);
         background: var(--uf-surface);
         box-shadow: var(--uf-shadow);
     }
@@ -37,7 +37,7 @@
         gap: .75rem;
         min-block-size: 22rem;
         padding: clamp(1.5rem, 3vw, 2rem);
-        border-radius: 1rem;
+        border-radius: var(--avand-border-radius);
         background:
             linear-gradient(180deg, color-mix(in srgb, var(--uf-dark) 30%, transparent), color-mix(in srgb, var(--uf-dark) 92%, transparent) 70%),
             var(--uf-image, none) center / cover,
@@ -56,7 +56,7 @@
             inline-size: 2.75rem;
             block-size: 2.75rem;
             padding: .375rem;
-            border-radius: .75rem;
+            border-radius: var(--avand-border-radius);
             background: #fff;
             object-fit: contain;
         }
@@ -220,7 +220,7 @@
         gap: .5rem 1rem;
         margin-block-start: .75rem;
         padding: 1rem 1.5rem;
-        border-radius: 1rem;
+        border-radius: var(--avand-border-radius);
         background: var(--uf-surface);
         color: var(--uf-muted);
         font-size: .875rem;

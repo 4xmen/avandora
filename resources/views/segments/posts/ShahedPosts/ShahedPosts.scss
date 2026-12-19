@@ -1,10 +1,10 @@
 /* Local tokens */
 .ShahedPosts {
-    --sh-text: var(--xshop-text);
-    --sh-muted: color-mix(in srgb, var(--xshop-text) 60%, transparent);
-    --sh-line: color-mix(in srgb, var(--xshop-text) 12%, transparent);
-    --sh-media: color-mix(in srgb, var(--xshop-text) 6%, transparent);
-    --sh-accent: var(--xshop-primary);
+    --sh-text: var(--avand-text);
+    --sh-muted: color-mix(in srgb, var(--avand-text) 60%, transparent);
+    --sh-line: color-mix(in srgb, var(--avand-text) 12%, transparent);
+    --sh-media: color-mix(in srgb, var(--avand-text) 6%, transparent);
+    --sh-accent: var(--avand-primary);
     --sh-ease: cubic-bezier(.2, 0, 0, 1);
 
     padding-block: clamp(2.5rem, 6vw, 4.5rem);
@@ -34,7 +34,7 @@
         block-size: 2.5rem;
         padding-inline: 1rem;
         border: 1px solid var(--sh-line);
-        border-radius: 999px;
+        border-radius: var(--avand-border-radius);
         color: inherit;
         font-size: .9375rem;
         font-weight: 600;
@@ -80,7 +80,7 @@
         aspect-ratio: 4 / 3;
         margin-block-end: .375rem;
         overflow: hidden;
-        border-radius: 1rem;
+        border-radius: var(--avand-border-radius);
         background: var(--sh-media);
 
         img {
@@ -106,7 +106,7 @@
         align-items: center;
         block-size: 1.625rem;
         padding-inline: .625rem;
-        border-radius: 999px;
+        border-radius: var(--avand-border-radius);
         background: color-mix(in srgb, var(--sh-accent) 12%, transparent);
         color: var(--sh-accent);
         font-weight: 600;
@@ -115,7 +115,7 @@
 
         &:hover {
             background: var(--sh-accent);
-            color: var(--xshop-diff, #fff);
+            color: var(--avand-diff, #fff);
         }
     }
 

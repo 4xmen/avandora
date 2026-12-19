@@ -23,8 +23,8 @@
         padding: clamp(1rem, 2vw, 1.5rem);
         overflow: hidden;
         isolation: isolate;
-        border-radius: 1.5rem;
-        background: color-mix(in srgb, var(--xshop-text, #111) 6%, transparent);
+        border-radius: var(--avand-border-radius);
+        background: color-mix(in srgb, var(--avand-text, #111) 6%, transparent);
         color: #fff;
         text-decoration: none;
 
@@ -73,7 +73,7 @@
         }
 
         &:focus-visible {
-            outline: 2px solid var(--xshop-primary);
+            outline: 2px solid var(--avand-primary);
             outline-offset: 3px;
         }
     }

@@ -40,9 +40,9 @@ export default {
     }
 
     span{
-        background: var(--xshop-secondary);
-        color: var(--xshop-diff2);
-        border-radius: var(--xshop-border-radius) ;
+        background: var(--avand-secondary);
+        color: var(--avand-diff2);
+        border-radius: var(--avand-border-radius) ;
         display: inline-block;
         padding: 2px 3px;
         height: 1.6em;

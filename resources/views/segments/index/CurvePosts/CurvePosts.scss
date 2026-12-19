@@ -1,8 +1,8 @@
 /* Local tokens */
 .CurvePosts {
-    --crp-bg: var(--curve-posts-slider-bg, var(--xshop-secondary));
-    --crp-on: var(--xshop-diff2, #fff);
-    --crp-surface: color-mix(in srgb, var(--xshop-background, #fff) 30%, #fff);
+    --crp-bg: var(--curve-posts-slider-bg, var(--avand-secondary));
+    --crp-on: var(--avand-diff2, #fff);
+    --crp-surface: color-mix(in srgb, var(--avand-background, #fff) 30%, #fff);
     --crp-curve: clamp(1.5rem, 5vw, 4rem);
     --crp-gap: clamp(.75rem, 2vw, 1.25rem);
     --crp-per-view: 4;
@@ -47,7 +47,7 @@
         gap: .375rem;
         min-block-size: 2.5rem;
         padding-inline: 1rem;
-        border-radius: 999px;
+        border-radius: var(--avand-border-radius);
         background: var(--crp-on);
         color: var(--crp-bg);
         font-weight: 600;
@@ -126,9 +126,9 @@
         flex-direction: column;
         min-inline-size: 0;
         overflow: hidden;
-        border-radius: 1rem;
+        border-radius: var(--avand-border-radius);
         background: var(--crp-surface);
-        color: var(--xshop-text, #111);
+        color: var(--avand-text, #111);
         scroll-snap-align: start;
         transition: translate 200ms var(--crp-ease);
 
@@ -144,7 +144,7 @@
     .crp-media {
         aspect-ratio: 16 / 10;
         overflow: hidden;
-        background: color-mix(in srgb, var(--xshop-text, #111) 6%, transparent);
+        background: color-mix(in srgb, var(--avand-text, #111) 6%, transparent);
 
         img {
             inline-size: 100%;

@@ -1,8 +1,8 @@
 /* Local tokens */
 .CategoryDescription {
-    --ctd-accent: var(--xshop-primary);
-    --ctd-surface: color-mix(in srgb, var(--xshop-background, #fff) 30%, #fff);
-    --ctd-muted: color-mix(in srgb, var(--xshop-text, #111) 65%, transparent);
+    --ctd-accent: var(--avand-primary);
+    --ctd-surface: color-mix(in srgb, var(--avand-background, #fff) 30%, #fff);
+    --ctd-muted: color-mix(in srgb, var(--avand-text, #111) 65%, transparent);
 
     padding-block: clamp(1.5rem, 4vw, 3rem);
 
@@ -13,7 +13,7 @@
         align-items: center;
         gap: clamp(1.5rem, 4vw, 3.5rem);
         padding: clamp(1.25rem, 4vw, 2.5rem);
-        border-radius: 1.5rem;
+        border-radius: var(--avand-border-radius);
         background:
             radial-gradient(90% 120% at 0% 0%, color-mix(in srgb, var(--ctd-accent) 10%, transparent), transparent 70%),
             var(--ctd-surface);
@@ -34,7 +34,7 @@
         align-items: center;
         gap: .125rem;
         padding: .25rem .75rem .25rem .5rem;
-        border-radius: 999px;
+        border-radius: var(--avand-border-radius);
         background: color-mix(in srgb, var(--ctd-accent) 12%, transparent);
         color: var(--ctd-accent);
         font-size: .8125rem;
@@ -81,8 +81,8 @@
     .ctd-media {
         aspect-ratio: 4 / 3;
         overflow: hidden;
-        border-radius: 1rem;
-        background: color-mix(in srgb, var(--xshop-text, #111) 6%, transparent);
+        border-radius: var(--avand-border-radius);
+        background: color-mix(in srgb, var(--avand-text, #111) 6%, transparent);
 
         img {
             inline-size: 100%;

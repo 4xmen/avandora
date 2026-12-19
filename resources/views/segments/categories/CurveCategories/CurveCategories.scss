@@ -1,7 +1,7 @@
 /* Local tokens */
 .CurveCategories {
-    --cc-bg: var(--curve-slider-bg, var(--xshop-secondary));
-    --cc-on-bg: var(--xshop-diff, #fff);
+    --cc-bg: var(--curve-slider-bg, var(--avand-secondary));
+    --cc-on-bg: var(--avand-diff, #fff);
     --cc-gap: clamp(1rem, 2.5vw, 2rem);
     --cc-per-view: 6;
     --cc-curve: clamp(1.5rem, 5vw, 4.5rem);
@@ -78,7 +78,7 @@
         aspect-ratio: 1;
         overflow: hidden;
         border-radius: 50%;
-        background: color-mix(in srgb, var(--xshop-background, #fff) 30%, #fff);
+        background: color-mix(in srgb, var(--avand-background, #fff) 30%, #fff);
         box-shadow: 0 4px 12px rgb(0 0 0 / 12%);
         transition: box-shadow 200ms var(--cc-ease), transform 200ms var(--cc-ease);
 

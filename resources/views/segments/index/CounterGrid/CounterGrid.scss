@@ -1,7 +1,7 @@
 /* Local tokens */
 .CounterGrid {
-    --cgr-bg: var(--xshop-secondary);
-    --cgr-on: var(--xshop-diff2, #fff);
+    --cgr-bg: var(--avand-secondary);
+    --cgr-on: var(--avand-diff2, #fff);
 
     padding-block: clamp(2.5rem, 6vw, 4.5rem);
     background: var(--cgr-bg);
@@ -35,7 +35,7 @@
         inline-size: 3.5rem;
         block-size: 3.5rem;
         margin-block-end: .25rem;
-        border-radius: 1rem;
+        border-radius: var(--avand-border-radius);
         background: color-mix(in srgb, var(--cgr-on) 14%, transparent);
         font-size: 1.75rem;
     }

@@ -99,12 +99,12 @@ export default {
 #qIndex {
 }
 .q{
-    border: 1px solid var(--xshop-secondary);
-    border-radius: var(--xshop-border-radius);
+    border: 1px solid var(--avand-secondary);
+    border-radius: var(--avand-border-radius);
     margin-bottom: 4px;
     background: transparent;
     display: block;
-    color: var(--xshop-text);
+    color: var(--avand-text);
     width: 100%;
     div{
         display: inline-block;
@@ -112,8 +112,8 @@ export default {
 
 
     &.selected{
-        background: var(--xshop-primary);
-        color: var(--xshop-diff);
+        background: var(--avand-primary);
+        color: var(--avand-diff);
     }
 }
 

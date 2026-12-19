@@ -6,7 +6,7 @@
 
     position: relative;
     isolation: isolate;
-    background-color: var(--xshop-secondary);
+    background-color: var(--avand-secondary);
     background-size: cover;
     background-position: center;
     color: var(--pp-text);
@@ -35,8 +35,8 @@
     .pp-accent {
         inline-size: 2.5rem;
         block-size: .25rem;
-        border-radius: 1rem;
-        background: var(--xshop-primary);
+        border-radius: var(--avand-border-radius);
+        background: var(--avand-primary);
     }
 
     .pp-title {
@@ -60,7 +60,7 @@
         block-size: var(--pp-sheet);
         border-start-start-radius: 1rem;
         border-start-end-radius: 1rem;
-        background: var(--xshop-background);
+        background: var(--avand-background);
         box-shadow: 0 -8px 24px rgb(0 0 0 / 12%);
     }
 }

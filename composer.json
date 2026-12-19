@@ -1,8 +1,9 @@
 {
-    "name": "xmen/xshop",
+    "name": "xmen/avandora",
     "type": "project",
     "description": "Very customizable and easy to use shopping system, open source project based on laravel",
     "keywords": [
+        "avandroa",
         "xshop",
         "e-shop",
         "laravel",
@@ -30,7 +31,7 @@
         "laravel/sanctum": "^4.2",
         "laravel/tinker": "^v3.0.2",
         "laravel/ui": "^4.6",
-        "pishran/zarinpal": "^4.3",
+        "xmen/zarinpal": "^4.3",
         "plank/laravel-metable": "^6.2",
         "ryangjchandler/blade-cache-directive": "^1.0",
         "spatie/laravel-medialibrary": "^11.14",

@@ -5,23 +5,23 @@
 
 /* Track */
 ::-webkit-scrollbar-track {
-    background: var(--xshop-background);
+    background: var(--avand-background);
 }
 
 /* Handle */
 ::-webkit-scrollbar-thumb {
-    background: var(--xshop-primary);
+    background: var(--avand-primary);
 }
 
 /* Handle on hover */
 ::-webkit-scrollbar-thumb:hover {
-    background: var(--xshop-secondary);
+    background: var(--avand-secondary);
 }
 
 
 ::selection {
-    color: var(--xshop-diff);
-    background-color: var(--xshop-primary);
+    color: var(--avand-diff);
+    background-color: var(--avand-primary);
 }
 
 
@@ -30,8 +30,8 @@ html {
 }
 
 body {
-    background: var(--xshop-background);
-    color: var(--xshop-text);
+    background: var(--avand-background);
+    color: var(--avand-text);
 }
 
 html, body {
@@ -68,8 +68,8 @@ section {
     display: none;
 
     #share-box{
-        background: var(--xshop-background);
-        border-radius: var(--xshop-border-radius);
+        background: var(--avand-background);
+        border-radius: var(--avand-border-radius);
         max-width: 80%;
         width: 550px;
         min-height: 150px;
@@ -169,7 +169,7 @@ section {
     .t-answer, .t-message {
         width: 45%;
         padding: 1rem;
-        border-radius: var(--xshop-border-radius);
+        border-radius: var(--avand-border-radius);
 
         .t-time {
             opacity: .5;
@@ -180,21 +180,21 @@ section {
     }
 
     .t-message {
-        background: var(--xshop-primary);
-        color: var(--xshop-diff);
+        background: var(--avand-primary);
+        color: var(--avand-diff);
     }
 
     .t-answer {
-        background: var(--xshop-secondary);
-        color: var(--xshop-diff2);
+        background: var(--avand-secondary);
+        color: var(--avand-diff2);
     }
 }
 
 #customizable{
     position: absolute;
-    background: var(--xshop-primary);
-    border: var(--xshop-diff) 1px solid;
-    color: var(--xshop-diff);
+    background: var(--avand-primary);
+    border: var(--avand-diff) 1px solid;
+    color: var(--avand-diff);
     top: -300px;
     transition: 500ms;
     right: 50px;
@@ -251,8 +251,8 @@ section {
     }
 
     .tab-control a.active {
-        background: var(--xshop-primary);
-        color: var(--xshop-diff);
+        background: var(--avand-primary);
+        color: var(--avand-diff);
     }
 
     .tab-content {

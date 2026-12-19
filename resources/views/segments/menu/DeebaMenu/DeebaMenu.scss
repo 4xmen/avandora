@@ -87,19 +87,19 @@
     &.active {
         position: fixed;
         --db-h: var(--db-h-stuck);
-        color: var(--xshop-text);
-        background: color-mix(in srgb, var(--xshop-background) 88%, transparent);
+        color: var(--avand-text);
+        background: color-mix(in srgb, var(--avand-background) 88%, transparent);
         backdrop-filter: saturate(180%) blur(16px);
         -webkit-backdrop-filter: saturate(180%) blur(16px);
-        box-shadow: 0 1px 0 color-mix(in srgb, var(--xshop-text) 10%, transparent);
+        box-shadow: 0 1px 0 color-mix(in srgb, var(--avand-text) 10%, transparent);
 
         .db-logo img {
             block-size: 2.5rem;
         }
 
         .db-links a:hover {
-            background: color-mix(in srgb, var(--xshop-primary) 10%, transparent);
-            color: var(--xshop-primary);
+            background: color-mix(in srgb, var(--avand-primary) 10%, transparent);
+            color: var(--avand-primary);
         }
     }
 
@@ -138,7 +138,7 @@
         }
 
         &.active .db-toggle {
-            background: color-mix(in srgb, var(--xshop-text) 8%, transparent);
+            background: color-mix(in srgb, var(--avand-text) 8%, transparent);
         }
 
         .db-drawer {
@@ -148,8 +148,8 @@
             block-size: calc(100dvh - var(--db-h));
             display: block;
             padding: 1rem;
-            background: var(--xshop-background);
-            color: var(--xshop-text);
+            background: var(--avand-background);
+            color: var(--avand-text);
             overflow-y: auto;
             opacity: 0;
             visibility: hidden;
@@ -161,12 +161,12 @@
                 align-items: center;
                 block-size: 3.5rem;
                 padding-inline: .5rem;
-                border-block-end: 1px solid color-mix(in srgb, var(--xshop-text) 10%, transparent);
+                border-block-end: 1px solid color-mix(in srgb, var(--avand-text) 10%, transparent);
                 font-size: 1.125rem;
                 font-weight: 500;
 
                 &:hover {
-                    color: var(--xshop-primary);
+                    color: var(--avand-primary);
                 }
             }
         }

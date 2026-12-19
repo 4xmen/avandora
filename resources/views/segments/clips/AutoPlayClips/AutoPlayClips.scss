@@ -1,8 +1,8 @@
 /* Local tokens */
 .AutoPlayClips {
-    --apc-text: var(--xshop-text);
-    --apc-media: color-mix(in srgb, var(--xshop-text) 6%, var(--xshop-background, #fff));
-    --apc-accent: var(--xshop-primary);
+    --apc-text: var(--avand-text);
+    --apc-media: color-mix(in srgb, var(--avand-text) 6%, var(--avand-background, #fff));
+    --apc-accent: var(--avand-primary);
     --apc-ease: cubic-bezier(.2, 0, 0, 1);
 
     padding-block: clamp(2.5rem, 6vw, 4.5rem);
@@ -26,7 +26,7 @@
         display: block;
         aspect-ratio: 3 / 4;
         overflow: hidden;
-        border-radius: 1rem;
+        border-radius: var(--avand-border-radius);
         background: var(--apc-media);
         color: #fff;
         text-decoration: none;

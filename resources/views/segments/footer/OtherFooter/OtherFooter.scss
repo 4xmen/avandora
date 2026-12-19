@@ -1,13 +1,13 @@
 /* Local tokens */
 .OtherFooter {
-    --of-bg: color-mix(in srgb, var(--xshop-secondary, #1f2328) 25%, #14161a);
+    --of-bg: color-mix(in srgb, var(--avand-secondary, #1f2328) 25%, #14161a);
     --of-box: color-mix(in srgb, #fff 6%, var(--of-bg));
     --of-color: #fff;
     --of-muted: color-mix(in srgb, #fff 72%, transparent);
     --of-line: color-mix(in srgb, #fff 14%, transparent);
-    --of-accent: var(--xshop-primary);
-    --of-on-accent: var(--xshop-diff, #fff);
-    --of-surface: color-mix(in srgb, var(--xshop-background, #fff) 30%, #fff);
+    --of-accent: var(--avand-primary);
+    --of-on-accent: var(--avand-diff, #fff);
+    --of-surface: color-mix(in srgb, var(--avand-background, #fff) 30%, #fff);
     --of-ease: cubic-bezier(.2, 0, 0, 1);
 
     margin-block-start: clamp(2.5rem, 6vw, 4.5rem);
@@ -51,7 +51,7 @@
         gap: 1rem;
         padding: 1.5rem;
         border: 1px solid var(--of-line);
-        border-radius: 1rem;
+        border-radius: var(--avand-border-radius);
         background: var(--of-box);
     }
 
@@ -109,9 +109,9 @@
     .of-form {
         margin-block-start: clamp(-9rem, -12vw, -4rem);
         padding: clamp(1.25rem, 3vw, 2rem);
-        border-radius: 1.5rem;
+        border-radius: var(--avand-border-radius);
         background: var(--of-surface);
-        color: var(--xshop-text, #1f2328);
+        color: var(--avand-text, #1f2328);
         box-shadow: 0 12px 32px rgb(0 0 0 / 18%);
 
         form {
@@ -146,7 +146,7 @@
 
         .form-control {
             min-block-size: 2.75rem;
-            border-radius: .75rem;
+            border-radius: var(--avand-border-radius);
 
             &:focus {
                 border-color: var(--of-accent);
@@ -166,7 +166,7 @@
         gap: .5rem;
         block-size: 3rem;
         border: 0;
-        border-radius: .75rem;
+        border-radius: var(--avand-border-radius);
         background: var(--of-accent);
         color: var(--of-on-accent);
         font-weight: 600;
@@ -221,7 +221,7 @@
     .of-pin {
         display: grid;
         place-items: center;
-        color: var(--xshop-primary);
+        color: var(--avand-primary);
         font-size: 2.25rem;
         line-height: 1;
         filter: drop-shadow(0 4px 6px rgb(0 0 0 / 30%));

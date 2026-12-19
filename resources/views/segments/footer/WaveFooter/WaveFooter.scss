@@ -1,7 +1,7 @@
 /* Local tokens */
 .WaveFooter {
-    --wvf-bg: var(--xshop-primary);
-    --wvf-color: var(--xshop-diff, #fff);
+    --wvf-bg: var(--avand-primary);
+    --wvf-color: var(--avand-diff, #fff);
     --wvf-line: color-mix(in srgb, var(--wvf-color) 28%, transparent);
     --wvf-ease: cubic-bezier(.2, 0, 0, 1);
 

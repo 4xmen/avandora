@@ -1,6 +1,6 @@
 /* Local tokens */
 .TalWaveProducts {
-    --tw-bg: var(--tal-bg-color, var(--xshop-primary));
+    --tw-bg: var(--tal-bg-color, var(--avand-primary));
     --tw-on: var(--tal-text-color, #fff);
     --tw-ease: cubic-bezier(.2, 0, 0, 1);
 
@@ -65,7 +65,7 @@
         block-size: 2.5rem;
         padding-inline: 1.25rem;
         border: 1px solid color-mix(in srgb, var(--tw-on) 40%, transparent);
-        border-radius: 999px;
+        border-radius: var(--avand-border-radius);
         background: transparent;
         color: inherit;
         font-size: .9375rem;
@@ -94,7 +94,7 @@
         display: grid;
         grid-template-columns: repeat(4, minmax(0, 1fr));
         gap: clamp(.75rem, 2vw, 1.5rem);
-        color: var(--xshop-text);
+        color: var(--avand-text);
     }
 
     @media (max-width: 991.98px) {

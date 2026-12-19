@@ -1,16 +1,16 @@
 /* Local tokens */
 .SimpleHeader {
-    --sh-text: var(--xshop-text);
-    --sh-muted: color-mix(in srgb, var(--xshop-text) 62%, transparent);
-    --sh-line: color-mix(in srgb, var(--xshop-text) 10%, transparent);
-    --sh-tint: color-mix(in srgb, var(--xshop-primary) 8%, var(--xshop-background));
-    --sh-glow: color-mix(in srgb, var(--xshop-primary) 22%, transparent);
-    --sh-glow2: color-mix(in srgb, var(--xshop-secondary) 18%, transparent);
+    --sh-text: var(--avand-text);
+    --sh-muted: color-mix(in srgb, var(--avand-text) 62%, transparent);
+    --sh-line: color-mix(in srgb, var(--avand-text) 10%, transparent);
+    --sh-tint: color-mix(in srgb, var(--avand-primary) 8%, var(--avand-background));
+    --sh-glow: color-mix(in srgb, var(--avand-primary) 22%, transparent);
+    --sh-glow2: color-mix(in srgb, var(--avand-secondary) 18%, transparent);
 
     position: relative;
     overflow: hidden;
     isolation: isolate;
-    background: linear-gradient(180deg, var(--sh-tint), var(--xshop-background));
+    background: linear-gradient(180deg, var(--sh-tint), var(--avand-background));
     border-block-end: 1px solid var(--sh-line);
     color: var(--sh-text);
 
@@ -52,8 +52,8 @@
     .sh-accent {
         inline-size: 2.5rem;
         block-size: .25rem;
-        border-radius: 1rem;
-        background: linear-gradient(90deg, var(--xshop-primary), var(--xshop-secondary));
+        border-radius: var(--avand-border-radius);
+        background: linear-gradient(90deg, var(--avand-primary), var(--avand-secondary));
     }
 
     .sh-title {

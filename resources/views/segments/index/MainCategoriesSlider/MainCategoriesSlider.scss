@@ -1,7 +1,7 @@
 /* Local tokens */
 .MainCategoriesSlider {
-    --mcs-accent: var(--xshop-primary);
-    --mcs-surface: color-mix(in srgb, var(--xshop-background, #fff) 30%, #fff);
+    --mcs-accent: var(--avand-primary);
+    --mcs-surface: color-mix(in srgb, var(--avand-background, #fff) 30%, #fff);
     --mcs-gap: clamp(.75rem, 2vw, 1.25rem);
     --mcs-per-view: 4;
     --mcs-ease: cubic-bezier(.2, 0, 0, 1);
@@ -35,7 +35,7 @@
             inline-size: 2.5rem;
             block-size: 2.5rem;
             padding: 0;
-            border: 1px solid color-mix(in srgb, var(--xshop-text, #111) 18%, transparent);
+            border: 1px solid color-mix(in srgb, var(--avand-text, #111) 18%, transparent);
             border-radius: 50%;
             background: var(--mcs-surface);
             color: inherit;
@@ -91,7 +91,7 @@
         gap: .75rem;
         min-inline-size: 0;
         padding: .625rem .625rem 1rem;
-        border-radius: 1.5rem;
+        border-radius: var(--avand-border-radius);
         background: var(--mcs-surface);
         box-shadow: 0 4px 12px rgb(0 0 0 / 8%);
         scroll-snap-align: start;
@@ -116,8 +116,8 @@
         grid-column: 1 / -1;
         aspect-ratio: 1;
         overflow: hidden;
-        border-radius: 1rem;
-        background: color-mix(in srgb, var(--xshop-text, #111) 5%, transparent);
+        border-radius: var(--avand-border-radius);
+        background: color-mix(in srgb, var(--avand-text, #111) 5%, transparent);
 
         img {
             inline-size: 100%;
@@ -148,7 +148,7 @@
                 content: '';
                 position: absolute;
                 inset: 0;
-                border-radius: 1.5rem;
+                border-radius: var(--avand-border-radius);
             }
 
             &:focus-visible {

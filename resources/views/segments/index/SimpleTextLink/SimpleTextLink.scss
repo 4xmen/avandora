@@ -1,7 +1,7 @@
 /* Local tokens */
 .SimpleTextLink {
-    --stl-bg: var(--xshop-primary);
-    --stl-on: var(--xshop-diff, #fff);
+    --stl-bg: var(--avand-primary);
+    --stl-on: var(--avand-diff, #fff);
     --stl-ease: cubic-bezier(.2, 0, 0, 1);
 
     padding-block: clamp(1.5rem, 3.5vw, 2.5rem);
@@ -31,7 +31,7 @@
         min-block-size: 2.75rem;
         padding-inline: 1.25rem;
         border: 1.5px solid var(--stl-on);
-        border-radius: 999px;
+        border-radius: var(--avand-border-radius);
         color: inherit;
         font-weight: 600;
         text-decoration: none;

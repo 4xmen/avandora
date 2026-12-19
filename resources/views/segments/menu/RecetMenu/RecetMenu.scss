@@ -2,10 +2,10 @@
 #RecetMenu {
     --rc-h: 3.5rem;
     --rc-gap: 1rem;
-    --rc-text: var(--xshop-text);
-    --rc-muted: color-mix(in srgb, var(--xshop-text) 62%, transparent);
-    --rc-line: color-mix(in srgb, var(--xshop-text) 10%, transparent);
-    --rc-hover: color-mix(in srgb, var(--xshop-primary) 10%, transparent);
+    --rc-text: var(--avand-text);
+    --rc-muted: color-mix(in srgb, var(--avand-text) 62%, transparent);
+    --rc-line: color-mix(in srgb, var(--avand-text) 10%, transparent);
+    --rc-hover: color-mix(in srgb, var(--avand-primary) 10%, transparent);
     --rc-ease: cubic-bezier(.2, 0, 0, 1);
 
     position: relative;
@@ -24,7 +24,7 @@
     }
 
     :focus-visible {
-        outline: 2px solid var(--xshop-primary);
+        outline: 2px solid var(--avand-primary);
         outline-offset: 2px;
     }
 
@@ -40,8 +40,8 @@
         min-block-size: var(--rc-h);
         padding-inline: .5rem;
         border: 1px solid rgb(255 255 255 / 40%);
-        border-radius: 1rem;
-        background: color-mix(in srgb, var(--xshop-background) 72%, transparent);
+        border-radius: var(--avand-border-radius);
+        background: color-mix(in srgb, var(--avand-background) 72%, transparent);
         backdrop-filter: saturate(180%) blur(16px);
         -webkit-backdrop-filter: saturate(180%) blur(16px);
         box-shadow: 0 4px 12px rgb(0 0 0 / 8%);
@@ -61,7 +61,7 @@
             gap: .5rem;
             block-size: 2.5rem;
             padding-inline: .875rem;
-            border-radius: .625rem;
+            border-radius: var(--avand-border-radius);
             font-size: .9375rem;
             font-weight: 500;
             white-space: nowrap;
@@ -75,10 +75,10 @@
 
             &:hover {
                 background: var(--rc-hover);
-                color: var(--xshop-primary);
+                color: var(--avand-primary);
 
                 i {
-                    color: var(--xshop-primary);
+                    color: var(--avand-primary);
                 }
             }
         }
@@ -98,7 +98,7 @@
         inline-size: 2.5rem;
         block-size: 2.5rem;
         border: 0;
-        border-radius: .625rem;
+        border-radius: var(--avand-border-radius);
         background: transparent;
         color: inherit;
         font-size: 1.25rem;
@@ -107,7 +107,7 @@
 
         &:hover {
             background: var(--rc-hover);
-            color: var(--xshop-primary);
+            color: var(--avand-primary);
         }
     }
 
@@ -118,9 +118,9 @@
         min-inline-size: 1.125rem;
         block-size: 1.125rem;
         padding-inline: .25rem;
-        border-radius: 1rem;
-        background: var(--xshop-primary);
-        color: var(--xshop-diff);
+        border-radius: var(--avand-border-radius);
+        background: var(--avand-primary);
+        color: var(--avand-diff);
         font-size: .6875rem;
         font-weight: 700;
         line-height: 1.125rem;

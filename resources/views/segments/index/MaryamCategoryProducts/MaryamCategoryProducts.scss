@@ -65,7 +65,7 @@
         aspect-ratio: 1;
         margin-block-end: .5rem;
         overflow: hidden;
-        border-radius: 1rem;
+        border-radius: var(--avand-border-radius);
         background: color-mix(in srgb, var(--mry-on) 8%, transparent);
         transition: box-shadow 200ms var(--mry-ease);
 
@@ -101,7 +101,7 @@
                 &::after {
                     outline: 2px solid var(--mry-accent);
                     outline-offset: 3px;
-                    border-radius: 1rem;
+                    border-radius: var(--avand-border-radius);
                 }
             }
         }

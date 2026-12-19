@@ -1,10 +1,10 @@
 /* Local tokens */
 #ProductYasamin {
-    --ys-accent: var(--xshop-primary);
-    --ys-surface: color-mix(in srgb, var(--xshop-background, #fff) 30%, #fff);
-    --ys-line: color-mix(in srgb, var(--xshop-text, #111) 10%, transparent);
-    --ys-muted: color-mix(in srgb, var(--xshop-text, #111) 62%, transparent);
-    --ys-tint: color-mix(in srgb, var(--xshop-text, #111) 5%, transparent);
+    --ys-accent: var(--avand-primary);
+    --ys-surface: color-mix(in srgb, var(--avand-background, #fff) 30%, #fff);
+    --ys-line: color-mix(in srgb, var(--avand-text, #111) 10%, transparent);
+    --ys-muted: color-mix(in srgb, var(--avand-text, #111) 62%, transparent);
+    --ys-tint: color-mix(in srgb, var(--avand-text, #111) 5%, transparent);
     --ys-star: #f5a524;
     --ys-ease: cubic-bezier(.2, 0, 0, 1);
 
@@ -168,7 +168,7 @@
             margin: 0;
             padding: .75rem 1rem;
             border: 1px solid var(--ys-line);
-            border-radius: .75rem;
+            border-radius: var(--avand-border-radius);
             background: var(--ys-surface);
             color: inherit;
             cursor: pointer;
@@ -250,7 +250,7 @@
             margin-block-start: .25rem;
             padding-inline: 1.5rem;
             border: 0;
-            border-radius: .75rem;
+            border-radius: var(--avand-border-radius);
             background: var(--ys-accent);
             color: #fff;
             font-size: 1rem;
@@ -314,7 +314,7 @@
         block-size: 1.75rem;
         padding-inline: .625rem;
         border: 1px solid var(--ys-line);
-        border-radius: 999px;
+        border-radius: var(--avand-border-radius);
         color: inherit;
         font-size: .8125rem;
         font-weight: 500;
@@ -367,7 +367,7 @@
         img {
             max-inline-size: 100%;
             block-size: auto;
-            border-radius: .75rem;
+            border-radius: var(--avand-border-radius);
         }
     }
 
@@ -377,7 +377,7 @@
         margin-block-end: 1em;
         overflow: hidden;
         border: 1px solid var(--ys-line);
-        border-radius: .75rem;
+        border-radius: var(--avand-border-radius);
         border-collapse: separate;
         border-spacing: 0;
         font-size: .9375rem;
@@ -448,7 +448,7 @@
         margin-block-start: 1rem;
         padding-inline: 1.5rem;
         border: 0;
-        border-radius: .75rem;
+        border-radius: var(--avand-border-radius);
         background: var(--ys-accent);
         color: #fff;
         font-weight: 600;
@@ -585,7 +585,7 @@
         display: block;
         aspect-ratio: 1 / 1;
         overflow: hidden;
-        border-radius: 1rem;
+        border-radius: var(--avand-border-radius);
         background: var(--ys-tint);
         cursor: zoom-in;
 
@@ -632,7 +632,7 @@
         margin: 0 0 1.5rem;
         padding: 1rem 1.25rem;
         border-inline-start: 3px solid var(--ys-accent);
-        border-radius: .75rem;
+        border-radius: var(--avand-border-radius);
         background: color-mix(in srgb, var(--ys-accent) 6%, transparent);
         line-height: 1.75;
     }
@@ -645,7 +645,7 @@
     .ys-box {
         padding: clamp(1rem, 2.5vw, 1.5rem);
         border: 1px solid var(--ys-line);
-        border-radius: 1rem;
+        border-radius: var(--avand-border-radius);
         background: var(--ys-surface);
 
         .ys-h {

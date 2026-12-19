@@ -1,11 +1,11 @@
 /* Local tokens */
 .AraMainGroups {
-    --ara-text: var(--xshop-text);
-    --ara-muted: color-mix(in srgb, var(--xshop-text) 62%, transparent);
-    --ara-surface: color-mix(in srgb, var(--xshop-background, #fff) 30%, #fff);
-    --ara-media: color-mix(in srgb, var(--xshop-text) 6%, var(--ara-surface));
-    --ara-accent: var(--xshop-primary);
-    --ara-on-accent: var(--xshop-diff, #fff);
+    --ara-text: var(--avand-text);
+    --ara-muted: color-mix(in srgb, var(--avand-text) 62%, transparent);
+    --ara-surface: color-mix(in srgb, var(--avand-background, #fff) 30%, #fff);
+    --ara-media: color-mix(in srgb, var(--avand-text) 6%, var(--ara-surface));
+    --ara-accent: var(--avand-primary);
+    --ara-on-accent: var(--avand-diff, #fff);
     --ara-ease: cubic-bezier(.2, 0, 0, 1);
 
     padding-block: clamp(2.5rem, 6vw, 4.5rem);
@@ -40,7 +40,7 @@
         display: flex;
         flex-direction: column;
         overflow: hidden;
-        border-radius: 1rem;
+        border-radius: var(--avand-border-radius);
         background: var(--ara-surface);
         box-shadow: 0 4px 12px rgb(0 0 0 / 8%);
         transition: box-shadow 200ms var(--ara-ease), translate 200ms var(--ara-ease);
@@ -96,7 +96,7 @@
                 &::after {
                     outline: 2px solid var(--ara-accent);
                     outline-offset: -2px;
-                    border-radius: 1rem;
+                    border-radius: var(--avand-border-radius);
                 }
             }
         }
@@ -125,7 +125,7 @@
         block-size: 2.75rem;
         padding-inline: 1.5rem;
         border: 1px solid var(--ara-accent);
-        border-radius: 999px;
+        border-radius: var(--avand-border-radius);
         color: var(--ara-accent);
         font-weight: 600;
         text-decoration: none;

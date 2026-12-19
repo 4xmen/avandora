@@ -1,10 +1,10 @@
 /* Local tokens */
 .GalleriesList {
-    --gl-accent: var(--xshop-primary);
-    --gl-surface: color-mix(in srgb, var(--xshop-background, #fff) 30%, #fff);
-    --gl-line: color-mix(in srgb, var(--xshop-text, #111) 10%, transparent);
-    --gl-muted: color-mix(in srgb, var(--xshop-text, #111) 62%, transparent);
-    --gl-tint: color-mix(in srgb, var(--xshop-text, #111) 5%, transparent);
+    --gl-accent: var(--avand-primary);
+    --gl-surface: color-mix(in srgb, var(--avand-background, #fff) 30%, #fff);
+    --gl-line: color-mix(in srgb, var(--avand-text, #111) 10%, transparent);
+    --gl-muted: color-mix(in srgb, var(--avand-text, #111) 62%, transparent);
+    --gl-tint: color-mix(in srgb, var(--avand-text, #111) 5%, transparent);
     --gl-ease: cubic-bezier(.2, 0, 0, 1);
 
     padding-block: clamp(1.5rem, 4vw, 3rem);
@@ -48,13 +48,13 @@
         block-size: 100%;
         overflow: hidden;
         border: 1px solid var(--gl-line);
-        border-radius: 1rem;
+        border-radius: var(--avand-border-radius);
         background: var(--gl-surface);
         transition: transform 200ms var(--gl-ease), box-shadow 200ms var(--gl-ease), border-color 200ms var(--gl-ease);
 
         &:hover {
             border-color: color-mix(in srgb, var(--gl-accent) 35%, var(--gl-line));
-            box-shadow: 0 1rem 2rem -1.25rem color-mix(in srgb, var(--xshop-text, #111) 40%, transparent);
+            box-shadow: 0 1rem 2rem -1.25rem color-mix(in srgb, var(--avand-text, #111) 40%, transparent);
             transform: translateY(-2px);
         }
 
@@ -87,7 +87,7 @@
         align-items: center;
         gap: .375rem;
         padding: .25rem .625rem;
-        border-radius: 999px;
+        border-radius: var(--avand-border-radius);
         background: color-mix(in srgb, #fff 90%, transparent);
         color: #1a1a1a;
         font-size: .75rem;
@@ -181,7 +181,7 @@
         margin: 0;
         padding-inline: .75rem;
         border: 1px solid var(--gl-line);
-        border-radius: .75rem;
+        border-radius: var(--avand-border-radius);
         background: var(--gl-surface);
         color: inherit;
         transition: border-color 120ms var(--gl-ease), color 120ms var(--gl-ease);

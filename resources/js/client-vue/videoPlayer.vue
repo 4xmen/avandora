@@ -206,7 +206,7 @@ export default {
 <style scoped>
 .mp4-player {
     padding: 1rem;
-    border-radius: var(--xshop-border-radius);
+    border-radius: var(--avand-border-radius);
     overflow: hidden;
     display: flex;
     flex-direction: column;
@@ -217,7 +217,7 @@ export default {
 .video {
     width: 100%;
     height: auto; /* Maintain aspect ratio */
-    border-radius: var(--xshop-border-radius);
+    border-radius: var(--avand-border-radius);
 }
 
 .seek-container {
@@ -228,7 +228,7 @@ export default {
 .seekbar {
     height: 4px;
     background: silver;
-    border-radius: var(--xshop-border-radius);
+    border-radius: var(--avand-border-radius);
     cursor: pointer;
     overflow: hidden;
     transition: 0.3s;
@@ -240,7 +240,7 @@ export default {
 
 .progress-seek {
     height: 100%;
-    background: var(--xshop-primary);
+    background: var(--avand-primary);
     width: 0%;
     transition: width 0.3s linear;
     pointer-events: none;
@@ -256,8 +256,8 @@ export default {
 }
 
 .play-pause {
-    background: var(--xshop-primary);
-    color: var(--xshop-diff);
+    background: var(--avand-primary);
+    color: var(--avand-diff);
     font-size: 45px;
     width: 75px;
     height: 75px;
@@ -270,8 +270,8 @@ export default {
 
 .p-btn {
     border: none;
-    background: var(--xshop-secondary);
-    color: var(--xshop-diff2);
+    background: var(--avand-secondary);
+    color: var(--avand-diff2);
     font-size: 30px;
     width: 50px;
     height: 50px;

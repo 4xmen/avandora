@@ -1,7 +1,7 @@
 /* Local tokens */
 .LifeCategory {
-    --lfc-accent: var(--xshop-primary);
-    --lfc-surface: color-mix(in srgb, var(--xshop-background, #fff) 30%, #fff);
+    --lfc-accent: var(--avand-primary);
+    --lfc-surface: color-mix(in srgb, var(--avand-background, #fff) 30%, #fff);
     --lfc-ease: cubic-bezier(.2, 0, 0, 1);
 
     padding-block: clamp(2.5rem, 6vw, 4.5rem);
@@ -22,7 +22,7 @@
         flex-direction: column;
         block-size: 100%;
         overflow: hidden;
-        border-radius: 1rem;
+        border-radius: var(--avand-border-radius);
         background: var(--lfc-surface);
         box-shadow: 0 4px 12px rgb(0 0 0 / 8%);
         transition: box-shadow 200ms var(--lfc-ease), translate 200ms var(--lfc-ease);
@@ -51,7 +51,7 @@
         position: relative;
         aspect-ratio: 4 / 3;
         overflow: hidden;
-        background: color-mix(in srgb, var(--xshop-text, #111) 6%, transparent);
+        background: color-mix(in srgb, var(--avand-text, #111) 6%, transparent);
 
         img {
             inline-size: 100%;
@@ -67,7 +67,7 @@
         inset-block-start: .75rem;
         inset-inline-start: .75rem;
         padding: .25rem .625rem;
-        border-radius: 999px;
+        border-radius: var(--avand-border-radius);
         background: rgb(255 255 255 / 88%);
         color: #111;
         font-size: .75rem;
@@ -114,7 +114,7 @@
         place-items: center;
         inline-size: 2.25rem;
         block-size: 2.25rem;
-        border-radius: 50%;
+        border-radius: var(--avand-border-radius);
         background: color-mix(in srgb, var(--lfc-accent) 12%, transparent);
         color: var(--lfc-accent);
         transition: background-color 200ms var(--lfc-ease), color 200ms var(--lfc-ease);

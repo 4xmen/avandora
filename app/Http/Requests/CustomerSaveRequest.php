@@ -21,16 +21,23 @@ class CustomerSaveRequest extends FormRequest
      */
     public function rules(): array
     {
+        $item = $this->route('item');
+        $unique = static function (string $table, string $column) use ($item) {
+            $rule = \Illuminate\Validation\Rule::unique($table, $column);
+            return $item instanceof \App\Models\Customer ? $rule->ignore($item) : $rule;
+        };
+
         return [
             //
             'name' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'string', 'email', 'max:255', 'unique:customers,email,'.$this->id],
+            'email' => ['required', 'string', 'email', 'max:255', $unique('customers', 'email')],
             'password' => ['nullable', 'string', 'min:6', 'confirmed'],
-            'mobile'=> ['required', 'string', 'min:10'],
-            'height' => ['nullable', 'numeric'],
+            'mobile'=> ['required', 'string', 'min:10', 'max:15', $unique('customers', 'mobile')],
+            'height' => ['nullable', 'integer', 'between:-2147483648,2147483647'],
             'weight' => ['nullable', 'numeric'],
             'sex' => ['required', 'in:MALE,FEMALE'],
             'dob' => ['nullable', 'numeric'],
+            'description' => ['nullable', 'string'],
             'avatar' => ['nullable', 'image', 'mimes:jpeg','max:2048'],
         ];
     }

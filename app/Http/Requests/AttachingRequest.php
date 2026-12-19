@@ -25,7 +25,7 @@ class AttachingRequest extends FormRequest
             'title' => ['required','string','min:2'],
             'body' => ['nullable','string'],
             'subtitle' => ['nullable','string'],
-            'file' => ['required','mimes:png,jpg,svg,mp4,pdf,docx,zip,rar,mp3','max:'.getMaxUploadSize()]
+            'file' => ['required','mimes:png,jpg,svg,mp4,pdf,docx,zip,rar,mp3','max:'.getMaxUploadSizeInKilobytes()]
         ];
     }
 }

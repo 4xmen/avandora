@@ -44,7 +44,7 @@ class Slider extends Model
     public function getDatazAttribute()
     {
         $result = [];
-        foreach (json_decode($this->data) as $item) {
+        foreach (json_decode($this->data ?? '[]') ?? [] as $item) {
             $result[$item->key] = $item->value;
         }
 

@@ -5,6 +5,8 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Http\Controllers\XController;
 use App\Http\Requests\TicketSaveRequest;
+use App\Http\Requests\TicketUpdateRequest;
+use Illuminate\Support\Facades\DB;
 use App\Models\Access;
 use App\Models\Ticket;
 use Illuminate\Http\Request;
@@ -117,17 +119,18 @@ class TicketController extends XController
     }
 
 
-    public function update(Request $request, Ticket $item)
+    public function update(TicketUpdateRequest $request, Ticket $item)
     {
-        $item->answer = $request->answer;
-        $item->status = $request->status;
-        $item->user_id = auth()->id();
-        $item->save();
-        if ($request->has('answers')){
-            foreach ($request->answers as $id => $answer) {
-                Ticket::whereId($id)->update(['answer' => $answer]);
+        $data = $request->validated();
+        DB::transaction(function () use ($data, $item) {
+            $item->answer = $data['answer'] ?? null;
+            $item->status = $data['status'];
+            $item->user_id = auth()->id();
+            $item->save();
+            foreach ($data['answers'] ?? [] as $id => $answer) {
+                Ticket::where('parent_id', $item->id)->whereKey($id)->update(['answer' => $answer]);
             }
-        }
+        });
         logAdmin(__METHOD__,Ticket::class,$item->id);
         if ($request->ajax()) {
             return ['OK' => true,

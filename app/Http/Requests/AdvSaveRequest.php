@@ -27,7 +27,7 @@ class AdvSaveRequest extends FormRequest
             'link' => ['required', 'string', 'max:255','min:5'],
             'status' => ['required', 'boolean'],
             'image' => ['nullable', 'image', 'mimes:jpeg,png,jpg,gif,svg', 'max:2048'],
-            'max_click' => ['required','numeric'],
+            'max_click' => ['required', 'integer', 'min:0', 'max:4294967295'],
         ];
     }
 }

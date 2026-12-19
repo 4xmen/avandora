@@ -24,8 +24,9 @@ class StorySaveRequest extends FormRequest
         return [
             'title' => ['required', 'string', 'min:3', 'max:255'],
             'description' => ['nullable', 'string', 'max:255'],
+            'status' => ['required', 'boolean'],
             'image' => ['nullable', 'file', 'mimes:jpg,png'],
-            'file' => ['nullable', 'file', 'mimes:mp4,jpg,png,gif,webp','max:'.getMaxUploadSize()],
+            'file' => ['nullable', 'file', 'mimes:mp4,jpg,png,gif,webp','max:'.getMaxUploadSizeInKilobytes()],
         ];
     }
 }

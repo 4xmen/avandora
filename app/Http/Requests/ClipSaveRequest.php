@@ -24,9 +24,9 @@ class ClipSaveRequest extends FormRequest
         return [
             'title' => ['required', 'string', 'max:255','min:5'],
             'body' => ['nullable', 'string',],
-            'active' => ['nullable', 'boolean'],
-            'clip' => ['nullable', 'mimes:mp4', 'max:'.getMaxUploadSize()],
-            'cover' => ['nullable', 'image', 'mimes:jpeg,png,jpg,gif,svg', 'max:2048'],
+            'status' => ['required', 'boolean'],
+            'clip' => ['nullable', 'mimes:mp4', 'max:'.getMaxUploadSizeInKilobytes()],
+            'image' => ['nullable', 'image', 'mimes:jpeg,png,jpg,gif,svg', 'max:2048'],
         ];
     }
 }

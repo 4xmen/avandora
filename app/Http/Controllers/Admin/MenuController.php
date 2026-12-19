@@ -9,6 +9,7 @@ use App\Models\Access;
 use App\Models\Item;
 use App\Models\Menu;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use App\Helper;
 use function App\Helpers\hasCreateRoute;
 
@@ -51,36 +52,38 @@ class MenuController extends XController
     {
 
 
-        $menu->name = $request->input('name');
-        if ($menu->user_id == null){
-            $menu->user_id = auth()->user()->id;
-        }
-        $menu->save();
-
-        $items = json_decode($request->input('items','[]'));
-
-        foreach ($items as $item) {
-            if ($item->id == null){
-                $i = new Item();
-            }else{
-                $i = Item::whereId($item->id)->first();
+        return DB::transaction(function () use ($menu, $request) {
+            $menu->name = $request->input('name');
+            if ($menu->user_id == null){
+                $menu->user_id = auth()->user()->id;
             }
-            $i->user_id = auth()->user()->id;
-            $i->menu_id = $menu->id;
-            $i->meta = $item->meta??null;
-            $i->sort = $item->sort;
-            $i->parent = $item->parent;
-            $i->kind = $item->kind;
-            $i->icon = $item->icon??null;
-            $i->title = $item->title;
-            $i->menuable_id = $item->menuable_id??null;
-            $i->menuable_type = $item->menuable_type??null;
-            $i->save();
-        }
+            $menu->save();
 
-        Item::whereIn('id',json_decode($request->input('removed','[]')))->delete();
+            $items = json_decode($request->input('items','[]'));
 
-        return $menu;
+            foreach ($items as $item) {
+                if ($item->id == null){
+                    $i = new Item();
+                }else{
+                    $i = $menu->items()->whereKey($item->id)->firstOrFail();
+                }
+                $i->user_id = auth()->user()->id;
+                $i->menu_id = $menu->id;
+                $i->meta = $item->meta??null;
+                $i->sort = $item->sort;
+                $i->parent = $item->parent;
+                $i->kind = $item->kind;
+                $i->icon = $item->icon??null;
+                $i->title = $item->title;
+                $i->menuable_id = $item->menuable_id??null;
+                $i->menuable_type = $item->menuable_type??null;
+                $i->save();
+            }
+
+            Item::where('menu_id', $menu->id)->whereIn('id', json_decode($request->input('removed', '[]')))->delete();
+
+            return $menu;
+        });
 
     }
 

@@ -59,7 +59,7 @@ class SettingController extends Controller
 
         $set = new Setting();
         $set->title = $request->title;
-        $set->key = str_replace('_php', '', $request->key);
+        $set->key = $request->validated('key');
         $set->section = $request->section;
         $set->type = $request->type;
         $set->size = $request->size;

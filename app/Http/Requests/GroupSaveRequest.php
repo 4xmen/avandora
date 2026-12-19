@@ -3,6 +3,8 @@
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use App\Models\Group;
+use App\Rules\ValidParent;
 
 class GroupSaveRequest extends FormRequest
 {
@@ -21,13 +23,15 @@ class GroupSaveRequest extends FormRequest
      */
     public function rules(): array
     {
+        $item = $this->route('item');
+
         return [
             'name' => ['required', 'string', 'min:2', 'max:128'],
             'subtitle' => ['nullable', 'string',],
             'image' => ['nullable', 'file', 'mimes:jpg,svg,png'],
             'bg' => ['nullable', 'file', 'mimes:jpg,svg,png'],
             'description' => ['nullable', 'string',],
-            'parent_id' => ['nullable', 'exists:groups,id'],
+            'parent_id' => ['bail', 'nullable', 'integer', 'min:1', 'max:4294967295', new ValidParent(Group::class, $item instanceof Group ? $item : null)],
             'canonical' => ['nullable', 'url', 'min:5', 'max:128'],
             'default_markup' => [
                 'nullable',

@@ -23,12 +23,22 @@ class PropSaveRequest extends FormRequest
      */
     public function rules(): array
     {
+        $item = $this->route('item');
+        $unique = static function (string $table, string $column) use ($item) {
+            $rule = \Illuminate\Validation\Rule::unique($table, $column);
+            return $item instanceof \App\Models\Prop ? $rule->ignore($item) : $rule;
+        };
+
         return [
-            'name' => 'string|required|min:2|max:90',
+            'name' => ['required', 'string', 'min:2', 'max:90', $unique('props', 'name')],
             'label' => 'string|required|min:2|max:90',
 //            'category' => 'required|exists:cats,id',
-            'icon'=> 'nullable|string',
-            'type' => 'string|min:4'
+            'icon'=> 'nullable|string|max:128',
+            'type' => ['required', 'string', 'max:60', \Illuminate\Validation\Rule::in(\App\Models\Prop::$prop_types)],
+            'width' => ['required', 'string', 'max:300'],
+            'required' => ['required', 'boolean'],
+            'searchable' => ['required', 'boolean'],
+            'unit' => ['nullable', 'string']
         ];
     }
 }

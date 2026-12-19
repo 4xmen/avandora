@@ -25,7 +25,7 @@ class QuestionSaveRequest extends FormRequest
             //
             'body' => ['required','string'],
             'answer' => ['nullable','string'],
-            'status' => ['nullable','boolean'],
+            'status' => ['required', 'boolean'],
         ];
     }
 }

@@ -81,11 +81,11 @@ class ProductController extends XController
         $product->virtual = $request->input('virtual', false);
         $product->downloadable = $request->input('downloadable', false);
         $product->category_id = $request->input('category_id');
-        $product->image_index = $request->input('index_image', 0);
+        $product->image_index = $request->input('index_image') ?? 0;
         $product->user_id = auth()->id();
         $product->status = $request->input('status');
-        $tags = array_filter(explode(',,', $request->input('tags')));
-        $creators = array_filter(explode(',,', $request->input('creators')));
+        $tags = array_filter(explode(',,', $request->input('tags') ?? ''));
+        $creators = array_filter(explode(',,', $request->input('creators') ?? ''));
         $creators = collect(Creator::findOrCreate($creators));
         if ($request->has('canonical') && trim($request->input('canonical')) != '') {
             $product->canonical = $request->input('canonical');
@@ -123,7 +123,7 @@ class ProductController extends XController
                 if ($qi->id == null) {
                     $q = new Quantity();
                 } else {
-                    $q = Quantity::whereId($qi->id)->first();
+                    $q = $product->quantities()->whereKey($qi->id)->firstOrFail();
                     unset($toRemoveQ[array_search($q->id, $toRemoveQ)]); // remove for to remove IDz
                 }
                 $q->image = $qi->image;
@@ -239,7 +239,11 @@ class ProductController extends XController
      */
     public function categorySave(Product $item, Request $request)
     {
-        $item->categories()->sync($request->input('cat'));
+        $data = $request->validate([
+            'cat' => ['nullable', 'array'],
+            'cat.*' => ['integer', 'distinct', \Illuminate\Validation\Rule::exists('categories', 'id')->whereNull('deleted_at')],
+        ]);
+        $item->categories()->sync($data['cat'] ?? []);
         logAdmin(__METHOD__, __CLASS__, $item->id);
         if ($request->ajax()) {
             return ['OK' => true, 'message' => __('Categories saved successfully')];

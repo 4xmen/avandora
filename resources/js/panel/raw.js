@@ -145,3 +145,22 @@ window.addEventListener('load',function () {
 
     animate();
 });
+
+/// login form show password or not
+document.addEventListener('DOMContentLoaded', function() {
+    const passwordInput = document.querySelector('#raw-form #password');
+    const passwordToggle = document.querySelector('#raw-form #password-toggle');
+    const icon = passwordToggle.querySelector('i');
+
+    passwordToggle.addEventListener('click', function() {
+        if (passwordInput.type === 'password') {
+            passwordInput.type = 'text';
+            icon.classList.remove('ri-eye-line');
+            icon.classList.add('ri-eye-off-line');
+        } else {
+            passwordInput.type = 'password';
+            icon.classList.remove('ri-eye-off-line');
+            icon.classList.add('ri-eye-line');
+        }
+    });
+});

@@ -51,6 +51,9 @@
                                    class="form-control @error('password') is-invalid @enderror" name="password"
                                    required
                                    autocomplete="current-password" placeholder="{{ __('Password') }}">
+                            <button class="btn btn-sm btn-outline-secondary" type="button" id="password-toggle">
+                                <i class="ri-eye-line"></i>
+                            </button>
                         </div>
                         @error('password')
                         <span class="invalid-feedback" role="alert">

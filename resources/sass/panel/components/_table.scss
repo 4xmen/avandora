@@ -236,12 +236,26 @@
     }
   }
 
-  /* Empty state */
+  /* Empty state: leaf sprouting from an empty list */
   td[colspan] {
     padding-block: var(--spacing-3xl);
     background: transparent !important;
     color: var(--color-text-muted);
     text-align: center;
+  }
+
+  tbody td[colspan='100%'] {
+    padding-block: var(--spacing-2xl) var(--spacing-3xl);
+    font-size: var(--font-size-md);
+
+    &::before {
+      content: '';
+      display: block;
+      inline-size: 10rem;
+      block-size: 7rem;
+      margin: 0 auto var(--spacing-md);
+      background: var(--brand-empty) center / contain no-repeat;
+    }
   }
 
   span.th {
@@ -441,5 +455,11 @@
 
   thead {
     display: none;
+  }
+
+  .table-list tbody td[colspan='100%'] {
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
   }
 }

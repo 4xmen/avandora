@@ -12,7 +12,7 @@
 
         {{-- Latest posts --}}
         <div class="sh-grid">
-            @foreach(\App\Models\Post::with('mainGroup')->where('status',1)->orderByDesc('updated_at')->limit(3)->get() as $post)
+            @foreach(\App\Models\Post::with('mainGroup')->where('status',1)->orderByDesc('id')->limit(3)->get() as $post)
                 <article class="sh-card">
                     <a href="{{$post->webUrl()}}" class="sh-media" tabindex="-1" aria-hidden="true">
                         <img src="{{$post->imgUrl()}}" alt="" loading="lazy">

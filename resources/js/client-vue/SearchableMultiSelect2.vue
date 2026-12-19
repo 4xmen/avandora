@@ -249,7 +249,7 @@ export default {
     right: 0;
     top: 0;
     bottom: 0;
-    z-index: 999;
+    z-index: 9999;
     background: #ffffff33;
     backdrop-filter: blur(4px);
     user-select: none;
@@ -268,8 +268,12 @@ export default {
 }
 
 #vue-search-list {
-    height: calc(60vh - 90px);
+    //height: calc(60vh - 90px);
     overflow-x: auto;
+}
+
+#vue-search-list .list-group-item{
+    padding: 7px !important;
 }
 
 #vue-search-list .list-group-item:hover, #vue-search-list .list-group-item.focused {

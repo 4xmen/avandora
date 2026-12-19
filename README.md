@@ -28,7 +28,7 @@ content and a theme builder — that you can shape to your brand without forking
 
 ## Highlights
 
-| | |
+| Feature | What you get |
 | --- | --- |
 | **Admin panel** | A calm, flat panel in light and dark themes, with charts, quick edit, bulk actions and a full RTL/LTR layout |
 | **Theme builder** | Build the storefront from reusable parts per area (header, slider, product grid…), each with its own Blade, SCSS and JS |

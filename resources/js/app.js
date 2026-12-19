@@ -19,6 +19,7 @@ import ToastPlugin from 'vue-toast-notification';
 import {useToast} from 'vue-toast-notification';
 import store from "./components/libs/store.js";
 import chartjs from 'chart.js/auto';
+import { applyChartDefaults, watchChartTheme } from './panel/chart-theme.js';
 // import './panel/raw.js';
 import './panel/navbar.js';
 import './panel/list-checkboxs.js';
@@ -36,17 +37,8 @@ import './panel/fast-attachment.js';
 import './panel/online-edit.js';
 // import './panel/seo-analyzer.js';
 
-// chartjs.defaults.defaultFontFamily = "Vazir";
-// chartjs.defaults.defaultFontSize = 18;
-
-// chartjs.defaults.backgroundColor = '#0097ff';
-
-chartjs.defaults.borderColor = 'rgba(255,255,255,0.05)';
-
-chartjs.defaults.color = 'rgba(127,127,127,1)';
-chartjs.defaults.font.family = 'Vazir';
-// chartjs.defaults.font.size = '14';
-// chartjs.defaults.font.weight = '100';
+applyChartDefaults(chartjs);
+watchChartTheme(chartjs);
 
 
 window.chartjs = chartjs;

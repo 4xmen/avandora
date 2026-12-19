@@ -196,7 +196,7 @@ export default {
 }
 
 #vue-search-btn .input-group-text {
-    min-block-size: var(--control-height-sm);
+    min-block-size: var(--control-height-md);
     border-color: var(--color-border-strong);
     border-start-end-radius: 0;
     border-end-end-radius: 0;

@@ -1,241 +1,240 @@
 <div align="center">
-    <img width="250" src="resources/images/avand-logo.svg" alt="Avandora logo">
+
+<img width="120" src="resources/images/avand-logo.svg" alt="Avandora logo">
+
+# Avandora
+
+**An open-source, highly customizable online shop built on Laravel.**
+
+[![Version](https://img.shields.io/badge/version-4.0-098259?style=flat-square)](https://github.com/4xmen/avandora/releases)
+[![Laravel](https://img.shields.io/badge/Laravel-13-098259?style=flat-square&logo=laravel&logoColor=white)](https://laravel.com)
+[![PHP](https://img.shields.io/badge/PHP-8.4+-098259?style=flat-square&logo=php&logoColor=white)](https://www.php.net)
+[![Vue](https://img.shields.io/badge/Vue-3-098259?style=flat-square&logo=vuedotjs&logoColor=white)](https://vuejs.org)
+[![License](https://img.shields.io/badge/license-GPL--3.0-00585a?style=flat-square)](LICENSE)
+
+[Documentation](https://4xmen.github.io/avandora-docs/) · [مستندات فارسی](https://4xmen.github.io/avandora-docs/fa) · [README فارسی](README-fa.md) · [Docker guide](docker/README.md)
+
+<br>
+
+<img src="https://raw.githubusercontent.com/4xmen/avandora/readme-assets/hero.webp" alt="Avandora admin panel in light and dark themes" width="900">
+
 </div>
 
-# Avandora/v4
+## About
 
-> [!NOTE]
-> Avandora is an open-source shop developed in Laravel, highly customizable! 
+Avandora is the new name of **xShop**. From version 4 the project has a new name, logo and admin panel, and keeps
+building on the code and community behind xShop. It gives you a complete shop — products, orders, customers,
+content and a theme builder — that you can shape to your brand without forking the core.
 
-## Rebrand
-We’ve rebranded our open-source store project from xshop to Avandora, starting with version 4. The project has a new name and identity, while continuing to build on the work and community behind xshop. Welcome to Avandora!
+## Highlights
 
-## New Features
+| Feature | What you get |
+| --- | --- |
+| **Admin panel** | A calm, flat panel in light and dark themes, with charts, quick edit, bulk actions and a full RTL/LTR layout |
+| **Theme builder** | Build the storefront from reusable parts per area (header, slider, product grid…), each with its own Blade, SCSS and JS |
+| **Multilingual** | Right-to-left and left-to-right languages side by side, with AI-assisted translation of content |
+| **SEO foundation** | Clean URLs, structured data and meta handling out of the box, so shops don't have to think about technical SEO |
+| **Vue + Laravel** | Interactive widgets (pickers, editors, uploaders) written in Vue 3 on top of a Laravel 13 back end |
+| **WordPress migration** | Move groups, posts, categories and WooCommerce products over with one command each |
+| **Developer friendly** | Generators for CRUD controllers and theme parts, image seeders and a Docker image |
+| **Payments** | PayPal, Zarinpal and Zibal gateways are supported out of the box |
 
-- Dashboard panel improvements
-- Integration of Vue.js and Laravel
-- Advanced charts
-- Better customization with AI & language support
-- Fixed technical issues
-- Project size compression
-- More specific UI/UX
-- Developer-friendly
-- Custom theme design
-- WordPress migration
-- Easy support for multilingual (rtl-ltr) websites
-- A powerful SEO foundation means users never have to worry about technical SEO issues.
+<p align="center">
+  <img src="thirdparty/assets/paypal.svg" height="40" alt="PayPal">&nbsp;&nbsp;&nbsp;
+  <img src="thirdparty/assets/zarinpal.svg" height="40" alt="Zarinpal">&nbsp;&nbsp;&nbsp;
+  <img src="thirdparty/assets/zibal.svg" height="40" alt="Zibal">
+</p>
 
-#### Default supported payment gateways:
+## Screenshots
 
-<div style="background: #ffffff;padding:1rem 7px; display: flex; justify-content: space-evenly;">
-<img src="thirdparty/assets/paypal.svg" style="height: 48px"  alt="paypal">
-<img src="thirdparty/assets/zarinpal.svg" style="height: 48px"  alt="zarinpal">
-<img src="thirdparty/assets/zibal.svg" style="height: 48px" alt="zibal">
-</div>
+<table>
+  <tr>
+    <td width="50%"><img src="https://raw.githubusercontent.com/4xmen/avandora/readme-assets/products-light.webp" alt="Product list"></td>
+    <td width="50%"><img src="https://raw.githubusercontent.com/4xmen/avandora/readme-assets/product-form-dark.webp" alt="Product form, dark theme"></td>
+  </tr>
+  <tr>
+    <td><img src="https://raw.githubusercontent.com/4xmen/avandora/readme-assets/invoices-light.webp" alt="Invoices with status chips"></td>
+    <td><img src="https://raw.githubusercontent.com/4xmen/avandora/readme-assets/login-dark.webp" alt="Login"></td>
+  </tr>
+  <tr>
+    <td><img src="https://raw.githubusercontent.com/4xmen/avandora/readme-assets/error-404.webp" alt="Branded error page"></td>
+    <td><img src="https://raw.githubusercontent.com/4xmen/avandora/readme-assets/mobile-fa.webp" alt="Persian panel on mobile"></td>
+  </tr>
+</table>
 
-## Documentation
+## Quick start
 
-- [📄 **Full Documentation** 📄](https://4xmen.github.io/avandora-docs/)
-- [🇮🇷 Persian Documentation](https://4xmen.github.io/avandora-docs/fa)
+> [!TIP]
+> For a full setup guide see the [documentation](https://4xmen.github.io/avandora-docs/). The steps below are a short summary.
 
-## Installation [Development Mode]
-
-> It is strongly recommended that you refer to the documentation for installation and setup. This is only a brief installation summary.
-
-> [!IMPORTANT]
-> Create a new database and rename `.env.example` to `.env`, then update your `.env` configurations. Run the following commands:
+### With Docker
 
 ```bash
 git clone https://github.com/4xmen/avandora.git
-cd xshop
-cp .env.example .env
+cd avandora
+AUTO_SEED=true docker compose up -d --build
+```
+
+Open <http://localhost:8080> for the shop and `/dashboard` for the admin panel. The [Docker guide](docker/README.md)
+covers configuration, volumes and updates.
+
+### Local development
+
+Create a database first, then:
+
+```bash
+git clone https://github.com/4xmen/avandora.git
+cd avandora
+cp .env.example .env          # set your database, URL and mail settings
 composer install
+php artisan key:generate
 php artisan migrate:fresh --seed
 php artisan storage:link
-php artisan key:generate
 php artisan serve
-
-# To develop front-end
-pnpm i
-php artisan client
-pnpm install @rollup/rollup-win32-x64-msvc # Windows only, if the below line does not work
-pnpm dev
 ```
 
-
-If prompted to approve build scripts, approve the following packages: `pnpm approve-builds`
-
-- `esbuild`
-- `@parcel/watcher`
-
-
-
-
-
-> [!TIP]
-> Default admin emails are: `developer@example.com` (developer) or `admin@example.com` (admin)
-> Default password: `password`
-
-## Image Seeding
-
-- Download and prepare images:
+Front-end assets:
 
 ```bash
-php artisan seeding:prepare
+pnpm install
+php artisan client            # bundles the theme parts used by your shop
+pnpm dev                      # or: pnpm build
 ```
 
-- Then copy your image folder to `database/seeders/images/`
-- Seed images for models: [Group, Category, Post, Product, Slider]
+> [!NOTE]
+> If pnpm asks to approve build scripts (`pnpm approve-builds`), approve `esbuild` and `@parcel/watcher`.
+> On Windows, run `pnpm install @rollup/rollup-win32-x64-msvc` if `pnpm dev` fails to start.
 
-```bash
-php artisan seeding:image Product digital
-```
-
-Or to seed all models:
-
-```bash
-php artisan seeding:all digital
-```
-
-> The first parameter is the model name; the second is the image seeder directory. Available directories: `[bag, clothe, digital, sport, posts, makeup]`
-> You can create your own directory, add images to it, and use it with the image seeder.
+**Default accounts** — `developer@example.com` (developer) and `admin@example.com` (admin), password `password`.
+Change them before going live.
 
 ## Requirements
 
-- PHP 8.4.x or above with extensions: `php-gd`, `sqlite3`, `php-soap`
-- MySQL, MariaDB, or SQLite
-- Composer
-- Recommended: Install ImageMagick on the server for better image performance
+- PHP 8.4 or newer with `gd`, `sqlite3` and `soap`
+- MySQL, MariaDB or SQLite
+- Composer, Node.js and pnpm
+- ImageMagick on the server is recommended for faster image processing
 
-## Deployment Guide
+## Deployment
 
-> It is strongly recommended that you refer to the documentation for installation and setup. This is only a brief installation summary.
+<details>
+<summary><b>Install on a server</b></summary>
 
-We recommend deploying Avandora on a VPS. Create a database and run the following commands:
+We recommend a VPS. Create a database, then:
 
 ```bash
-cd /home/[yourUsername]/[pathToYourWebsitePublicHTML]
-git clone https://github.com/4xmen/avandora.git .  # If this command doesn’t work, empty this folder first
+cd /home/[user]/[public_html]
+git clone https://github.com/4xmen/avandora.git .   # empty the folder first if this fails
 cp .env.example .env
-nano .env # Edit your DB config, URL, etc.
+nano .env                                           # database, APP_URL, mail…
 composer install
+php artisan key:generate
 php artisan migrate --seed
 php artisan storage:link
-php artisan key:generate
-pnpm install 
+pnpm install
 php artisan client
 pnpm build
 ```
 
-## Optimize for Production
+</details>
+
+<details>
+<summary><b>Optimize for production</b></summary>
 
 ```bash
-nano .env # Set APP_DEBUG=false, APP_ENV=production
-php artisan optimize
+nano .env                                           # APP_DEBUG=false, APP_ENV=production
 composer install --optimize-autoloader --no-dev
+php artisan optimize
 ```
 
-## Add Cron Job
+</details>
 
-Add a crontab entry for your project:
+<details>
+<summary><b>Scheduler (cron)</b></summary>
 
 ```bash
 crontab -e
 ```
 
-Add this line:
+```bash
+* * * * * cd /home/[user]/[project-root] && php artisan schedule:run >> /dev/null 2>&1
+```
+
+</details>
+
+## For developers
+
+| Command | What it does |
+| --- | --- |
+| `php artisan make:xcontroller User` | Creates a controller with semi-automatic CRUD and activity logs for a model |
+| `php artisan make:part PartName segment` | Creates a theme part (`segment`: `group`, `category`, `preloader`…) |
+| `php artisan client` | Bundles the SCSS and JS of the theme parts your shop uses |
+| `php artisan build` | Runs the front-end build safely |
+
+A theme part lives in its own folder:
+
+| File | Purpose |
+| --- | --- |
+| `PartName.php` | `onAdd`, `onRemove` and `onMount` hooks |
+| `PartName.blade.php` | Markup |
+| `PartName.scss` | Styles |
+| `PartName.js` | Behaviour |
+| `screenshot.png` | Preview shown in the theme builder |
+
+The admin panel's design language, tokens and rules are documented in
+[`resources/sass/panel/DESIGN_RULES.md`](resources/sass/panel/DESIGN_RULES.md).
+
+<details>
+<summary><b>Seed demo images</b></summary>
 
 ```bash
-* * * * * cd /home/[yourusername]/[your-public-html-project-root] && php artisan schedule:run >> /dev/null 2>&1
+php artisan seeding:prepare                 # download and prepare sample images
+php artisan seeding:image Product digital   # one model: Group, Category, Post, Product or Slider
+php artisan seeding:all digital             # every model
 ```
 
-## Create xController
+Images are read from `database/seeders/images/<directory>`. Bundled directories: `bag`, `clothe`, `digital`,
+`sport`, `posts` and `makeup`; add your own folder to use your own images.
 
-Create a controller with logging and semi-automatic CRUD with logs.
-Usage: [`model`]
+</details>
+
+## Migrate from WordPress and WooCommerce
+
+<details>
+<summary><b>Show the steps</b></summary>
+
+1. Install Avandora as above (a local install is best for the migration).
+2. Install the xshift plugin from the `thirdparty` folder on your WordPress site.
+3. Run these commands in the Avandora folder, using your WordPress address:
 
 ```bash
-php artisan make:xcontroller User
-```
-
-## Create Theme Part
-
-Create a reusable theme part in a specific area.
-
-Parameters:
-PartName [`theme part name`]
-segmentName [`group`, `category`, `preloader`, ...]
-
-```bash
-php artisan make:part PartName segmentName
-```
-
-## Client Optimization
-
-Optimize client assets: `scss`, `js`, `css`
-
-```bash
-php artisan client
-php artisan build
-```
-
-### Theme Parts Files
-
-- `PartName.php`: Contains `onAdd`, `onRemove`, `onMount` actions for the theme part
-- `PartName.blade.php`: Blade template for the theme part
-- `PartName.scss`: SCSS styles for the theme part
-- `PartName.js`: JavaScript for the theme part
-- `screenshot.png`: Screenshot preview of the theme part
-
-[//]: # (## Demo)
-
-[//]: # ()
-[//]: # (> Online demo available here: <a href="https://xshop.xstack.ir/login">https://xshop.xstack.ir/</a>)
-
-## How to migrate from WordPress & WooCommerce to Avandora?
-
-This is done in several steps:
-
-- First install Avandora following the steps described above (preferably on localhost).
-- Then install the xshift plugin (found in the `thirdparty` folder) on your WordPress site.
-- Next, run the following commands inside the xshop folder:
-
-```
 php artisan xshift group http://wp.test/
 php artisan xshift post http://wp.test/
-php artisan xshift catgory http://wp.test/
+php artisan xshift category http://wp.test/
 php artisan xshift product http://wp.test/
 ```
 
-Replace `http://wp.test/` with your old website’s URL.
-If xshop does not allow data transfer and requires an empty database, run:
+If the import needs an empty database, clear it first:
 
-```
+```bash
 php artisan xshift clear
 ```
 
-> Important notes: the above clear command will delete (truncate) all content and product data on your current server.
-
-> Note: migration commands may take from 1 minute to several hours depending on the amount of content on the old site, especially the number of images.
-
-### Screenshots
-
-![1](https://raw.githubusercontent.com/A1Gard/xshop-installer-assets/master/screenshots/xshop-screenshot1.png)
-
-![2](https://raw.githubusercontent.com/A1Gard/xshop-installer-assets/master/screenshots/xshop-screenshot2.png)
-
-![3](https://raw.githubusercontent.com/A1Gard/xshop-installer-assets/master/screenshots/xshop-screenshot3.jpg)
-
-![4](https://raw.githubusercontent.com/A1Gard/xshop-installer-assets/master/screenshots/xshop-screenshot4.png)
-
-![5](https://raw.githubusercontent.com/A1Gard/xshop-installer-assets/master/screenshots/xshop-screenshot5.jpg)
-
-## Access to xShop/v1
-
 > [!WARNING]
-> xShop/v1 is available here: <a href="https://github.com/4xmen/avandora.v1">https://github.com/4xmen/avandora.v1</a>
+> `xshift clear` truncates all content and product data on the current install.
 
-<p align="center"> 
-    Developed with ❤️!
-</p>
+A migration can take from a minute to several hours, depending on how much content and how many images the old
+site has.
 
+</details>
+
+## Previous versions
+
+xShop v1 is still available at [4xmen/avandora.v1](https://github.com/4xmen/avandora.v1).
+
+## License
+
+Avandora is open-source software licensed under the [GPL-3.0](LICENSE). Panel icons are from
+[Hugeicons Free](https://hugeicons.com) (MIT).
+
+<p align="center">Developed with ❤️ by <a href="https://github.com/4xmen">4xmen</a></p>

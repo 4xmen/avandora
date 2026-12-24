@@ -977,7 +977,7 @@ export default {
     padding: var(--spacing-2xs) var(--spacing-3xs);
     color: var(--color-text-muted);
     font-size: var(--font-size-xs);
-    font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-bold);
 }
 
 #picker table td {
@@ -1007,7 +1007,7 @@ export default {
 #picker table td.active-selected {
     background-color: var(--color-primary-subtle);
     color: var(--color-primary-text);
-    font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-bold);
 }
 
 .equal-width {
@@ -1022,7 +1022,7 @@ export default {
 .equal-width div {
     padding: var(--spacing-xs) var(--spacing-2xs);
     border-radius: var(--radius-md);
-    font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-bold);
 }
 
 .equal-width div i {
@@ -1292,7 +1292,7 @@ export default {
     margin-block-end: var(--spacing-2xs);
     padding: var(--spacing-xs) var(--spacing-2xs);
     font-size: var(--font-size-xs);
-    font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-bold);
     text-align: center;
 }
 
@@ -1301,7 +1301,7 @@ export default {
     inset-inline-end: 5px;
     inset-block-start: 5px;
     font-size: var(--font-size-xl);
-    font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-bold);
     font-variant-numeric: tabular-nums;
 }
 

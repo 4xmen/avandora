@@ -235,7 +235,7 @@ export default {
 }
 
 #vue-search-btn .input-group-text {
-    min-block-size: var(--control-height-sm);
+    min-block-size: var(--control-height-md);
     border-color: var(--color-border-strong);
     border-start-end-radius: 0;
     border-end-end-radius: 0;
@@ -328,7 +328,7 @@ export default {
     display: flex;
     align-items: center;
     gap: var(--spacing-2xs);
-    min-block-size: var(--control-height-sm);
+    min-block-size: var(--control-height-md);
     padding-block: var(--spacing-2xs);
     overflow: hidden;
     white-space: nowrap;

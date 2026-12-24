@@ -170,20 +170,20 @@ export default {
     flex-wrap: wrap;
     align-items: center;
     gap: var(--spacing-2xs);
-    min-block-size: var(--control-height-sm);
+    min-block-size: var(--control-height-md);
     padding-block: var(--spacing-2xs);
     cursor: text;
 }
 
 #tag-input > .form-control:focus-within {
     border-color: var(--color-focus-ring);
-    box-shadow: 0 0 0 1px var(--color-focus-ring);
+    box-shadow: inset 0 0 0 1px var(--color-primary-edge), 0 0 0 3px var(--color-primary-subtle);
 }
 
 #tag-input input {
     flex: 1 1 8rem;
     min-inline-size: 0;
-    min-block-size: calc(var(--control-height-sm) - var(--spacing-xs) - 2px);
+    min-block-size: calc(var(--control-height-md) - var(--spacing-xs) - 2px);
     padding: 0;
     border: 0;
     outline: none;

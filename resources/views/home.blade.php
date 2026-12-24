@@ -69,7 +69,7 @@
             <section class="dash-card dash-action dash-action--orders">
                 <a href='{{route('admin.invoice.index')}}?filter%5Bstatus%5D=%5B"PAID"%5D'>
                     <span class="dash-action__label">
-                        {{__("Need process orders")}}
+                        {{__("Orders to process")}}
                     </span>
                     <i class="ri-shopping-bag-4-line"></i>
                     <h2>
@@ -205,8 +205,8 @@
                         {
                             label: "{{__('Devices')}}",
                             data: [{{$all_visitor}}, {{$all_visitor - $mobiles_count}}, {{$mobiles_count}}],
-                            backgroundColor: ['rgba(255,128,0,0.69)', 'rgba(255,0,54,0.56)', 'rgba(0,202,202,0.56)'],
-                            hoverBackgroundColor: ['rgba(255,128,0,0.9)', 'rgba(255,0,54,0.9)', 'rgba(0,202,202,0.9)'],
+                            backgroundColor: ['rgba(255,193,7,0.7)', 'rgba(14,159,110,0.7)', 'rgba(33,150,243,0.7)'],
+                            hoverBackgroundColor: ['rgba(255,193,7,0.95)', 'rgba(14,159,110,0.95)', 'rgba(33,150,243,0.95)'],
                             borderWidth: 1,
                             borderColor: '#00000011'
 

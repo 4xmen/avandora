@@ -1,5 +1,6 @@
 @use '../tokens' as ds;
 
+/* Product steps: circles on a track, step-controller.js sets --progress */
 .steps {
   --progress: 0%;
 
@@ -27,7 +28,7 @@
   &::after {
     inset-inline-start: 0;
     inset-inline-end: calc(100% - var(--progress));
-    background: var(--color-primary-text);
+    background: var(--color-primary-edge);
     transition: all var(--duration-slow) var(--easing-standard);
   }
 
@@ -39,30 +40,33 @@
     justify-content: center;
     inline-size: var(--control-height-lg);
     block-size: var(--control-height-lg);
-    border: 2px solid var(--color-border-strong);
+    border: 1.5px solid var(--color-border-strong);
     border-radius: var(--radius-full);
     background: var(--color-surface);
     color: var(--color-text-muted);
     cursor: pointer;
 
-    @include ds.transition(background-color, border-color, color);
+    @include ds.transition(background-color, border-color, color, box-shadow);
 
     i {
       font-size: 1.5rem;
     }
 
     &:hover {
-      color: var(--color-text);
+      border-color: var(--color-primary-edge);
+      color: var(--color-primary-text);
     }
 
     &.active {
-      border-color: var(--color-primary-edge);
+      border-color: var(--color-primary);
       background-color: var(--color-primary);
       color: var(--color-text-on-primary);
+      box-shadow: 0 0 0 5px var(--color-primary-subtle);
     }
   }
 }
 
+/* Product steps: only the active panel shows */
 #step-tabs > div {
   display: none;
   opacity: 0;
@@ -79,6 +83,7 @@
   justify-content: space-between;
 }
 
+/* Image upload drop zone */
 #upload-drag-drop {
   display: flex;
   align-items: center;
@@ -86,7 +91,7 @@
   min-block-size: 10rem;
   margin: var(--spacing-sm) auto;
   padding: var(--spacing-lg) var(--spacing-sm);
-  border: 2px dashed var(--color-border-strong);
+  border: 1.5px dashed var(--color-border-strong);
   border-radius: var(--radius-lg);
   background: var(--color-field);
   color: var(--color-text-muted);
@@ -97,7 +102,7 @@
 
   &:hover,
   &.active {
-    border-color: var(--color-primary-text);
+    border-color: var(--color-primary-edge);
     background: var(--color-primary-subtle);
     color: var(--color-primary-text);
   }
@@ -107,9 +112,11 @@
   display: none;
 }
 
+/* Uploaded images keep a fixed frame */
 .img-preview {
   border-radius: var(--radius-md);
   background-size: cover;
+  background-position: center;
 }
 
 .img-list {
@@ -127,56 +134,81 @@
 .product-search-item,
 .product-card-item {
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  background: var(--color-field);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
 }
 
+/* Settings: section-controller.js shows one section at a time */
 #setting-sections section {
   display: none;
   padding: var(--spacing-lg);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   background: var(--color-surface);
-  box-shadow: var(--shadow-sm);
+  box-shadow: none;
 
   .setting-field {
     padding: var(--spacing-2xs);
   }
 }
 
+/* Settings navigation: rows with a start-edge marker */
 .section-group {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-3xs);
-  padding: var(--spacing-xs);
+  gap: var(--spacing-2xs);
+  padding-block: var(--spacing-xs);
+  padding-inline: 0 var(--spacing-xs);
 
   .section-group-item {
+    position: relative;
     display: flex;
     align-items: center;
-    gap: var(--spacing-xs);
-    min-block-size: var(--control-height-sm);
-    padding: 0 var(--spacing-sm);
+    gap: var(--spacing-sm);
+    min-block-size: var(--control-height-md);
+    padding-inline: var(--spacing-md) var(--spacing-sm);
     border: 0;
-    border-radius: var(--radius-md);
+    border-start-end-radius: var(--radius-lg);
+    border-end-end-radius: var(--radius-lg);
     background: transparent;
-    color: var(--color-text-muted);
-    font-weight: var(--font-weight-medium);
+    color: var(--color-text);
+    font-weight: var(--font-weight-regular);
+    text-align: start;
 
     @include ds.transition(background-color, color);
 
+    i {
+      color: var(--color-text-muted);
+      font-size: 1.25rem;
+    }
+
     &:hover {
       background: var(--color-hover);
-      color: var(--color-text);
+      color: var(--color-primary-text);
+
+      i {
+        color: inherit;
+      }
     }
 
     &.active,
     &.active:hover {
       background: var(--color-primary-subtle);
       color: var(--color-primary-text);
+      font-weight: var(--font-weight-medium);
+
+      i {
+        color: inherit;
+      }
+
+      &::before {
+        @include ds.active-marker;
+      }
     }
   }
 }
 
+/* Reports index: cards with an icon box */
 .report-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
@@ -191,6 +223,7 @@
   justify-content: flex-start;
   min-block-size: 6rem;
   padding: var(--spacing-lg);
+  padding-inline-end: calc(var(--spacing-lg) + 3.5rem);
   overflow: hidden;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
@@ -198,36 +231,37 @@
   color: var(--color-text);
   font-size: var(--font-size-md);
   font-weight: var(--font-weight-medium);
-  box-shadow: var(--shadow-sm);
+  box-shadow: none;
 
   @include ds.transition(border-color, background-color, color);
 
   i {
+    @include ds.icon-chip($size: 3rem);
+
     position: absolute;
     inset-block-start: 50%;
     inset-inline-end: var(--spacing-lg);
     margin: 0;
-    color: var(--color-primary-text);
-    font-size: 2.5rem;
-    opacity: 0.85;
     transform: translateY(-50%);
   }
 
   &:hover,
   &:focus-visible {
     border-color: var(--color-primary-edge);
-    background: var(--color-primary-subtle);
+    background: var(--color-hover);
     color: var(--color-primary-text);
     opacity: 1;
-    transform: none;
   }
 }
 
+/* Customer segments: labelled chips */
 .customer-new,
 .customer-regular,
 .customer-loyal {
   display: inline-flex;
-  padding: var(--spacing-3xs) var(--spacing-xs);
+  align-items: center;
+  min-block-size: 1.5rem;
+  padding: 0 var(--spacing-sm);
   border: 1px solid color-mix(in srgb, currentcolor 40%, transparent);
   border-radius: var(--radius-full);
   font-size: var(--font-size-xs);
@@ -249,6 +283,7 @@
   color: var(--color-success-text);
 }
 
+/* SEO analyser */
 #seo-hint {
   .seo-report {
     max-inline-size: 100%;
@@ -265,6 +300,7 @@
     gap: var(--spacing-lg);
     padding: var(--spacing-lg);
     border-block-end: 1px solid var(--color-border);
+    background: var(--color-field);
   }
 
   .seo-score {
@@ -283,6 +319,7 @@
     color: #ffffff;
     font-size: var(--font-size-xl);
     font-weight: var(--font-weight-bold);
+    box-shadow: 0 0 0 5px var(--color-surface);
   }
 
   .seo-status {
@@ -326,20 +363,21 @@
   .metric-card {
     padding: var(--spacing-md);
     border: 1px solid var(--color-border);
-    border-radius: var(--radius-md);
+    border-radius: var(--radius-lg);
     background: var(--color-field);
 
     h4 {
       margin: 0 0 var(--spacing-xs);
       color: var(--color-text-muted);
       font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-regular);
     }
   }
 
   .metric-value {
     color: var(--color-text);
-    font-size: var(--font-size-md);
-    font-weight: var(--font-weight-medium);
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-bold);
   }
 
   .good {
@@ -359,6 +397,7 @@
   cursor: pointer;
 }
 
+/* Report pages: filter card, then result cards */
 .report-page {
   --bs-gutter-x: 0;
 
@@ -377,7 +416,7 @@
   }
 
   > form {
-    padding: var(--spacing-md) var(--spacing-lg) var(--spacing-lg);
+    padding: var(--spacing-md) !important;
 
     > .row {
       align-items: end;

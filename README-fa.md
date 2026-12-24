@@ -1,271 +1,281 @@
 <div dir="rtl">
+
 <div align="center">
-    <img width="250" src="resources/images/xshop-logo.svg" alt="Avandora logo">
+
+<img width="120" src="resources/images/avand-logo.svg" alt="لوگوی Avandora">
+
+# Avandora
+
+**فروشگاه‌ساز متن‌باز و بسیار قابل شخصی‌سازی، ساخته‌شده با لاراول**
+
+[![Version](https://img.shields.io/badge/version-4.0-098259?style=flat-square)](https://github.com/4xmen/avandora/releases)
+[![Laravel](https://img.shields.io/badge/Laravel-13-098259?style=flat-square&logo=laravel&logoColor=white)](https://laravel.com)
+[![PHP](https://img.shields.io/badge/PHP-8.4+-098259?style=flat-square&logo=php&logoColor=white)](https://www.php.net)
+[![Vue](https://img.shields.io/badge/Vue-3-098259?style=flat-square&logo=vuedotjs&logoColor=white)](https://vuejs.org)
+[![License](https://img.shields.io/badge/license-GPL--3.0-00585a?style=flat-square)](LICENSE)
+
+[مستندات فارسی](https://4xmen.github.io/avandora-docs/fa) · [Documentation](https://4xmen.github.io/avandora-docs/) · [English README](README.md) · [راهنمای Docker](docker/README.md)
+
+<br>
+
+<img src="https://raw.githubusercontent.com/4xmen/avandora/readme-assets/hero.webp" alt="پنل مدیریت Avandora در تم روشن و تیره" width="900">
+
 </div>
 
-# Avandora/v4
+## درباره Avandora
 
-> [!NOTE]
-> Avandora یک سیستم فروشگاه نوشته شده در لاراول با قابلیت سفارشی‌سازی فراوان
+Avandora نام تازه‌ی **xShop** است. از نسخه‌ی ۴، پروژه نام، لوگو و پنل مدیریت تازه‌ای گرفته و همچنان بر پایه‌ی کد و
+جامعه‌ی xShop جلو می‌رود. Avandora یک فروشگاه کامل به شما می‌دهد — محصول، سفارش، مشتری، محتوا و قالب‌ساز —
+که می‌توانید بدون دست بردن در هسته، آن را با برند خودتان هماهنگ کنید.
 
-## بازآرایی برند
+## امکانات
 
-از نسخهٔ ۴ به بعد، نام و هویت پروژه فروشگاه بازمتن ما از **xshop** به **Avandora** تغییر کرده است. با این نام تازه، همچنان راهی را ادامه می‌دهیم که بر پایه تلاش‌ها و جامعه همراه xshop ساخته شده است. به **Avandora** خوش آمدید!
-## امکانات نگارش جدید
+| امکان | توضیح |
+| --- | --- |
+| **پنل مدیریت** | پنلی آرام و تخت در تم روشن و تیره، با نمودار، ویرایش سریع، عملیات گروهی و چیدمان کامل راست‌به‌چپ و چپ‌به‌راست |
+| **قالب‌ساز** | ساخت ویترین فروشگاه از بخش‌های قابل استفاده‌ی دوباره در هر ناحیه (سربرگ، اسلایدر، شبکه‌ی محصولات…)، هر کدام با Blade، SCSS و JS خودش |
+| **چندزبانه** | زبان‌های راست‌به‌چپ و چپ‌به‌راست در کنار هم، با ترجمه‌ی محتوا به کمک هوش مصنوعی |
+| **پایه‌ی سئو** | نشانی‌های تمیز، داده‌های ساخت‌یافته و مدیریت متا از همان ابتدا، تا فروشگاه‌ها نگران سئوی فنی نباشند |
+| **Vue و لاراول** | ابزارهای تعاملی (انتخابگرها، ویرایشگرها، بارگذارها) با Vue 3 روی پشتوانه‌ی Laravel 13 |
+| **انتقال از وردپرس** | انتقال گروه‌ها، نوشته‌ها، دسته‌بندی‌ها و محصولات ووکامرس، هر کدام با یک دستور |
+| **مناسب توسعه‌دهنده** | سازنده‌ی کنترلر CRUD و بخش قالب، seeder تصاویر و ایمیج Docker |
+| **درگاه پرداخت** | پشتیبانی پیش‌فرض از PayPal، زرین‌پال و زیبال |
 
-- تغییرات اساسی در کنترل پنل
-- یکپارچه‌سازی Laravel & vujs.js
-- نمودارهای پیشرفته
-- بهینه‌سازی سایت‌های چند زبانه و افزایش بهره‌وری هوش مصنوعی ترجمان
-- اصلاح مشکلات تکنیکی
-- کاهش سایز پروژه
-- UI/UX شخصی‌سازی شده
-- دوستانه تر شدن محیط توسعه
-- شخصی سازی قالب وبسایت
-- انتقال از وردپرس به Avanadora
-- پشتیبانی آسان برای وب‌سایت‌های چندزبانه
-- یک پایه سئوی قدرتمند به این معنی است که کاربران دیگر نیازی به نگرانی درباره مسائل فنی سئو ندارند
+<p align="center">
+  <img src="thirdparty/assets/paypal.svg" height="40" alt="PayPal">&nbsp;&nbsp;&nbsp;
+  <img src="thirdparty/assets/zarinpal.svg" height="40" alt="زرین‌پال">&nbsp;&nbsp;&nbsp;
+  <img src="thirdparty/assets/zibal.svg" height="40" alt="زیبال">
+</p>
 
-#### پشتیبانی پیش‌فرض از در‌گاه‌های پرداختی: 
-<div style="background: #ffffff;padding:1rem 7px; display: flex; justify-content: space-evenly;">
-<img src="thirdparty/assets/paypal.svg" style="height: 48px"  alt="paypal">
-<img src="thirdparty/assets/zarinpal.svg" style="height: 48px"  alt="zarinpal">
-<img src="thirdparty/assets/zibal.svg" style="height: 48px" alt="zibal">
-</div>
+## تصاویر
 
-## مستندات 
+<table>
+  <tr>
+    <td width="50%"><img src="https://raw.githubusercontent.com/4xmen/avandora/readme-assets/products-light.webp" alt="فهرست محصولات"></td>
+    <td width="50%"><img src="https://raw.githubusercontent.com/4xmen/avandora/readme-assets/product-form-dark.webp" alt="فرم محصول در تم تیره"></td>
+  </tr>
+  <tr>
+    <td><img src="https://raw.githubusercontent.com/4xmen/avandora/readme-assets/invoices-light.webp" alt="صورت‌حساب‌ها با وضعیت"></td>
+    <td><img src="https://raw.githubusercontent.com/4xmen/avandora/readme-assets/login-dark.webp" alt="ورود"></td>
+  </tr>
+  <tr>
+    <td><img src="https://raw.githubusercontent.com/4xmen/avandora/readme-assets/error-404.webp" alt="صفحه‌ی خطا"></td>
+    <td><img src="https://raw.githubusercontent.com/4xmen/avandora/readme-assets/mobile-fa.webp" alt="پنل فارسی در موبایل"></td>
+  </tr>
+</table>
 
-- [📄 مستندات کامل 📄](https://4xmen.github.io/avandora-docs/fa)
-- [🇺🇸 English read me](https://4xmen.github.io/avandora-docs)
+## شروع سریع
 
+> [!TIP]
+> برای راه‌اندازی کامل به [مستندات](https://4xmen.github.io/avandora-docs/fa) مراجعه کنید. مراحل زیر فقط یک خلاصه است.
 
-> برای نصب و راه‌اندازی اکیداً توصیه می‌شود به مستندات مراجعه کنید، این فقط یک خلاصه از نصب است.
-
-## نحوه نصب [ حالت توسعه دهنده ]
-
-> [!مهم]  
-> ابتدا یک دیتابیس درست کنیدد و سپس `.env.example` را به  `.env` تغییر دهید و  `.env` کارهای زیر به ترتیب مراحل اجرای
-> پروژه روی لوکال هاست می‌باشد :
+### با Docker
 
 <div dir="ltr">
 
 ```bash
 git clone https://github.com/4xmen/avandora.git
-cd xshop
-cp .env.example .env
+cd avandora
+AUTO_SEED=true docker compose up -d --build
+```
+
+</div>
+
+فروشگاه روی <http://localhost:8080> و پنل مدیریت روی `/dashboard` در دسترس است.
+[راهنمای Docker](docker/README.md) تنظیمات، volume ها و به‌روزرسانی را توضیح می‌دهد.
+
+### توسعه روی سیستم خودتان
+
+ابتدا یک دیتابیس بسازید، سپس:
+
+<div dir="ltr">
+
+```bash
+git clone https://github.com/4xmen/avandora.git
+cd avandora
+cp .env.example .env          # set your database, URL and mail settings
 composer install
+php artisan key:generate
 php artisan migrate:fresh --seed
 php artisan storage:link
-php artisan key:generate
-php artisan serv
+php artisan serve
+```
 
-# to develop front-end
+</div>
 
-npm install -g pnpm
+فایل‌های فرانت‌اند:
+
+<div dir="ltr">
+
+```bash
 pnpm install
-php artisan client
-pnpm dev
+php artisan client            # bundles the theme parts used by your shop
+pnpm dev                      # or: pnpm build
 ```
+
 </div>
 
-> [!TIP]
-> اطلاعات ورود اولیه  : `developer@example.com` (به عنوان توسعه دهنده) یا `admin@example.com` (به عنوان مدیر) و
-> گذرواژه : `password`
+> [!NOTE]
+> اگر pnpm برای اجرای build script ها تأیید خواست (`pnpm approve-builds`)، `esbuild` و `@parcel/watcher` را تأیید کنید.
+> در ویندوز اگر `pnpm dev` اجرا نشد، `pnpm install @rollup/rollup-win32-x64-msvc` را اجرا کنید.
 
-## افزودن تصاویر نمونه
+**حساب‌های پیش‌فرض** — `developer@example.com` (توسعه‌دهنده) و `admin@example.com` (مدیر) با گذرواژه‌ی `password`.
+پیش از انتشار سایت آن‌ها را تغییر دهید.
 
-- دانلود و آماده‌سازی تصاویر
+## پیش‌نیازها
 
+- PHP نسخه‌ی ۸.۴ یا بالاتر با افزونه‌های `gd`، `sqlite3` و `soap`
+- MySQL، MariaDB یا SQLite
+- Composer، Node.js و pnpm
+- نصب ImageMagick روی سرور برای پردازش سریع‌تر تصاویر توصیه می‌شود
 
-<div dir="ltr">
+## انتشار روی سرور
 
-```bash
-php artisan seeding:prepare
- ```
-</div> 
+<details>
+<summary><b>نصب روی سرور</b></summary>
 
-
-- ویا تصاویر خود را با پوشه مورد نظر در این مسیر کپی کنید: `database/seeders/images/`
-- سپس یکی از مدل ها دلخواه را seed image کنید: [Group, Category, Post, Product, Slider]
-
-<div dir="ltr">
-
-```bash
-php artisan seeding:image Product digital
-```
-</div>
-
-یا برای همه مدل‌ها یک‌جا از دستور زیر استفاده کنید:
+پیشنهاد ما سرور مجازی (VPS) است. یک دیتابیس بسازید، سپس:
 
 <div dir="ltr">
 
 ```bash
-php artisan seeding:all digital
-```
-</div>
-
-> شما ابتدا باید مدل را نوشته و سپس فولدر مورد نظر برای تصاویر را وارد کنید[bag, clothe, digital, sport, posts, makeup]
-> همچنین می‌توانید یک پوشه درخواه پر از تصاویر jpg دلخواه را در آن پر کنید
-
-## ملزومات
-
-- php 8.4.x یا بالاتر با همراه افزونه‌ها [ `php-gd`, `sqlite3`, `php-soap`]
-- mysql یا mariadb یا sqlite
-- composer
-- پیشنهاد می‌شود imagemagick برای افزایش راندمان تصاویر نصب کنید
-
-## راهنمای انتشار
-
-قویا پیشنهاد می‌کنیم از vps به جا میزبان اشتراکی استفاده کنید و بعد از ساختن دیتابیس دستورات زیر را اجرا کنید:
-
-<div dir="ltr">
-
-```bash
-cd /home/[yourUsername]/[pathOfYourWebsitePublicHTML]
-git clone  https://github.com/4xmen/avandora.git . # if this command not work make empty this folder
+cd /home/[user]/[public_html]
+git clone https://github.com/4xmen/avandora.git .   # empty the folder first if this fails
 cp .env.example .env
-nano .env # edit your config db, url, etc.
+nano .env                                           # database, APP_URL, mail…
 composer install
+php artisan key:generate
 php artisan migrate --seed
 php artisan storage:link
-php key:generate
-pnpm install 
+pnpm install
 php artisan client
 pnpm build
 ```
+
 </div>
 
-## بهینه سازی سایت و آماده سازی نسخه نهایی
+</details>
+
+<details>
+<summary><b>بهینه‌سازی برای نسخه‌ی نهایی</b></summary>
 
 <div dir="ltr">
 
 ```bash
-nano .env # make APP_DEBUG false, APP_ENV production
-php artisan optimize
+nano .env                                           # APP_DEBUG=false, APP_ENV=production
 composer install --optimize-autoloader --no-dev
+php artisan optimize
 ```
+
 </div>
 
-## اضافه کردن cron job
+</details>
 
-جهت اجرا کامل برنامه ها زمان‌دار فروشگاه باید یک دستور زیر رو بزنید:
+<details>
+<summary><b>زمان‌بند (cron)</b></summary>
 
 <div dir="ltr">
 
 ```bash
 crontab -e
 ```
+
+```bash
+* * * * * cd /home/[user]/[project-root] && php artisan schedule:run >> /dev/null 2>&1
+```
+
 </div>
 
-و این خط رو اضافه کنید:
+</details>
+
+## برای توسعه‌دهندگان
+
+| دستور | کاربرد |
+| --- | --- |
+| `php artisan make:xcontroller User` | ساخت کنترلر با CRUD نیمه‌خودکار و ثبت گزارش فعالیت برای یک مدل |
+| `php artisan make:part PartName segment` | ساخت یک بخش قالب (`segment`: `group`، `category`، `preloader`…) |
+| `php artisan client` | بسته‌بندی SCSS و JS بخش‌های قالبی که فروشگاه استفاده می‌کند |
+| `php artisan build` | اجرای امن build فرانت‌اند |
+
+هر بخش قالب پوشه‌ی خودش را دارد:
+
+| فایل | کاربرد |
+| --- | --- |
+| `PartName.php` | رویدادهای `onAdd`، `onRemove` و `onMount` |
+| `PartName.blade.php` | ساختار HTML |
+| `PartName.scss` | استایل |
+| `PartName.js` | رفتار |
+| `screenshot.png` | پیش‌نمایش در قالب‌ساز |
+
+زبان طراحی، توکن‌ها و قواعد پنل مدیریت در
+[`resources/sass/panel/DESIGN_RULES.md`](resources/sass/panel/DESIGN_RULES.md) نوشته شده است.
+
+<details>
+<summary><b>افزودن تصاویر نمونه</b></summary>
 
 <div dir="ltr">
 
 ```bash
-* * * * * cd /home/[yourusername]/[your-public-html-project-root] && php artisan schedule:run >> /dev/null 2>&1
+php artisan seeding:prepare                 # download and prepare sample images
+php artisan seeding:image Product digital   # one model: Group, Category, Post, Product or Slider
+php artisan seeding:all digital             # every model
 ```
+
 </div>
 
+تصاویر از `database/seeders/images/<directory>` خوانده می‌شوند. پوشه‌های آماده: `bag`، `clothe`، `digital`،
+`sport`، `posts` و `makeup`. برای استفاده از تصاویر خودتان، پوشه‌ی جدیدی کنار این‌ها بسازید.
 
-## ساختن xController
+</details>
 
-درواقع xController یک کنترولر بسیار پیشرفته با همراه لاگ و CRUD برای توسعه آسان است با فرض زیر:
-User [`model`]
+## انتقال از وردپرس و ووکامرس
+
+<details>
+<summary><b>نمایش مراحل</b></summary>
+
+۱. Avandora را مثل بالا نصب کنید (بهتر است برای انتقال روی سیستم خودتان باشد).
+
+۲. افزونه‌ی xshift را از پوشه‌ی `thirdparty` روی سایت وردپرسی نصب کنید.
+
+۳. این دستورها را در پوشه‌ی Avandora، با نشانی سایت وردپرسی خودتان اجرا کنید:
 
 <div dir="ltr">
-
-```bash
-php artisan make:xcontroller User
-```
-</div>
-
-## make theme part
-
-Theme part usable in area
-
-PartName [`theme aprt name`]
-
-segmentName [`group`, `category`, `preloader`, ...],
-
-<div dir="ltr">
-
-```bash
-php artisan  make:part PartName segmentName
-```
-</div>
-
-## client بهینه‌سازی فضای
-
-برا بهینه سازی کلیه دارای‌های سایت `scss`,`js`,`css`
-
-
-<div dir="ltr">
-
-```bash
-php artisan client
-php artisan build
-```
-</div>
-
-### توضیحات پرونده‌های قسمت قالب 
-
-- PartName.php: `onAdd`, `onRemove`, `onMount` برای انجام اعمال قسمت
-- PartName.blade.php: برای قرارگرفتن کد‌های blade code
-- PartName.scss:برای افزودن ویژگی‌های scss
-- PartName.js: برای افزودن javascript
-- screenshot.png: و یک پیش‌نمایش از قسمت قالب
-
-[//]: # (## Demo / دمو)
-
-[//]: # ()
-[//]: # (> برای دیدن یک دموی آنلاین : <a href="https://xshop.xstack.ir/login">https://xshop.xstack.ir/</a>)
-
-
-## چطور از وردپرس و ووکامرس به xshop مهاجرت کنیم؟
-
-در چند مرحله این این کار انجام میشه:
-
-- ابتدا Avandora را نصب کنید طبق مراحلی که بالاتر توضیح دادیم (ترجیحا رو localhost(
-- سپس پلاگین xshift را که در پوشه thirdparty هست روی وردپرس نصب کنید
-- سپس دستورات زیر را در فولدر xshop اجرا کنید
 
 ```bash
 php artisan xshift group http://wp.test/
 php artisan xshift post http://wp.test/
-php artisan xshift catgory http://wp.test/
+php artisan xshift category http://wp.test/
 php artisan xshift product http://wp.test/
 ```
 
-به جای http://wp.test/ آدرس وبسایت قدیمی خود را جایگزین کنید
-و اگر xshop اجازه انتقال اطلاعات را نداد و نیاز به خالی بودن دیتابیس بود می‌توانید دستور زیر رو اجرا کنید:
+</div>
+
+اگر برای انتقال، دیتابیس باید خالی باشد، ابتدا آن را پاک کنید:
+
+<div dir="ltr">
 
 ```bash
 php artisan xshift clear
 ```
-> نکات بسیار مهم: دستور بالا تمام اطلاعات محتوا و محصولات روی سرور فعلی شما را پاک (truncate) می‌کنه
 
->   نکته: دستورات مهاجرت ممکن است از ۱ دقیقه تا چند ساعت طول بکشد، بستگی به میزان محتوای سایت قبلی به ویژه تعداد تصاویر دارد.
+</div>
 
+> [!WARNING]
+> دستور `xshift clear` همه‌ی محتوا و اطلاعات محصولات نصب فعلی را پاک (truncate) می‌کند.
 
-### تصاویر محیطی
+انتقال، بسته به حجم محتوا و تعداد تصاویر سایت قبلی، از یک دقیقه تا چند ساعت طول می‌کشد.
 
-![1](https://raw.githubusercontent.com/A1Gard/xshop-installer-assets/master/screenshots/xshop-screenshot1.png)
+</details>
 
-![2](https://raw.githubusercontent.com/A1Gard/xshop-installer-assets/master/screenshots/xshop-screenshot2.png)
+## نسخه‌های قبلی
 
-![3](https://raw.githubusercontent.com/A1Gard/xshop-installer-assets/master/screenshots/xshop-screenshot3.jpg)
+xShop v1 همچنان در [4xmen/avandora.v1](https://github.com/4xmen/avandora.v1) در دسترس است.
 
-![4](https://raw.githubusercontent.com/A1Gard/xshop-installer-assets/master/screenshots/xshop-screenshot4.png)
+## مجوز
 
-![5](https://raw.githubusercontent.com/A1Gard/xshop-installer-assets/master/screenshots/xshop-screenshot5.jpg)
+Avandora نرم‌افزاری متن‌باز با مجوز [GPL-3.0](LICENSE) است. آیکون‌های پنل از
+[Hugeicons Free](https://hugeicons.com) (MIT) هستند.
 
-## دسترسی به نگارش xShop/v1
+<p align="center">ساخته‌شده با ❤️ توسط <a href="https://github.com/4xmen">4xmen</a></p>
 
-> [!هشدار]  
-> xShop/v1 قابل دسترس در اینجا: <a href="https://github.com/4xmen/avandora.v1">https://github.com/4xmen/avandora.v1</a>
-
-
-<p align="center"> 
-   توسعه داده شده با محبت ! ❤️
-</p>
 </div>

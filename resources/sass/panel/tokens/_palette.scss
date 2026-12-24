@@ -1,88 +1,94 @@
-$ink: (
+/* Brand: emerald leaf from the Avandora mark */
+$leaf: (
+  50: #ebf8f1,
+  100: #d4f1e3,
+  300: #84e1bc,
+  400: #31c48d,
+  500: #0e9f6e,
+  600: #098259,
+  700: #046c4e,
+  750: #07704d,
+  800: #03543f,
+);
+
+/* Brand: sprout green and lime leaves */
+$sprout: (
+  50: #eefae6,
+  300: #a6e07f,
+  400: #8bdb5e,
+  700: #3a7a1a,
+  900: #14301f,
+);
+
+$lime: (
+  300: #d8f26a,
+);
+
+/* Brand: deep teal from the full logo */
+$teal: (
+  700: #00585a,
+);
+
+/* Light surfaces: neutral greys */
+$grey: (
   0: #ffffff,
-  100: #eef1f8,
-  300: #9aa3bd,
-  400: #6b7596,
-  600: #283050,
-  700: #1e2439,
-  750: #1b2135,
-  800: #171c2f,
-  850: #12162a,
-  900: #0f1321,
-  950: #0b0e19,
+  100: #f7f7f7,
+  200: #f2f2f2,
+  300: #ebebeb,
+  400: #e0e0e0,
+  500: #9e9e9e,
+  550: #8f8f8f,
+  600: #6b6c71,
+  900: #272729,
 );
 
-$mist: (
-  0: #ffffff,
-  50: #f8f9fc,
-  100: #f5f6fa,
-  150: #f2f4f8,
-  200: #e4e7ef,
-  400: #8c94ab,
-  600: #5b6478,
-  900: #141827,
+/* Dark surfaces: deep teal-green */
+$deep: (
+  100: #eaf4f1,
+  300: #a3bdb8,
+  350: #6f8a85,
+  400: #5f807b,
+  600: #2a4542,
+  800: #18302e,
+  825: #152b29,
+  850: #142a29,
+  900: #0f1f1e,
+  950: #0b1817,
 );
 
-$crimson: (
-  50: #fff1f3,
-  300: #fb7185,
-  400: #f43f5e,
-  500: #e11d48,
-  600: #be123c,
-  700: #9f1239,
-  800: #881337,
+/* Status: fill, light text, dark text, light tint */
+$success: (
+  500: #4caf50,
+  text-light: #2e7d32,
+  text-dark: #81c784,
+  subtle-light: #e8f5e9,
 );
 
-$orchid: (
-  50: #fdf4ff,
-  300: #e879f9,
-  400: #c084fc,
-  600: #c026d3,
-  700: #a21caf,
+$warning: (
+  500: #ffc107,
+  text-light: #8a6100,
+  text-dark: #ffd54f,
+  subtle-light: #fff8e1,
 );
 
-$green: (
-  50: #ecfdf3,
-  300: #4ade80,
-  500: #22c55e,
-  700: #15803d,
+$caution: (
+  500: #ff9800,
+  text-light: #c2410c,
+  text-dark: #ffb74d,
+  subtle-light: #fff3e0,
 );
 
-$amber: (
-  50: #fefce8,
-  300: #fbbf24,
-  500: #f59e0b,
-  700: #a16207,
+$danger: (
+  500: #f44336,
+  600: #d32f2f,
+  text-light: #c62828,
+  text-dark: #f48a82,
+  subtle-light: #ffebee,
 );
 
-$orange: (
-  50: #fff7ed,
-  300: #fb923c,
-  500: #f97316,
-  700: #c2410c,
-);
-
-$red: (
-  50: #fef2f2,
-  300: #f87171,
-  500: #ef4444,
-  600: #dc2626,
-  700: #b91c1c,
-);
-
-$cyan: (
-  50: #ecfeff,
-  300: #22d3ee,
-  600: #0891b2,
-  700: #0e7490,
-);
-
-$dark-tint: (
-  'crimson': #3d1a32,
-  'orchid': #35193f,
-  'green': #14301f,
-  'amber': #33290f,
-  'orange': #351f12,
-  'red': #3a1619,
-  'cyan': #0e2c36,
+$info: (
+  500: #2196f3,
+  text-light: #1565c0,
+  text-dark: #64b5f6,
+  subtle-light: #e3f2fd,
 );

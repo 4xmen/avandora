@@ -26,10 +26,10 @@ const appVarsFile = join(customScssDir, '_app_variables.scss');
 if (!existsSync(appVarsFile)) {
   const vars = {
     'avand-background': '#ffffff',
-    'avand-primary': '#6e0000',
+    'avand-primary': '#098259',
     'avand-diff': '#ffffff',
     'avand-diff2': '#ffffff',
-    'avand-secondary': '#ff0000',
+    'avand-secondary': '#00585a',
     'avand-text': '#111111',
     'avand-border-radius': '7px',
     'avand-shadow': '2px 2px 4px #777777',

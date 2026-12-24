@@ -31,10 +31,10 @@ class clientAssetGenerator extends Command
         $gfxes = gfx();
 
         $vars['avand-background'] = $gfxes['background'] ?? '#000000';
-        $vars['avand-primary'] = $gfxes['primary'] ?? '#6e0000';
+        $vars['avand-primary'] = $gfxes['primary'] ?? '#098259';
         $vars['avand-diff'] = getGrayscaleTextColor($gfxes['primary']) ?? '#6e0000';
         $vars['avand-diff2'] = getGrayscaleTextColor($gfxes['secondary']) ?? '#6e0000';
-        $vars['avand-secondary'] = $gfxes['secondary'] ?? '#ff0000';
+        $vars['avand-secondary'] = $gfxes['secondary'] ?? '#00585a';
         $vars['avand-text'] = $gfxes['text'] ?? '#111111';
         $vars['avand-border-radius'] = $gfxes['border-radius'] ?? '7px';
         $vars['avand-shadow'] = $gfxes['shadow'] ?? '2px 2px 4px #777777';

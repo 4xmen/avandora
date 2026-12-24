@@ -6,7 +6,7 @@
            data-bs-toggle="tooltip"
            data-bs-placement="top"
            data-bs-custom-class="custom-tooltip"
-           data-bs-title="{{__("Add another one")}}"
+           data-bs-title="{{__("Add new")}}"
            href="{{getRoute('create')}}"
         >
             <i class="ri-add-line"></i>

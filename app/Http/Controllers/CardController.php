@@ -89,7 +89,7 @@ class CardController extends Controller
     {
 //        auth('customer')->login(Customer::first());
         $area = 'card';
-        $title = __("Shopping card");
+        $title = __("Shopping cart");
         $subtitle = '';
         return view('client.default-list', compact('area', 'title', 'subtitle'));
     }

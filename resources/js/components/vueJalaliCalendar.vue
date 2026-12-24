@@ -295,7 +295,7 @@ export default {
     justify-content: center;
     padding: var(--spacing-sm);
     font-size: var(--font-size-lg);
-    font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-bold);
     text-align: center;
 }
 
@@ -326,7 +326,7 @@ export default {
     background: transparent;
     color: var(--color-text);
     font-size: var(--font-size-lg);
-    font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-bold);
     text-align: center;
 }
 
@@ -353,7 +353,7 @@ export default {
     border-radius: var(--radius-md);
     color: var(--color-text-muted);
     font-size: var(--font-size-xs);
-    font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-bold);
     cursor: pointer;
 }
 

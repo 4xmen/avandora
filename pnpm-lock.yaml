@@ -15,8 +15,8 @@ importers:
         specifier: ^3.3.1
         version: 3.3.1
       iranian-general-icons:
-        specifier: ^2.1.0
-        version: 2.1.0
+        specifier: ^2.1.1
+        version: 2.1.1
       leaflet:
         specifier: ^1.9.4
         version: 1.9.4
@@ -487,8 +487,8 @@ packages:
   inherits@2.0.3:
     resolution: {integrity: sha512-x00IRNXNy63jwGkJmzPigoySHbaqpNuzKbBOmzK+g2OdZpQ9w+sxCN+VSB3ja7IAge2OP2qpfxTjeNcyjmW1uw==}
 
-  iranian-general-icons@2.1.0:
-    resolution: {integrity: sha512-TM2knitR9ES7JPA4FdjNFbjquB5vNHdeSjU9lVc+Xdu6jE9dVWe9Q9TmBi+rAonExQmVsBvk0a/F16zuvVHguA==}
+  iranian-general-icons@2.1.1:
+    resolution: {integrity: sha512-4Irpo4FGJYXXt0+FMWoIZM5usPLT7fmHtGIxTUuzjoiIwUb+geZlNgCZh2O7r6ciNZ87u7/AO5Ob17K401raRg==}
     engines: {node: '>=20'}
 
   is-extglob@2.1.1:
@@ -1091,7 +1091,7 @@ snapshots:
 
   inherits@2.0.3: {}
 
-  iranian-general-icons@2.1.0: {}
+  iranian-general-icons@2.1.1: {}
 
   is-extglob@2.1.1:
     optional: true

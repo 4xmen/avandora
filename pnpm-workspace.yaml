@@ -4,3 +4,4 @@ allowBuilds:
 minimumReleaseAgeExclude:
   - iranian-general-icons@1.0.0
   - iranian-general-icons@2.1.0
+  - iranian-general-icons@2.1.1

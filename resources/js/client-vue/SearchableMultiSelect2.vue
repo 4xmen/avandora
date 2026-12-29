@@ -268,7 +268,6 @@ export default {
 }
 
 #vue-search-list {
-    //height: calc(60vh - 90px);
     overflow-x: auto;
 }
 

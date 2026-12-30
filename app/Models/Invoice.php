@@ -78,7 +78,10 @@ class Invoice extends Model
         parent::boot();
 
         static::creating(function ($model) {
-            $model->hash = generateUniqueID((strlen(Invoice::count()) + 2));
+            // Keep a hash provided by the caller; only generate one when empty.
+            if (empty($model->hash)) {
+                $model->hash = generateUniqueID((strlen(Invoice::count()) + 2));
+            }
         });
     }
 

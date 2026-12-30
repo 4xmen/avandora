@@ -65,6 +65,245 @@ class XShift
                 'permission_callback' => '__return_true',
             ]
         );
+
+        // /wp-json/xshift/v1/customers
+        register_rest_route(
+            'xshift/v1',
+            '/customers',
+            [
+                'methods' => WP_REST_Server::READABLE,
+                'callback' => [__CLASS__, 'get_customers'],
+                'permission_callback' => '__return_true',
+            ]
+        );
+
+        // /wp-json/xshift/v1/orders
+        register_rest_route(
+            'xshift/v1',
+            '/orders',
+            [
+                'methods' => WP_REST_Server::READABLE,
+                'callback' => [__CLASS__, 'get_orders'],
+                'permission_callback' => '__return_true',
+            ]
+        );
+
+        // /wp-json/xshift/v1/comments
+        register_rest_route(
+            'xshift/v1',
+            '/comments',
+            [
+                'methods' => WP_REST_Server::READABLE,
+                'callback' => [__CLASS__, 'get_comments'],
+                'permission_callback' => '__return_true',
+            ]
+        );
+    }
+
+    /**
+     * Return all shop customers (all WordPress users except administrators).
+     *
+     * Fields: id, name, email, mobile, registered_at, billing, shipping
+     *
+     * @return WP_REST_Response
+     */
+    public static function get_customers()
+    {
+        $users = get_users();
+        $data = [];
+
+        foreach ($users as $user) {
+            // Skip administrators: they are staff, not shop customers.
+            if (in_array('administrator', (array) $user->roles, true)) {
+                continue;
+            }
+
+            // Use the full name, fall back to the display name when it is empty.
+            $full_name = trim($user->first_name . ' ' . $user->last_name);
+
+            $data[] = [
+                'id' => (int) $user->ID,
+                'username' => $user->user_login,
+                'name' => $full_name !== '' ? $full_name : $user->display_name,
+                'email' => $user->user_email,
+                'mobile' => get_user_meta($user->ID, 'billing_phone', true),
+                'registered_at' => $user->user_registered,
+                'billing' => self::get_user_address($user->ID, 'billing'),
+                'shipping' => self::get_user_address($user->ID, 'shipping'),
+            ];
+        }
+
+        return new WP_REST_Response($data, 200);
+    }
+
+    /**
+     * Read a billing or shipping address from the user meta.
+     *
+     * @param int    $user_id WordPress user ID.
+     * @param string $type    Either "billing" or "shipping".
+     * @return array
+     */
+    private static function get_user_address($user_id, $type)
+    {
+        $fields = ['first_name', 'last_name', 'company', 'address_1', 'address_2', 'city', 'state', 'postcode', 'country'];
+        $address = [];
+
+        // WooCommerce stores address fields as {type}_{field} in the user meta.
+        foreach ($fields as $field) {
+            $address[$field] = get_user_meta($user_id, $type . '_' . $field, true);
+        }
+
+        // Only billing stores an email; both types may store a phone.
+        $address['email'] = $type === 'billing' ? get_user_meta($user_id, 'billing_email', true) : '';
+        $address['phone'] = get_user_meta($user_id, $type . '_phone', true);
+
+        return $address;
+    }
+
+    /**
+     * Return all WooCommerce orders with their line items and addresses.
+     *
+     * Fields: id, number, status, currency, total, customer_id, billing_email,
+     *         payment_method, date, items, billing, shipping
+     *
+     * @return WP_REST_Response
+     */
+    public static function get_orders()
+    {
+        // Exit if WooCommerce is not active.
+        if (!class_exists('WooCommerce')) {
+            return new WP_REST_Response([], 200);
+        }
+
+        // wc_get_orders returns every registered order status by default.
+        $orders = wc_get_orders([
+            'limit' => -1,
+            'orderby' => 'ID',
+            'order' => 'ASC',
+        ]);
+
+        $data = [];
+
+        foreach ($orders as $order) {
+            // wc_get_orders can also return refund objects; migrate only real orders.
+            if ($order->get_type() !== 'shop_order') {
+                continue;
+            }
+
+            $items = [];
+
+            foreach ($order->get_items() as $item) {
+                // Collect custom line item meta such as variation attributes.
+                $meta = [];
+                foreach ($item->get_meta_data() as $meta_data) {
+                    $row = $meta_data->get_data();
+                    // Skip internal WooCommerce keys that start with an underscore.
+                    if (isset($row['key']) && strpos($row['key'], '_') !== 0) {
+                        $meta[$row['key']] = $row['value'];
+                    }
+                }
+
+                $items[] = [
+                    'product_id' => (int) $item->get_product_id(),
+                    'variation_id' => (int) $item->get_variation_id(),
+                    'name' => $item->get_name(),
+                    'quantity' => (int) $item->get_quantity(),
+                    'total' => (float) $item->get_total(),
+                    'meta' => $meta,
+                ];
+            }
+
+            $data[] = [
+                'id' => (int) $order->get_id(),
+                'number' => $order->get_order_number(),
+                'status' => $order->get_status(),
+                'currency' => $order->get_currency(),
+                'total' => (float) $order->get_total(),
+                'customer_id' => (int) $order->get_customer_id(),
+                'billing_email' => $order->get_billing_email(),
+                'payment_method' => $order->get_payment_method(),
+                'date' => $order->get_date_created() ? $order->get_date_created()->date('Y-m-d H:i:s') : null,
+                'items' => $items,
+                'billing' => self::get_order_address($order, 'billing'),
+                'shipping' => self::get_order_address($order, 'shipping'),
+            ];
+        }
+
+        return new WP_REST_Response($data, 200);
+    }
+
+    /**
+     * Read a billing or shipping address from a WooCommerce order.
+     *
+     * @param WC_Order $order WooCommerce order object.
+     * @param string   $type  Either "billing" or "shipping".
+     * @return array
+     */
+    private static function get_order_address($order, $type)
+    {
+        $fields = ['first_name', 'last_name', 'company', 'address_1', 'address_2', 'city', 'state', 'postcode', 'country'];
+        $address = [];
+
+        // WooCommerce exposes address fields through getters like get_billing_city().
+        foreach ($fields as $field) {
+            $getter = 'get_' . $type . '_' . $field;
+            $address[$field] = method_exists($order, $getter) ? $order->{$getter}() : '';
+        }
+
+        $email_getter = 'get_' . $type . '_email';
+        $phone_getter = 'get_' . $type . '_phone';
+
+        $address['email'] = method_exists($order, $email_getter) ? $order->{$email_getter}() : '';
+        $address['phone'] = method_exists($order, $phone_getter) ? $order->{$phone_getter}() : '';
+
+        return $address;
+    }
+
+    /**
+     * Return comments and reviews attached to published posts and products.
+     *
+     * Fields: id, post_id, post_type, author, email, content, approved,
+     *         parent_id, date, ip
+     *
+     * @return WP_REST_Response
+     */
+    public static function get_comments()
+    {
+        $comments = get_comments([
+            'status' => ['approve', 'hold'],
+            'type' => ['comment', 'review'],
+            'orderby' => 'comment_ID',
+            'order' => 'ASC',
+        ]);
+
+        $data = [];
+
+        foreach ($comments as $comment) {
+            $post_type = get_post_type($comment->comment_post_ID);
+
+            // Only migrate comments for published posts and products.
+            if (!in_array($post_type, ['post', 'product'], true)) {
+                continue;
+            }
+            if (get_post_status($comment->comment_post_ID) !== 'publish') {
+                continue;
+            }
+
+            $data[] = [
+                'id' => (int) $comment->comment_ID,
+                'post_id' => (int) $comment->comment_post_ID,
+                'post_type' => $post_type,
+                'author' => $comment->comment_author,
+                'email' => $comment->comment_author_email,
+                'content' => $comment->comment_content,
+                'approved' => (int) $comment->comment_approved === 1 ? 1 : 0,
+                'parent_id' => (int) $comment->comment_parent,
+                'date' => $comment->comment_date,
+                'ip' => $comment->comment_author_IP ?: '',
+            ];
+        }
+
+        return new WP_REST_Response($data, 200);
     }
 
     /**

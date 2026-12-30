@@ -37,7 +37,7 @@
                     <div class="li-meta-wide">
                         <dt>{{__("Address")}}</dt>
                         <dd>
-                            {{$invoice->address->state->name}}, {{$invoice->address->city->name}},
+                            {{$invoice->address->state->name??__("Unavailable")}}, {{$invoice->address->city->name??__("Unavailable")}},
                             {{$invoice->address->address}}
                             @if($invoice->address->zip)
                                 <span class="li-ltr">({{$invoice->address->zip}})</span>

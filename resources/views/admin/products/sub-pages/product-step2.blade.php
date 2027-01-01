@@ -1,7 +1,7 @@
 <div class="alert alert-info pt-4">
-    <p>&check; &nbsp; {{__("The first and/or second image will be index image")}} <br>
-        &check; &nbsp; {{__("You can choose one or more image together")}} <br>
-        &check; &nbsp; {{__("Double click on image to change index image")}}
+    <p>✓ &nbsp; {{__("The first and/or second image will be index image")}} <br>
+        ✓ &nbsp; {{__("You can choose one or more image together")}} <br>
+        ✓ &nbsp; {{__("Double click on image to change index image")}}
     </p>
 </div>
 <div class="uploader-images">

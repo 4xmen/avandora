@@ -31,7 +31,7 @@
                             </template>
                             <template v-if="i == 'font'">
                                 <select v-model="values[i]" class="form-control">
-                                    <option value="Vazir"> Vazir</option>
+                                    <option v-for="font in fonts" :value="font"> {{ font }}</option>
                                 </select>
                             </template>
                             <template v-if="i == 'container'">
@@ -117,6 +117,7 @@ export default {
     data: () => {
         return {
             _dbg_: 'hidden',
+            fonts: ['Vazirmatn'],
             values: {},
             titles: {},
             preview: null,
@@ -137,6 +138,10 @@ export default {
             let item = this.items[i];
             this.titles[item.key] = item.label;
             this.values[item.key] = item.value;
+        }
+        // keep a font saved earlier selectable
+        if (this.values.font && !this.fonts.includes(this.values.font)) {
+            this.fonts.push(this.values.font);
         }
         if (Object.keys(this.previews).length > 0) {
             this.preview = Object.values(this.previews)[0];

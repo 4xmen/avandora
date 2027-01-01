@@ -269,7 +269,7 @@ php artisan xshift clear
 
 ## نسخه‌های قبلی
 
-xShop v1 همچنان در [4xmen/avandora.v1](https://github.com/4xmen/avandora.v1) در دسترس است.
+xShop v1 همچنان در [4xmen/xshop.v1](https://github.com/4xmen/xshop.v1) در دسترس است.
 
 ## مجوز
 

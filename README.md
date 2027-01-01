@@ -230,7 +230,7 @@ site has.
 
 ## Previous versions
 
-xShop v1 is still available at [4xmen/avandora.v1](https://github.com/4xmen/avandora.v1).
+xShop v1 is still available at [4xmen/xshop.v1](https://github.com/4xmen/xshop.v1).
 
 ## License
 

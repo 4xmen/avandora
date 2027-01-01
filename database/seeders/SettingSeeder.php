@@ -135,7 +135,7 @@ class SettingSeeder extends Seeder
                     'title' => __("Common keyword"),
                     'key' => 'keyword',
                     'type' => 'TEXT',
-                    'value' => 'shop,xshop, sale, xStack',
+                    'value' => 'shop, avandora, sale, xStack',
                 ],
                 [
                     'title' => __("Common description"),

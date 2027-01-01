@@ -121,7 +121,7 @@ class ContactController extends XController
 
             $message->from(getSetting('email'),config('app.name'));
             $message->to($item->email);
-            $message->subject('reply:',config('app.name', 'xshop') .' پاسخ تماس با ');
+            $message->subject('reply:',config('app.name', 'Avandora') .' پاسخ تماس با ');
         });
         logAdmin(__METHOD__,Contact::class,$item->id);
 

@@ -125,6 +125,9 @@ Breakpoints match Bootstrap's grid (`sm` 576, `md` 768, `lg` 992, `xl` 1200, `2x
 `public/panel/images/avandora-mark.svg` is the three-leaf mark (a trimmed copy of `resources/images/avand-logo.svg`).
 Styles reach it through `--brand-mark`: the top bar, the preloader and the list banner watermark.
 The login page shows it as an image.
+The default shop logo (`public/upload/images/logo.svg`) is a copy of the same mark, so a fresh install shows one logo
+everywhere until the shop uploads its own. The image placeholder (`public/assets/upload/logo.svg`) is the mark on a
+mint tile, with enough margin to survive `object-fit: cover` in cards.
 
 ### Brand assets
 

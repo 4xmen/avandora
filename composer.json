@@ -1,9 +1,9 @@
 {
     "name": "xmen/avandora",
     "type": "project",
-    "description": "Very customizable and easy to use shopping system, open source project based on laravel",
+    "description": "Open-source, customizable online shop built on Laravel and Vue, with a theme builder, a multilingual RTL/LTR storefront and a clean admin panel",
     "keywords": [
-        "avandroa",
+        "avandora",
         "xshop",
         "e-shop",
         "laravel",

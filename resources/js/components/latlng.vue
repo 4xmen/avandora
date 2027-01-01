@@ -86,7 +86,7 @@ export default {
             }).addTo(this.map);
 
             this.map.on('click', this.onMapClick);
-            this.map.attributionControl.setPrefix('xShop');
+            this.map.attributionControl.setPrefix('Avandora');
 
             if (this.marker) {
                 this.map.removeLayer(this.marker);

@@ -1,7 +1,7 @@
 <?php
 /*
 Plugin Name: XShift
-Description: API plugin to transfer your data to xshop
+Description: API plugin to transfer your data to Avandora
 Version: 1.0
 Author: xStack
 */

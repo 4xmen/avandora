@@ -65,7 +65,7 @@ class SupporterBox
         $setting = new Setting();
         $setting->section = 'theme';
         $setting->key = $part->area_name . '_' . $part->part.'_title2';
-        $setting->value = 'xshop service';
+        $setting->value = 'Avandora service';
         $setting->type = 'TEXT';
         $setting->size = 4;
         $setting->title =  $part->area_name . ' ' . $part->part .' title 2';

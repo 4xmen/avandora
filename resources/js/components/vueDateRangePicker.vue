@@ -293,8 +293,8 @@ export default {
             default: 'nop',
         },
         xvalue: {
-            default: null,
-            type: Number,
+            default: null, // [start, end] as unix timestamps
+            type: [Array, Number, String],
         },
         xshow: {
             default: 'pdate', // show value
@@ -357,44 +357,15 @@ export default {
     },
     mounted() {
         this.pDate = new persianDate();
-        let dt;
-        // check value changed by user or not, then ignore xvalue
-        if (this.val == null) {
-            dt = new Date(parseInt(this.xvalue) * 1000);
-
-
-            if (this.modelValue != 'nop') {
-                if (this.modelValue == null || this.modelValue == '' || this.modelValue == 'null') {
-                    dt = new Date();
-                    this.val = null;
-                    this.current = Math.floor(new Date() / 1000);
-                } else {
-                    this.current = new Date(parseInt(this.modelValue));
-                    this.val = this.modelValue;
-                }
-            } else {
-                if (this.xvalue == null || this.xvalue == '' || this.xvalue == 'null') {
-                    dt = new Date();
-                    this.val = null;
-                    this.current = Math.floor(new Date() / 1000);
-                } else {
-                    this.current = new Date(parseInt(this.xvalue));
-                    this.val = this.xvalue;
-                }
-            }
-
-            // tab fix
-            this.tabIndex = parseInt(this.defTab);
-
-
-        } else {
-            this.current = this.val;
-        }
-        this.fullData = this.makeDateObject(dt)
-
-        // if (this.xvalue != this.val){
-        //
-        // }
+        // v-model wins over xvalue
+        const value = this.modelValue != 'nop' ? this.modelValue : this.xvalue;
+        [this.startDate, this.endDate] = this.parseRange(value);
+        // the time part of the days comes from val, which a range does not have
+        this.val = null;
+        this.current = this.startDate ?? Math.floor(new Date() / 1000);
+        // tab fix
+        this.tabIndex = parseInt(this.defTab);
+        this.fullData = this.makeDateObject(new Date(this.current * 1000));
     },
     computed: {
         vals() {
@@ -484,7 +455,7 @@ export default {
         geDate() {
             const baseDate = this.current * 1000;
             let d = new Date(baseDate);
-            return [d.getFullYear(), (d.getMonth() + 1), d.getDate()];
+            return [d.getFullYear(), d.getMonth(), d.getDate()];
         },
         // persian date
         peDate() {
@@ -707,18 +678,30 @@ export default {
             }
             this.yPicker = !this.yPicker;
         },
+        // [start, end] of a given value: an array, its JSON, or only the start
+        parseRange(value) {
+            if (typeof value == 'string') {
+                try {
+                    value = JSON.parse(value);
+                } catch (e) {
+                    value = null;
+                }
+            }
+            const [start, end] = [value].flat().map(unix => parseInt(unix) || null);
+            return [start ?? null, end ?? null];
+        },
+        // start of the day, to compare days whatever their time is
+        startOfDay(unix) {
+            return new Date(unix * 1000).setHours(0, 0, 0, 0);
+        },
         // is selected this td
         isActive(obj) {
             let r = '';
-            if (obj.unix == this.startDate) {
-                r = 'active-selected';
-            }
-            if (this.endDate != null) {
-                if (obj.unix > this.startDate && obj.unix <= this.endDate) {
-                    r = 'active-selected';
-                }
-            } else if (this.startDate != null && this.hoverDate != null) {
-                if (obj.unix > this.startDate && obj.unix <= this.hoverDate) {
+            if (this.startDate != null) {
+                const day = this.startOfDay(obj.unix);
+                const start = this.startOfDay(this.startDate);
+                const end = this.startOfDay(this.endDate ?? this.hoverDate ?? this.startDate);
+                if (day == start || (day > start && day <= end)) {
                     r = 'active-selected';
                 }
             }
@@ -912,7 +895,7 @@ export default {
             if (this.tabIndex == 0) {
                 return this.pDate.parseHindi(this.pDate.convertDate2Persian(dt).join('/'));
             } else {
-                return dt.getFullYear() + '-' + dt.getMonth() + '-' + dt.getDate();
+                return dt.getFullYear() + '-' + (dt.getMonth() + 1) + '-' + dt.getDate();
             }
         },
         // hide modal
